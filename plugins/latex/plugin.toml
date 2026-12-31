@@ -1,0 +1,61 @@
+[plugin]
+id = "latex"
+name = "LaTeX"
+version = "0.1.0"
+api = "v1.0"
+description = "LaTeX language support: syntax, outline, build and log diagnostics."
+license = "BSD-2-Clause"
+authors = ["Koine"]
+entry = "main.lua"
+syntax = "latex"
+extensions = ["tex", "ltx"]
+capabilities = ["build", "settings.own", "language"]
+
+[[settings]]
+key = "renderer"
+kind = "select"
+label = "Renderer"
+help = "Tool used when the command override is empty."
+options = ["latexmk", "xelatex", "pdflatex", "tectonic"]
+default = "latexmk"
+
+[[settings]]
+key = "command"
+kind = "text"
+label = "Build command override"
+help = "Leave empty to use the selected renderer. Placeholders: {file} {name} {stem} {dir} {out}"
+placeholder = "latexmk -pdf -outdir={out} {name}"
+default_text = ""
+
+[[outline]]
+pattern = "^\\s*\\\\part\\*?\\s*\\{([^}]*)\\}"
+level = 0
+title_group = 1
+
+[[outline]]
+pattern = "^\\s*\\\\chapter\\*?\\s*\\{([^}]*)\\}"
+level = 1
+title_group = 1
+
+[[outline]]
+pattern = "^\\s*\\\\section\\*?\\s*\\{([^}]*)\\}"
+level = 2
+title_group = 1
+
+[[outline]]
+pattern = "^\\s*\\\\subsection\\*?\\s*\\{([^}]*)\\}"
+level = 3
+title_group = 1
+
+[[outline]]
+pattern = "^\\s*\\\\subsubsection\\*?\\s*\\{([^}]*)\\}"
+level = 4
+title_group = 1
+
+[[outline]]
+pattern = "^\\s*\\\\paragraph\\*?\\s*\\{([^}]*)\\}"
+level = 5
+title_group = 1
+
+[update]
+manifest = "https://raw.githubusercontent.com/koine-editor/koine-plugins/main/latest.json"

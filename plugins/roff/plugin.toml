@@ -1,0 +1,46 @@
+[plugin]
+id = "roff"
+name = "Roff"
+version = "0.1.0"
+api = "v1.0"
+description = "Roff (groff) language support: troff syntax, outline, macros and PDF build."
+license = "BSD-2-Clause"
+authors = ["Koine"]
+entry = "main.lua"
+syntax = "roff"
+extensions = ["roff", "man", "ms", "me", "mom", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+capabilities = ["build", "settings.own", "language"]
+
+[[settings]]
+key = "macro"
+kind = "select"
+label = "Macro package"
+help = "groff macro package used when the command override is empty."
+options = ["ms", "me", "mom", "man"]
+default = "ms"
+
+[[settings]]
+key = "command"
+kind = "text"
+label = "Build command override"
+help = "Leave empty to use groff with the selected macro package."
+placeholder = "groff -Tpdf -Kutf8 -ms {file}"
+default_text = ""
+
+[[outline]]
+pattern = "^\\.SH\\s+(.+)$"
+level = 0
+title_group = 1
+
+[[outline]]
+pattern = "^\\.SS\\s+(.+)$"
+level = 1
+title_group = 1
+
+[[outline]]
+pattern = "^\\.NH\\s+\\d*\\s*(.+)$"
+level = 1
+title_group = 1
+
+[update]
+manifest = "https://raw.githubusercontent.com/koine-editor/koine-plugins/main/latest.json"

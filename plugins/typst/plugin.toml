@@ -1,0 +1,29 @@
+[plugin]
+id = "typst"
+name = "Typst"
+version = "0.1.0"
+api = "v1.0"
+description = "Typst language support: syntax, outline, build and preview."
+license = "BSD-2-Clause"
+authors = ["Koine"]
+entry = "main.lua"
+syntax = "typst"
+extensions = ["typ"]
+capabilities = ["build", "settings.own", "language"]
+
+[[settings]]
+key = "command"
+kind = "text"
+label = "Build command"
+help = "Placeholders: {file} {name} {stem} {dir} {out}"
+default_text = "typst compile --root {dir} {file} {out}/{stem}.pdf"
+
+[[outline]]
+pattern = "^\\s*(=+)\\s+(.*?)\\s*$"
+level_group = 1
+level_offset = -1
+title_group = 2
+strip_marks = true
+
+[update]
+manifest = "https://raw.githubusercontent.com/koine-editor/koine-plugins/main/latest.json"

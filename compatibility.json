@@ -1,0 +1,16 @@
+{
+  "host": {
+    "api": "v1.0",
+    "minimum": "0.1.0"
+  },
+  "plugin_api": {
+    "typst": "v1.0",
+    "latex": "v1.0",
+    "roff": "v1.0"
+  },
+  "plugins": {
+    "typst": "0.1.0",
+    "latex": "0.1.0",
+    "roff": "0.1.0"
+  }
+}
