@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PLUGINS_DIR = ROOT / "plugins"
 COMPAT = ROOT / "compatibility.json"
-ALLOWED_CAPABILITIES = {"build", "settings.own", "language"}
+ALLOWED_CAPABILITIES = {"build", "settings.own", "language", "synctex"}
 ALLOWED_KINDS = {"text", "number", "range", "toggle", "select"}
 
 

@@ -74,7 +74,7 @@ syntax = "latex"         # core editor mode: typst / latex / roff / bibtex / asc
 extensions = ["tex", "ltx"]
 completion = "completions.toml"  # optional relative path to completion items
 icon = "icon.svg"                # optional relative path (.svg / .png / .jpg / .webp)
-capabilities = ["build", "settings.own", "language"]
+capabilities = ["build", "settings.own", "language", "synctex"]
 
 [[settings]]
 key = "renderer"
@@ -108,7 +108,7 @@ Setting fields:
 - `range` / `number`: `min` / `max` / `step` / `unit`, `default` (numeric)
 - common: `key`, `kind`, `label`, `help`
 
-Capabilities whitelist: `build`, `settings.own`, `language`; unknown capabilities reject the plugin at load time.
+Capabilities whitelist: `build`, `settings.own`, `language`, `synctex`; unknown capabilities reject the plugin at load time. `synctex` tells the host the plugin produces SyncTeX data so the forward/inverse search controls are shown for its documents (the TeX plugin declares it; its renderer commands pass `-synctex=1`).
 
 Outline rule fields: `pattern` (regex), `level` or `level_group` + `level_offset`, `title_group` (default 1), `strip_marks`.
 

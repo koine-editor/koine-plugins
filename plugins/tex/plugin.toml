@@ -11,7 +11,7 @@ syntax = "latex"
 extensions = ["tex", "ltx"]
 completion = "completions.toml"
 icon = "icon.svg"
-capabilities = ["build", "settings.own", "language"]
+capabilities = ["build", "settings.own", "language", "synctex"]
 
 [[settings]]
 key = "renderer"
