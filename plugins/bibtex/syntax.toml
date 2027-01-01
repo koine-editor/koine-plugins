@@ -1,0 +1,29 @@
+# Declarative syntax rules for the BibTeX editor highlighter.
+[[rules]]
+pattern = '^@[A-Za-z][A-Za-z0-9_-]*\{?'
+token = "keyword"
+sol = true
+
+[[rules]]
+pattern = '%.*'
+token = "comment"
+
+[[rules]]
+pattern = '[A-Za-z][A-Za-z0-9_-]*\s*='
+token = "attribute"
+
+[[rules]]
+pattern = '"(?:[^"\\]|\\.)*"'
+token = "string"
+
+[[rules]]
+pattern = '[A-Za-z][A-Za-z0-9_-]*'
+token = "atom"
+
+[[rules]]
+pattern = '-?[0-9]+'
+token = "number"
+
+[[rules]]
+pattern = '[={},]'
+token = "punctuation"

@@ -7,11 +7,13 @@ description = "AsciiDoc language support: syntax, outline, formatting and PDF bu
 license = "BSD-2-Clause"
 authors = ["Koine"]
 entry = "main.lua"
-syntax = "asciidoc"
 extensions = ["adoc", "asciidoc", "ad"]
 completion = "completions.toml"
 icon = "icon.svg"
 capabilities = ["build", "settings.own", "language"]
+
+[syntax]
+file = "syntax.toml"
 
 [[settings]]
 key = "command"

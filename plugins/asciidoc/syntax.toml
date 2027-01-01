@@ -1,0 +1,54 @@
+# Declarative syntax rules for the AsciiDoc editor highlighter.
+[[rules]]
+pattern = '^//.*'
+token = "comment"
+sol = true
+
+[[rules]]
+pattern = '^=+\s+.*'
+token = "header"
+sol = true
+
+[[rules]]
+pattern = '^:[A-Za-z0-9_-]+:.*'
+token = "attribute"
+sol = true
+
+[[rules]]
+pattern = '^\[.*\]\s*'
+token = "meta"
+sol = true
+
+[[rules]]
+pattern = '^(?:-{4,}|\.{4,}|={4,}|\*{4,}|_{4,})\s*'
+token = "meta"
+sol = true
+
+[[rules]]
+pattern = '^\s*(?:\*+|-|\.+|[0-9]+\.)\s+'
+token = "operator"
+sol = true
+
+[[rules]]
+pattern = 'https?://\S+'
+token = "url"
+
+[[rules]]
+pattern = 'link:[^\[]*\[[^\]]*\]'
+token = "link"
+
+[[rules]]
+pattern = '(?:image|include|ifdef|ifndef|endif)::?[^\n]*'
+token = "meta"
+
+[[rules]]
+pattern = '\*\*?[^*\n]+\*\*?'
+token = "strong"
+
+[[rules]]
+pattern = '__?[^_\n]+__?'
+token = "emphasis"
+
+[[rules]]
+pattern = '`[^`\n]+`'
+token = "monospace"

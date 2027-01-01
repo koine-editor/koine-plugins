@@ -7,11 +7,14 @@ description = "Typst language support: syntax, outline, build and preview."
 license = "BSD-2-Clause"
 authors = ["Koine"]
 entry = "main.lua"
-syntax = "typst"
 extensions = ["typ"]
 completion = "completions.toml"
 icon = "icon.svg"
 capabilities = ["build", "settings.own", "language"]
+
+[syntax]
+file = "syntax.toml"
+completion_trigger = "#"
 
 [[settings]]
 key = "command"

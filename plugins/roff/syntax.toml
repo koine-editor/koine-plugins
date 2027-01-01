@@ -1,0 +1,34 @@
+# Declarative syntax rules for the Roff (groff/troff) editor highlighter.
+[[rules]]
+pattern = '^\.["#].*'
+token = "comment"
+sol = true
+
+[[rules]]
+pattern = '^\.[A-Za-z][A-Za-z0-9]*'
+token = "keyword"
+sol = true
+
+[[rules]]
+pattern = '\\".*'
+token = "comment"
+
+[[rules]]
+pattern = '"[^"]*"'
+token = "string"
+
+[[rules]]
+pattern = '\\f(?:\[[^\]]*\]|.)'
+token = "string"
+
+[[rules]]
+pattern = '\\\[u[0-9A-Fa-f]+\]'
+token = "string"
+
+[[rules]]
+pattern = '\\(?:\[[^\]]*\]|.)'
+token = "meta"
+
+[[rules]]
+pattern = '[0-9]+'
+token = "number"

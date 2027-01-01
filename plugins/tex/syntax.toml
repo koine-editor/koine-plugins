@@ -1,0 +1,28 @@
+# Declarative syntax rules for the TeX/LaTeX editor highlighter.
+[[rules]]
+pattern = '%.*'
+token = "comment"
+
+[[rules]]
+pattern = '\\[A-Za-z@]+\*?'
+token = "keyword"
+
+[[rules]]
+pattern = '\\[^A-Za-z@\s]'
+token = "keyword"
+
+[[rules]]
+pattern = '\$\$?'
+token = "meta"
+
+[[rules]]
+pattern = '"(?:[^"\\]|\\.)*"'
+token = "string"
+
+[[rules]]
+pattern = '[{}]'
+token = "punctuation"
+
+[[rules]]
+pattern = '\b[0-9]+(?:\.[0-9]+)?\b'
+token = "number"

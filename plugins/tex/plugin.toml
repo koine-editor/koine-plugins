@@ -7,11 +7,14 @@ description = "TeX/LaTeX language support: syntax, outline, build and log diagno
 license = "BSD-2-Clause"
 authors = ["Koine"]
 entry = "main.lua"
-syntax = "latex"
 extensions = ["tex", "ltx"]
 completion = "completions.toml"
 icon = "icon.svg"
 capabilities = ["build", "settings.own", "language", "synctex"]
+
+[syntax]
+file = "syntax.toml"
+completion_trigger = "\\"
 
 [[settings]]
 key = "renderer"

@@ -9,7 +9,7 @@ development.
 
 ## Layout
 
-- `plugins/<id>/` - plugin source (`plugin.toml`, `main.lua`, optional `completions.toml` and `icon.svg`)
+- `plugins/<id>/` - plugin source (`plugin.toml`, `main.lua`, `syntax.toml`, optional `completions.toml` and `icon.svg`)
 - `tools/pack-plugin.py` - pack, sign and verify `.knx` packages (Ed25519)
 - `tools/make-latest.py` - generate `latest.json` from `release/*.knx`
 - `tools/check-plugins.py` and `tools/check.sh` - manifest and package checks

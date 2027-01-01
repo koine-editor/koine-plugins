@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 import tomllib
 from pathlib import Path
@@ -42,6 +43,44 @@ def main() -> None:
         entry = plugin.get("entry", "main.lua")
         if not (manifest_path.parent / entry).is_file():
             fail(f"{plugin_id}: missing entry file {entry!r}")
+        if "syntax" in plugin:
+            fail(f"{plugin_id}: [plugin].syntax is removed; use a root [syntax] table")
+        syntax = data.get("syntax")
+        if not isinstance(syntax, dict):
+            fail(f"{plugin_id}: missing [syntax] declaration")
+        syntax_file = syntax.get("file")
+        if not isinstance(syntax_file, str) or not syntax_file:
+            fail(f"{plugin_id}: [syntax].file is required")
+        syntax_path = manifest_path.parent / syntax_file
+        if not syntax_path.is_file():
+            fail(f"{plugin_id}: missing syntax file {syntax_file!r}")
+        if syntax_path.stat().st_size > 512 * 1024:
+            fail(f"{plugin_id}: syntax file {syntax_file!r} is too large")
+        trigger = syntax.get("completion_trigger")
+        if trigger is not None and (not isinstance(trigger, str) or not trigger or len(trigger) > 8 or any(c.isspace() for c in trigger)):
+            fail(f"{plugin_id}: invalid completion_trigger {trigger!r}")
+        rules = tomllib.loads(syntax_path.read_text(encoding="utf-8")).get("rules", [])
+        if not rules or len(rules) > 512:
+            fail(f"{plugin_id}: syntax file {syntax_file!r} must define 1-512 rules")
+        for rule in rules:
+            pattern = rule.get("pattern")
+            token = rule.get("token")
+            if not isinstance(pattern, str) or not pattern:
+                fail(f"{plugin_id}: syntax rule missing pattern")
+            if not isinstance(token, str) or not re.fullmatch(r"[a-z0-9_-]+", token):
+                fail(f"{plugin_id}: invalid syntax token {token!r}")
+            if rule.get("sol") not in (None, True, False):
+                fail(f"{plugin_id}: syntax rule sol must be boolean")
+            try:
+                re.compile(pattern)
+            except re.error as error:
+                fail(f"{plugin_id}: invalid syntax pattern {pattern!r}: {error}")
+        completion = plugin.get("completion")
+        if completion:
+            completion_path = manifest_path.parent / completion
+            if not completion_path.is_file():
+                fail(f"{plugin_id}: missing completion file {completion!r}")
+            tomllib.loads(completion_path.read_text(encoding="utf-8"))
         for setting in data.get("settings", []):
             if setting.get("kind") not in ALLOWED_KINDS:
                 fail(f"{plugin_id}: bad setting kind {setting.get('kind')!r}")

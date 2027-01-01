@@ -1,0 +1,33 @@
+# Declarative syntax rules for the Typst editor highlighter.
+[[rules]]
+pattern = '^\s*=+\s.*'
+token = "header"
+sol = true
+
+[[rules]]
+pattern = '//.*'
+token = "comment"
+
+[[rules]]
+pattern = '"(?:[^"\\]|\\.)*"'
+token = "string"
+
+[[rules]]
+pattern = '\$[^$\n]*\$'
+token = "meta"
+
+[[rules]]
+pattern = '#[A-Za-z_][A-Za-z0-9_-]*'
+token = "keyword"
+
+[[rules]]
+pattern = '[@<][A-Za-z0-9_:.-]+>?'
+token = "link"
+
+[[rules]]
+pattern = '\b[0-9]+(?:\.[0-9]+)?(?:[a-zA-Z%]+)?\b'
+token = "number"
+
+[[rules]]
+pattern = '[(){};,:]'
+token = "punctuation"

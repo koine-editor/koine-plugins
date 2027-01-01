@@ -1,1104 +1,224 @@
-[[items]]
-label = "documentclass"
-insert = "\\documentclass{}"
-detail = "Document class"
-
-[[items]]
-label = "usepackage"
-insert = "\\usepackage{}"
-detail = "Load package"
-
-[[items]]
-label = "begin"
-insert = "\\begin{}"
-detail = "Begin environment"
-
-[[items]]
-label = "end"
-insert = "\\end{}"
-detail = "End environment"
-
-[[items]]
-label = "title"
-insert = "\\title{}"
-detail = "Document title"
-
-[[items]]
-label = "author"
-insert = "\\author{}"
-detail = "Author"
-
-[[items]]
-label = "date"
-insert = "\\date{}"
-detail = "Date"
-
-[[items]]
-label = "maketitle"
-insert = "\\maketitle"
-detail = "Typeset title"
-
-[[items]]
-label = "tableofcontents"
-insert = "\\tableofcontents"
-detail = "Table of contents"
-
-[[items]]
-label = "part"
-insert = "\\part{}"
-detail = "Part"
-
-[[items]]
-label = "chapter"
-insert = "\\chapter{}"
-detail = "Chapter"
-
-[[items]]
-label = "section"
-insert = "\\section{}"
-detail = "Section"
-
-[[items]]
-label = "subsection"
-insert = "\\subsection{}"
-detail = "Subsection"
-
-[[items]]
-label = "subsubsection"
-insert = "\\subsubsection{}"
-detail = "Subsubsection"
-
-[[items]]
-label = "paragraph"
-insert = "\\paragraph{}"
-detail = "Paragraph"
-
-[[items]]
-label = "label"
-insert = "\\label{}"
-detail = "Label"
-
-[[items]]
-label = "ref"
-insert = "\\ref{}"
-detail = "Reference"
-
-[[items]]
-label = "eqref"
-insert = "\\eqref{}"
-detail = "Equation reference"
-
-[[items]]
-label = "pageref"
-insert = "\\pageref{}"
-detail = "Page reference"
-
-[[items]]
-label = "cite"
-insert = "\\cite{}"
-detail = "Citation"
-
-[[items]]
-label = "bibliographystyle"
-insert = "\\bibliographystyle{}"
-detail = "Bibliography style"
-
-[[items]]
-label = "bibliography"
-insert = "\\bibliography{}"
-detail = "Bibliography"
-
-[[items]]
-label = "addbibresource"
-insert = "\\addbibresource{}"
-detail = "BibLaTeX resource"
-
-[[items]]
-label = "printbibliography"
-insert = "\\printbibliography"
-detail = "Print bibliography"
-
-[[items]]
-label = "include"
-insert = "\\include{}"
-detail = "Include file"
-
-[[items]]
-label = "input"
-insert = "\\input{}"
-detail = "Input file"
-
-[[items]]
-label = "includegraphics"
-insert = "\\includegraphics{}"
-detail = "Include graphics"
-
-[[items]]
-label = "newpage"
-insert = "\\newpage"
-detail = "New page"
-
-[[items]]
-label = "clearpage"
-insert = "\\clearpage"
-detail = "Clear page"
-
-[[items]]
-label = "cleardoublepage"
-insert = "\\cleardoublepage"
-detail = "Clear double page"
-
-[[items]]
-label = "pagebreak"
-insert = "\\pagebreak"
-detail = "Page break"
-
-[[items]]
-label = "linebreak"
-insert = "\\linebreak"
-detail = "Line break"
-
-[[items]]
-label = "newline"
-insert = "\\newline"
-detail = "New line"
-
-[[items]]
-label = "noindent"
-insert = "\\noindent"
-detail = "No indent"
-
-[[items]]
-label = "centering"
-insert = "\\centering"
-detail = "Centering"
-
-[[items]]
-label = "hfill"
-insert = "\\hfill"
-detail = "Horizontal fill"
-
-[[items]]
-label = "vfill"
-insert = "\\vfill"
-detail = "Vertical fill"
-
-[[items]]
-label = "vspace"
-insert = "\\vspace{}"
-detail = "Vertical space"
-
-[[items]]
-label = "hspace"
-insert = "\\hspace{}"
-detail = "Horizontal space"
-
-[[items]]
-label = "item"
-insert = "\\item "
-detail = "Item"
-
-[[items]]
-label = "caption"
-insert = "\\caption{}"
-detail = "Caption"
-
-[[items]]
-label = "footnote"
-insert = "\\footnote{}"
-detail = "Footnote"
-
-[[items]]
-label = "textbf"
-insert = "\\textbf{}"
-detail = "Bold"
-
-[[items]]
-label = "textit"
-insert = "\\textit{}"
-detail = "Italic"
-
-[[items]]
-label = "texttt"
-insert = "\\texttt{}"
-detail = "Monospace"
-
-[[items]]
-label = "textrm"
-insert = "\\textrm{}"
-detail = "Roman"
-
-[[items]]
-label = "textsf"
-insert = "\\textsf{}"
-detail = "Sans serif"
-
-[[items]]
-label = "textsc"
-insert = "\\textsc{}"
-detail = "Small caps"
-
-[[items]]
-label = "emph"
-insert = "\\emph{}"
-detail = "Emphasis"
-
-[[items]]
-label = "underline"
-insert = "\\underline{}"
-detail = "Underline"
-
-[[items]]
-label = "textcolor"
-insert = "\\textcolor{}{}"
-detail = "Text color"
-
-[[items]]
-label = "colorbox"
-insert = "\\colorbox{}{}"
-detail = "Color box"
-
-[[items]]
-label = "url"
-insert = "\\url{}"
-detail = "URL"
-
-[[items]]
-label = "href"
-insert = "\\href{}{}"
-detail = "Hyperlink"
-
-[[items]]
-label = "verb"
-insert = "\\verb||"
-detail = "Inline verbatim"
-
-[[items]]
-label = "verbatim"
-insert = "\\begin{verbatim}\n\n\\end{verbatim}"
-detail = "Verbatim block"
-
-[[items]]
-label = "lstinline"
-insert = "\\lstinline{}"
-detail = "Listings inline"
-
-[[items]]
-label = "mintinline"
-insert = "\\mintinline{}{}"
-detail = "Minted inline"
-
-[[items]]
-label = "mathbf"
-insert = "\\mathbf{}"
-detail = "Math bold"
-
-[[items]]
-label = "mathrm"
-insert = "\\mathrm{}"
-detail = "Math roman"
-
-[[items]]
-label = "mathit"
-insert = "\\mathit{}"
-detail = "Math italic"
-
-[[items]]
-label = "mathbb"
-insert = "\\mathbb{}"
-detail = "Blackboard bold"
-
-[[items]]
-label = "mathcal"
-insert = "\\mathcal{}"
-detail = "Calligraphic"
-
-[[items]]
-label = "mathfrak"
-insert = "\\mathfrak{}"
-detail = "Fraktur"
-
-[[items]]
-label = "mathsf"
-insert = "\\mathsf{}"
-detail = "Math sans"
-
-[[items]]
-label = "mathtt"
-insert = "\\mathtt{}"
-detail = "Math monospace"
-
-[[items]]
-label = "boldsymbol"
-insert = "\\boldsymbol{}"
-detail = "Bold symbol"
-
-[[items]]
-label = "vec"
-insert = "\\vec{}"
-detail = "Vector"
-
-[[items]]
-label = "hat"
-insert = "\\hat{}"
-detail = "Hat"
-
-[[items]]
-label = "bar"
-insert = "\\bar{}"
-detail = "Bar"
-
-[[items]]
-label = "tilde"
-insert = "\\tilde{}"
-detail = "Tilde"
-
-[[items]]
-label = "dot"
-insert = "\\dot{}"
-detail = "Dot"
-
-[[items]]
-label = "ddot"
-insert = "\\ddot{}"
-detail = "Double dot"
-
-[[items]]
-label = "widehat"
-insert = "\\widehat{}"
-detail = "Wide hat"
-
-[[items]]
-label = "widetilde"
-insert = "\\widetilde{}"
-detail = "Wide tilde"
-
-[[items]]
-label = "overline"
-insert = "\\overline{}"
-detail = "Overline"
-
-[[items]]
-label = "frac"
-insert = "\\frac{}{}"
-detail = "Fraction"
-
-[[items]]
-label = "dfrac"
-insert = "\\dfrac{}{}"
-detail = "Display fraction"
-
-[[items]]
-label = "tfrac"
-insert = "\\tfrac{}{}"
-detail = "Text fraction"
-
-[[items]]
-label = "sqrt"
-insert = "\\sqrt{}"
-detail = "Square root"
-
-[[items]]
-label = "sum"
-insert = "\\sum_{}^{}"
-detail = "Sum"
-
-[[items]]
-label = "prod"
-insert = "\\prod_{}^{}"
-detail = "Product"
-
-[[items]]
-label = "int"
-insert = "\\int_{}^{}"
-detail = "Integral"
-
-[[items]]
-label = "oint"
-insert = "\\oint"
-detail = "Contour integral"
-
-[[items]]
-label = "lim"
-insert = "\\lim_{}"
-detail = "Limit"
-
-[[items]]
-label = "infty"
-insert = "\\infty"
-detail = "Infinity"
-
-[[items]]
-label = "partial"
-insert = "\\partial"
-detail = "Partial derivative"
-
-[[items]]
-label = "nabla"
-insert = "\\nabla"
-detail = "Nabla"
-
-[[items]]
-label = "times"
-insert = "\\times"
-detail = "Multiply"
-
-[[items]]
-label = "cdot"
-insert = "\\cdot"
-detail = "Center dot"
-
-[[items]]
-label = "div"
-insert = "\\div"
-detail = "Divide"
-
-[[items]]
-label = "pm"
-insert = "\\pm"
-detail = "Plus minus"
-
-[[items]]
-label = "mp"
-insert = "\\mp"
-detail = "Minus plus"
-
-[[items]]
-label = "leq"
-insert = "\\leq"
-detail = "Less or equal"
-
-[[items]]
-label = "geq"
-insert = "\\geq"
-detail = "Greater or equal"
-
-[[items]]
-label = "neq"
-insert = "\\neq"
-detail = "Not equal"
-
-[[items]]
-label = "approx"
-insert = "\\approx"
-detail = "Approximately"
-
-[[items]]
-label = "equiv"
-insert = "\\equiv"
-detail = "Equivalent"
-
-[[items]]
-label = "sim"
-insert = "\\sim"
-detail = "Similar"
-
-[[items]]
-label = "simeq"
-insert = "\\simeq"
-detail = "Similar or equal"
-
-[[items]]
-label = "propto"
-insert = "\\propto"
-detail = "Proportional"
-
-[[items]]
-label = "in"
-insert = "\\in"
-detail = "Element of"
-
-[[items]]
-label = "notin"
-insert = "\\notin"
-detail = "Not element of"
-
-[[items]]
-label = "subset"
-insert = "\\subset"
-detail = "Subset"
-
-[[items]]
-label = "subseteq"
-insert = "\\subseteq"
-detail = "Subset or equal"
-
-[[items]]
-label = "supset"
-insert = "\\supset"
-detail = "Superset"
-
-[[items]]
-label = "supseteq"
-insert = "\\supseteq"
-detail = "Superset or equal"
-
-[[items]]
-label = "cup"
-insert = "\\cup"
-detail = "Union"
-
-[[items]]
-label = "cap"
-insert = "\\cap"
-detail = "Intersection"
-
-[[items]]
-label = "forall"
-insert = "\\forall"
-detail = "For all"
-
-[[items]]
-label = "exists"
-insert = "\\exists"
-detail = "Exists"
-
-[[items]]
-label = "neg"
-insert = "\\neg"
-detail = "Negation"
-
-[[items]]
-label = "land"
-insert = "\\land"
-detail = "And"
-
-[[items]]
-label = "lor"
-insert = "\\lor"
-detail = "Or"
-
-[[items]]
-label = "implies"
-insert = "\\implies"
-detail = "Implies"
-
-[[items]]
-label = "iff"
-insert = "\\iff"
-detail = "If and only if"
-
-[[items]]
-label = "to"
-insert = "\\to"
-detail = "To arrow"
-
-[[items]]
-label = "rightarrow"
-insert = "\\rightarrow"
-detail = "Right arrow"
-
-[[items]]
-label = "leftarrow"
-insert = "\\leftarrow"
-detail = "Left arrow"
-
-[[items]]
-label = "leftrightarrow"
-insert = "\\leftrightarrow"
-detail = "Left right arrow"
-
-[[items]]
-label = "Rightarrow"
-insert = "\\Rightarrow"
-detail = "Double right arrow"
-
-[[items]]
-label = "Leftarrow"
-insert = "\\Leftarrow"
-detail = "Double left arrow"
-
-[[items]]
-label = "Leftrightarrow"
-insert = "\\Leftrightarrow"
-detail = "Double left right arrow"
-
-[[items]]
-label = "mapsto"
-insert = "\\mapsto"
-detail = "Maps to"
-
-[[items]]
-label = "ldots"
-insert = "\\ldots"
-detail = "Ellipsis"
-
-[[items]]
-label = "cdots"
-insert = "\\cdots"
-detail = "Centered ellipsis"
-
-[[items]]
-label = "vdots"
-insert = "\\vdots"
-detail = "Vertical dots"
-
-[[items]]
-label = "ddots"
-insert = "\\ddots"
-detail = "Diagonal dots"
-
-[[items]]
-label = "quad"
-insert = "\\quad"
-detail = "Quad space"
-
-[[items]]
-label = "qquad"
-insert = "\\qquad"
-detail = "Double quad space"
-
-[[items]]
-label = "newtheorem"
-insert = "\\newtheorem{}{}"
-detail = "New theorem"
-
-[[items]]
-label = "theorem"
-insert = "\\begin{theorem}\n\n\\end{theorem}"
-detail = "Theorem"
-
-[[items]]
-label = "lemma"
-insert = "\\begin{lemma}\n\n\\end{lemma}"
-detail = "Lemma"
-
-[[items]]
-label = "proof"
-insert = "\\begin{proof}\n\n\\end{proof}"
-detail = "Proof"
-
-[[items]]
-label = "itemize"
-insert = "\\begin{itemize}\n  \\item \n\\end{itemize}"
-detail = "Itemize list"
-
-[[items]]
-label = "enumerate"
-insert = "\\begin{enumerate}\n  \\item \n\\end{enumerate}"
-detail = "Enumerate list"
-
-[[items]]
-label = "description"
-insert = "\\begin{description}\n  \\item[] \n\\end{description}"
-detail = "Description list"
-
-[[items]]
-label = "figure"
-insert = "\\begin{figure}\n  \\centering\n  \\includegraphics{}{}\n  \\caption{}\n\\end{figure}"
-detail = "Figure"
-
-[[items]]
-label = "table"
-insert = "\\begin{table}\n  \\centering\n  \\begin{tabular}{}\n    \n  \\end{tabular}\n  \\caption{}\n\\end{table}"
-detail = "Table"
-
-[[items]]
-label = "tabular"
-insert = "\\begin{tabular}{}\n  \n\\end{tabular}"
-detail = "Tabular"
-
-[[items]]
-label = "equation"
-insert = "\\begin{equation}\n  \n\\end{equation}"
-detail = "Equation"
-
-[[items]]
-label = "align"
-insert = "\\begin{align}\n  \n\\end{align}"
-detail = "Align equations"
-
-[[items]]
-label = "gather"
-insert = "\\begin{gather}\n  \n\\end{gather}"
-detail = "Gather equations"
-
-[[items]]
-label = "cases"
-insert = "\\begin{cases}\n  \n\\end{cases}"
-detail = "Cases"
-
-[[items]]
-label = "pmatrix"
-insert = "\\begin{pmatrix}\n  \n\\end{pmatrix}"
-detail = "Parenthesis matrix"
-
-[[items]]
-label = "bmatrix"
-insert = "\\begin{bmatrix}\n  \n\\end{bmatrix}"
-detail = "Bracket matrix"
-
-[[items]]
-label = "matrix"
-insert = "\\begin{matrix}\n  \n\\end{matrix}"
-detail = "Matrix"
-
-[[items]]
-label = "left"
-insert = "\\left"
-detail = "Left delimiter"
-
-[[items]]
-label = "right"
-insert = "\\right"
-detail = "Right delimiter"
-
-[[items]]
-label = "big"
-insert = "\\big"
-detail = "Big delimiter"
-
-[[items]]
-label = "Big"
-insert = "\\Big"
-detail = "Bigger delimiter"
-
-[[items]]
-label = "bigl"
-insert = "\\bigl"
-detail = "Big left delimiter"
-
-[[items]]
-label = "bigr"
-insert = "\\bigr"
-detail = "Big right delimiter"
-
-[[items]]
-label = "operatorname"
-insert = "\\operatorname{}"
-detail = "Operator name"
-
-[[items]]
-label = "displaymath"
-insert = "\\begin{displaymath}\n  \n\\end{displaymath}"
-detail = "Display math"
-
-[[items]]
-label = "text"
-insert = "\\text{}"
-detail = "Text in math"
-
-[[items]]
-label = "boxed"
-insert = "\\boxed{}"
-detail = "Boxed"
-
-[[items]]
-label = "overset"
-insert = "\\overset{}{}"
-detail = "Overset"
-
-[[items]]
-label = "underset"
-insert = "\\underset{}{}"
-detail = "Underset"
-
-[[items]]
-label = "stackrel"
-insert = "\\stackrel{}{}"
-detail = "Stackrel"
-
-[[items]]
-label = "phantom"
-insert = "\\phantom{}"
-detail = "Phantom"
-
-[[items]]
-label = "toprule"
-insert = "\\toprule"
-detail = "Top rule"
-
-[[items]]
-label = "midrule"
-insert = "\\midrule"
-detail = "Mid rule"
-
-[[items]]
-label = "bottomrule"
-insert = "\\bottomrule"
-detail = "Bottom rule"
-
-[[items]]
-label = "multicolumn"
-insert = "\\multicolumn{}{}{}"
-detail = "Multi column"
-
-[[items]]
-label = "multirow"
-insert = "\\multirow{}{}{}"
-detail = "Multi row"
-
-[[items]]
-label = "newenvironment"
-insert = "\\newenvironment{}{}{}{}"
-detail = "New environment"
-
-[[items]]
-label = "newcommand"
-insert = "\\newcommand{}{}"
-detail = "New command"
-
-[[items]]
-label = "renewcommand"
-insert = "\\renewcommand{}{}"
-detail = "Renew command"
-
-[[items]]
-label = "providecommand"
-insert = "\\providecommand{}{}"
-detail = "Provide command"
-
-[[items]]
-label = "sisetup"
-insert = "\\sisetup{}"
-detail = "siunitx setup"
-
-[[items]]
-label = "SI"
-insert = "\\SI{}{}"
-detail = "SI value"
-
-[[items]]
-label = "si"
-insert = "\\si{}"
-detail = "SI unit"
-
-[[items]]
-label = "ang"
-insert = "\\ang{}"
-detail = "Angle"
-
-[[items]]
-label = "linewidth"
-insert = "\\linewidth"
-detail = "Line width"
-
-[[items]]
-label = "textwidth"
-insert = "\\textwidth"
-detail = "Text width"
-
-[[items]]
-label = "columnwidth"
-insert = "\\columnwidth"
-detail = "Column width"
-
-[[items]]
-label = "vline"
-insert = "\\vline"
-detail = "Vertical line"
-
-[[items]]
-label = "hline"
-insert = "\\hline"
-detail = "Horizontal line"
-
-[[items]]
-label = "cline"
-insert = "\\cline{}"
-detail = "Partial horizontal line"
-
-[[items]]
-label = "multicolumn"
-insert = "\\multicolumn{}{}{}"
-detail = "Multi column"
-
-[[items]]
-label = "\\alpha"
-insert = "\\alpha "
-detail = "Greek letter"
-
-[[items]]
-label = "\\beta"
-insert = "\\beta "
-detail = "Greek letter"
-
-[[items]]
-label = "\\gamma"
-insert = "\\gamma "
-detail = "Greek letter"
-
-[[items]]
-label = "\\delta"
-insert = "\\delta "
-detail = "Greek letter"
-
-[[items]]
-label = "\\epsilon"
-insert = "\\epsilon "
-detail = "Greek letter"
-
-[[items]]
-label = "\\varepsilon"
-insert = "\\varepsilon "
-detail = "Greek letter"
-
-[[items]]
-label = "\\zeta"
-insert = "\\zeta "
-detail = "Greek letter"
-
-[[items]]
-label = "\\eta"
-insert = "\\eta "
-detail = "Greek letter"
-
-[[items]]
-label = "\\theta"
-insert = "\\theta "
-detail = "Greek letter"
-
-[[items]]
-label = "\\vartheta"
-insert = "\\vartheta "
-detail = "Greek letter"
-
-[[items]]
-label = "\\iota"
-insert = "\\iota "
-detail = "Greek letter"
-
-[[items]]
-label = "\\kappa"
-insert = "\\kappa "
-detail = "Greek letter"
-
-[[items]]
-label = "\\lambda"
-insert = "\\lambda "
-detail = "Greek letter"
-
-[[items]]
-label = "\\mu"
-insert = "\\mu "
-detail = "Greek letter"
-
-[[items]]
-label = "\\nu"
-insert = "\\nu "
-detail = "Greek letter"
-
-[[items]]
-label = "\\xi"
-insert = "\\xi "
-detail = "Greek letter"
-
-[[items]]
-label = "\\pi"
-insert = "\\pi "
-detail = "Greek letter"
-
-[[items]]
-label = "\\varpi"
-insert = "\\varpi "
-detail = "Greek letter"
-
-[[items]]
-label = "\\rho"
-insert = "\\rho "
-detail = "Greek letter"
-
-[[items]]
-label = "\\varrho"
-insert = "\\varrho "
-detail = "Greek letter"
-
-[[items]]
-label = "\\sigma"
-insert = "\\sigma "
-detail = "Greek letter"
-
-[[items]]
-label = "\\varsigma"
-insert = "\\varsigma "
-detail = "Greek letter"
-
-[[items]]
-label = "\\tau"
-insert = "\\tau "
-detail = "Greek letter"
-
-[[items]]
-label = "\\upsilon"
-insert = "\\upsilon "
-detail = "Greek letter"
-
-[[items]]
-label = "\\phi"
-insert = "\\phi "
-detail = "Greek letter"
-
-[[items]]
-label = "\\varphi"
-insert = "\\varphi "
-detail = "Greek letter"
-
-[[items]]
-label = "\\chi"
-insert = "\\chi "
-detail = "Greek letter"
-
-[[items]]
-label = "\\psi"
-insert = "\\psi "
-detail = "Greek letter"
-
-[[items]]
-label = "\\omega"
-insert = "\\omega "
-detail = "Greek letter"
-
-[[items]]
-label = "\\Gamma"
-insert = "\\Gamma "
-detail = "Greek letter"
-
-[[items]]
-label = "\\Delta"
-insert = "\\Delta "
-detail = "Greek letter"
-
-[[items]]
-label = "\\Theta"
-insert = "\\Theta "
-detail = "Greek letter"
-
-[[items]]
-label = "\\Lambda"
-insert = "\\Lambda "
-detail = "Greek letter"
-
-[[items]]
-label = "\\Xi"
-insert = "\\Xi "
-detail = "Greek letter"
-
-[[items]]
-label = "\\Pi"
-insert = "\\Pi "
-detail = "Greek letter"
-
-[[items]]
-label = "\\Sigma"
-insert = "\\Sigma "
-detail = "Greek letter"
-
-[[items]]
-label = "\\Upsilon"
-insert = "\\Upsilon "
-detail = "Greek letter"
-
-[[items]]
-label = "\\Phi"
-insert = "\\Phi "
-detail = "Greek letter"
-
-[[items]]
-label = "\\Psi"
-insert = "\\Psi "
-detail = "Greek letter"
-
-[[items]]
-label = "\\Omega"
-insert = "\\Omega "
-detail = "Greek letter"
+# Completion items for TeX/LaTeX commands.
+items = [
+  { label = "documentclass", insert = "\\documentclass{}", detail = "Document class" },
+  { label = "usepackage", insert = "\\usepackage{}", detail = "Load package" },
+  { label = "begin", insert = "\\begin{}", detail = "Begin environment" },
+  { label = "end", insert = "\\end{}", detail = "End environment" },
+  { label = "title", insert = "\\title{}", detail = "Document title" },
+  { label = "author", insert = "\\author{}", detail = "Author" },
+  { label = "date", insert = "\\date{}", detail = "Date" },
+  { label = "maketitle", insert = "\\maketitle", detail = "Typeset title" },
+  { label = "tableofcontents", insert = "\\tableofcontents", detail = "Table of contents" },
+  { label = "part", insert = "\\part{}", detail = "Part" },
+  { label = "chapter", insert = "\\chapter{}", detail = "Chapter" },
+  { label = "section", insert = "\\section{}", detail = "Section" },
+  { label = "subsection", insert = "\\subsection{}", detail = "Subsection" },
+  { label = "subsubsection", insert = "\\subsubsection{}", detail = "Subsubsection" },
+  { label = "paragraph", insert = "\\paragraph{}", detail = "Paragraph" },
+  { label = "label", insert = "\\label{}", detail = "Label" },
+  { label = "ref", insert = "\\ref{}", detail = "Reference" },
+  { label = "eqref", insert = "\\eqref{}", detail = "Equation reference" },
+  { label = "pageref", insert = "\\pageref{}", detail = "Page reference" },
+  { label = "cite", insert = "\\cite{}", detail = "Citation" },
+  { label = "bibliographystyle", insert = "\\bibliographystyle{}", detail = "Bibliography style" },
+  { label = "bibliography", insert = "\\bibliography{}", detail = "Bibliography" },
+  { label = "addbibresource", insert = "\\addbibresource{}", detail = "BibLaTeX resource" },
+  { label = "printbibliography", insert = "\\printbibliography", detail = "Print bibliography" },
+  { label = "include", insert = "\\include{}", detail = "Include file" },
+  { label = "input", insert = "\\input{}", detail = "Input file" },
+  { label = "includegraphics", insert = "\\includegraphics{}", detail = "Include graphics" },
+  { label = "newpage", insert = "\\newpage", detail = "New page" },
+  { label = "clearpage", insert = "\\clearpage", detail = "Clear page" },
+  { label = "cleardoublepage", insert = "\\cleardoublepage", detail = "Clear double page" },
+  { label = "pagebreak", insert = "\\pagebreak", detail = "Page break" },
+  { label = "linebreak", insert = "\\linebreak", detail = "Line break" },
+  { label = "newline", insert = "\\newline", detail = "New line" },
+  { label = "noindent", insert = "\\noindent", detail = "No indent" },
+  { label = "centering", insert = "\\centering", detail = "Centering" },
+  { label = "hfill", insert = "\\hfill", detail = "Horizontal fill" },
+  { label = "vfill", insert = "\\vfill", detail = "Vertical fill" },
+  { label = "vspace", insert = "\\vspace{}", detail = "Vertical space" },
+  { label = "hspace", insert = "\\hspace{}", detail = "Horizontal space" },
+  { label = "item", insert = "\\item ", detail = "Item" },
+  { label = "caption", insert = "\\caption{}", detail = "Caption" },
+  { label = "footnote", insert = "\\footnote{}", detail = "Footnote" },
+  { label = "textbf", insert = "\\textbf{}", detail = "Bold" },
+  { label = "textit", insert = "\\textit{}", detail = "Italic" },
+  { label = "texttt", insert = "\\texttt{}", detail = "Monospace" },
+  { label = "textrm", insert = "\\textrm{}", detail = "Roman" },
+  { label = "textsf", insert = "\\textsf{}", detail = "Sans serif" },
+  { label = "textsc", insert = "\\textsc{}", detail = "Small caps" },
+  { label = "emph", insert = "\\emph{}", detail = "Emphasis" },
+  { label = "underline", insert = "\\underline{}", detail = "Underline" },
+  { label = "textcolor", insert = "\\textcolor{}{}", detail = "Text color" },
+  { label = "colorbox", insert = "\\colorbox{}{}", detail = "Color box" },
+  { label = "url", insert = "\\url{}", detail = "URL" },
+  { label = "href", insert = "\\href{}{}", detail = "Hyperlink" },
+  { label = "verb", insert = "\\verb||", detail = "Inline verbatim" },
+  { label = "verbatim", insert = "\\begin{verbatim}\n\n\\end{verbatim}", detail = "Verbatim block" },
+  { label = "lstinline", insert = "\\lstinline{}", detail = "Listings inline" },
+  { label = "mintinline", insert = "\\mintinline{}{}", detail = "Minted inline" },
+  { label = "mathbf", insert = "\\mathbf{}", detail = "Math bold" },
+  { label = "mathrm", insert = "\\mathrm{}", detail = "Math roman" },
+  { label = "mathit", insert = "\\mathit{}", detail = "Math italic" },
+  { label = "mathbb", insert = "\\mathbb{}", detail = "Blackboard bold" },
+  { label = "mathcal", insert = "\\mathcal{}", detail = "Calligraphic" },
+  { label = "mathfrak", insert = "\\mathfrak{}", detail = "Fraktur" },
+  { label = "mathsf", insert = "\\mathsf{}", detail = "Math sans" },
+  { label = "mathtt", insert = "\\mathtt{}", detail = "Math monospace" },
+  { label = "boldsymbol", insert = "\\boldsymbol{}", detail = "Bold symbol" },
+  { label = "vec", insert = "\\vec{}", detail = "Vector" },
+  { label = "hat", insert = "\\hat{}", detail = "Hat" },
+  { label = "bar", insert = "\\bar{}", detail = "Bar" },
+  { label = "tilde", insert = "\\tilde{}", detail = "Tilde" },
+  { label = "dot", insert = "\\dot{}", detail = "Dot" },
+  { label = "ddot", insert = "\\ddot{}", detail = "Double dot" },
+  { label = "widehat", insert = "\\widehat{}", detail = "Wide hat" },
+  { label = "widetilde", insert = "\\widetilde{}", detail = "Wide tilde" },
+  { label = "overline", insert = "\\overline{}", detail = "Overline" },
+  { label = "frac", insert = "\\frac{}{}", detail = "Fraction" },
+  { label = "dfrac", insert = "\\dfrac{}{}", detail = "Display fraction" },
+  { label = "tfrac", insert = "\\tfrac{}{}", detail = "Text fraction" },
+  { label = "sqrt", insert = "\\sqrt{}", detail = "Square root" },
+  { label = "sum", insert = "\\sum_{}^{}", detail = "Sum" },
+  { label = "prod", insert = "\\prod_{}^{}", detail = "Product" },
+  { label = "int", insert = "\\int_{}^{}", detail = "Integral" },
+  { label = "oint", insert = "\\oint", detail = "Contour integral" },
+  { label = "lim", insert = "\\lim_{}", detail = "Limit" },
+  { label = "infty", insert = "\\infty", detail = "Infinity" },
+  { label = "partial", insert = "\\partial", detail = "Partial derivative" },
+  { label = "nabla", insert = "\\nabla", detail = "Nabla" },
+  { label = "times", insert = "\\times", detail = "Multiply" },
+  { label = "cdot", insert = "\\cdot", detail = "Center dot" },
+  { label = "div", insert = "\\div", detail = "Divide" },
+  { label = "pm", insert = "\\pm", detail = "Plus minus" },
+  { label = "mp", insert = "\\mp", detail = "Minus plus" },
+  { label = "leq", insert = "\\leq", detail = "Less or equal" },
+  { label = "geq", insert = "\\geq", detail = "Greater or equal" },
+  { label = "neq", insert = "\\neq", detail = "Not equal" },
+  { label = "approx", insert = "\\approx", detail = "Approximately" },
+  { label = "equiv", insert = "\\equiv", detail = "Equivalent" },
+  { label = "sim", insert = "\\sim", detail = "Similar" },
+  { label = "simeq", insert = "\\simeq", detail = "Similar or equal" },
+  { label = "propto", insert = "\\propto", detail = "Proportional" },
+  { label = "in", insert = "\\in", detail = "Element of" },
+  { label = "notin", insert = "\\notin", detail = "Not element of" },
+  { label = "subset", insert = "\\subset", detail = "Subset" },
+  { label = "subseteq", insert = "\\subseteq", detail = "Subset or equal" },
+  { label = "supset", insert = "\\supset", detail = "Superset" },
+  { label = "supseteq", insert = "\\supseteq", detail = "Superset or equal" },
+  { label = "cup", insert = "\\cup", detail = "Union" },
+  { label = "cap", insert = "\\cap", detail = "Intersection" },
+  { label = "forall", insert = "\\forall", detail = "For all" },
+  { label = "exists", insert = "\\exists", detail = "Exists" },
+  { label = "neg", insert = "\\neg", detail = "Negation" },
+  { label = "land", insert = "\\land", detail = "And" },
+  { label = "lor", insert = "\\lor", detail = "Or" },
+  { label = "implies", insert = "\\implies", detail = "Implies" },
+  { label = "iff", insert = "\\iff", detail = "If and only if" },
+  { label = "to", insert = "\\to", detail = "To arrow" },
+  { label = "rightarrow", insert = "\\rightarrow", detail = "Right arrow" },
+  { label = "leftarrow", insert = "\\leftarrow", detail = "Left arrow" },
+  { label = "leftrightarrow", insert = "\\leftrightarrow", detail = "Left right arrow" },
+  { label = "Rightarrow", insert = "\\Rightarrow", detail = "Double right arrow" },
+  { label = "Leftarrow", insert = "\\Leftarrow", detail = "Double left arrow" },
+  { label = "Leftrightarrow", insert = "\\Leftrightarrow", detail = "Double left right arrow" },
+  { label = "mapsto", insert = "\\mapsto", detail = "Maps to" },
+  { label = "ldots", insert = "\\ldots", detail = "Ellipsis" },
+  { label = "cdots", insert = "\\cdots", detail = "Centered ellipsis" },
+  { label = "vdots", insert = "\\vdots", detail = "Vertical dots" },
+  { label = "ddots", insert = "\\ddots", detail = "Diagonal dots" },
+  { label = "quad", insert = "\\quad", detail = "Quad space" },
+  { label = "qquad", insert = "\\qquad", detail = "Double quad space" },
+  { label = "newtheorem", insert = "\\newtheorem{}{}", detail = "New theorem" },
+  { label = "theorem", insert = "\\begin{theorem}\n\n\\end{theorem}", detail = "Theorem" },
+  { label = "lemma", insert = "\\begin{lemma}\n\n\\end{lemma}", detail = "Lemma" },
+  { label = "proof", insert = "\\begin{proof}\n\n\\end{proof}", detail = "Proof" },
+  { label = "itemize", insert = "\\begin{itemize}\n  \\item \n\\end{itemize}", detail = "Itemize list" },
+  { label = "enumerate", insert = "\\begin{enumerate}\n  \\item \n\\end{enumerate}", detail = "Enumerate list" },
+  { label = "description", insert = "\\begin{description}\n  \\item[] \n\\end{description}", detail = "Description list" },
+  { label = "figure", insert = "\\begin{figure}\n  \\centering\n  \\includegraphics{}{}\n  \\caption{}\n\\end{figure}", detail = "Figure" },
+  { label = "table", insert = "\\begin{table}\n  \\centering\n  \\begin{tabular}{}\n    \n  \\end{tabular}\n  \\caption{}\n\\end{table}", detail = "Table" },
+  { label = "tabular", insert = "\\begin{tabular}{}\n  \n\\end{tabular}", detail = "Tabular" },
+  { label = "equation", insert = "\\begin{equation}\n  \n\\end{equation}", detail = "Equation" },
+  { label = "align", insert = "\\begin{align}\n  \n\\end{align}", detail = "Align equations" },
+  { label = "gather", insert = "\\begin{gather}\n  \n\\end{gather}", detail = "Gather equations" },
+  { label = "cases", insert = "\\begin{cases}\n  \n\\end{cases}", detail = "Cases" },
+  { label = "pmatrix", insert = "\\begin{pmatrix}\n  \n\\end{pmatrix}", detail = "Parenthesis matrix" },
+  { label = "bmatrix", insert = "\\begin{bmatrix}\n  \n\\end{bmatrix}", detail = "Bracket matrix" },
+  { label = "matrix", insert = "\\begin{matrix}\n  \n\\end{matrix}", detail = "Matrix" },
+  { label = "left", insert = "\\left", detail = "Left delimiter" },
+  { label = "right", insert = "\\right", detail = "Right delimiter" },
+  { label = "big", insert = "\\big", detail = "Big delimiter" },
+  { label = "Big", insert = "\\Big", detail = "Bigger delimiter" },
+  { label = "bigl", insert = "\\bigl", detail = "Big left delimiter" },
+  { label = "bigr", insert = "\\bigr", detail = "Big right delimiter" },
+  { label = "operatorname", insert = "\\operatorname{}", detail = "Operator name" },
+  { label = "displaymath", insert = "\\begin{displaymath}\n  \n\\end{displaymath}", detail = "Display math" },
+  { label = "text", insert = "\\text{}", detail = "Text in math" },
+  { label = "boxed", insert = "\\boxed{}", detail = "Boxed" },
+  { label = "overset", insert = "\\overset{}{}", detail = "Overset" },
+  { label = "underset", insert = "\\underset{}{}", detail = "Underset" },
+  { label = "stackrel", insert = "\\stackrel{}{}", detail = "Stackrel" },
+  { label = "phantom", insert = "\\phantom{}", detail = "Phantom" },
+  { label = "toprule", insert = "\\toprule", detail = "Top rule" },
+  { label = "midrule", insert = "\\midrule", detail = "Mid rule" },
+  { label = "bottomrule", insert = "\\bottomrule", detail = "Bottom rule" },
+  { label = "multicolumn", insert = "\\multicolumn{}{}{}", detail = "Multi column" },
+  { label = "multirow", insert = "\\multirow{}{}{}", detail = "Multi row" },
+  { label = "newenvironment", insert = "\\newenvironment{}{}{}{}", detail = "New environment" },
+  { label = "newcommand", insert = "\\newcommand{}{}", detail = "New command" },
+  { label = "renewcommand", insert = "\\renewcommand{}{}", detail = "Renew command" },
+  { label = "providecommand", insert = "\\providecommand{}{}", detail = "Provide command" },
+  { label = "sisetup", insert = "\\sisetup{}", detail = "siunitx setup" },
+  { label = "SI", insert = "\\SI{}{}", detail = "SI value" },
+  { label = "si", insert = "\\si{}", detail = "SI unit" },
+  { label = "ang", insert = "\\ang{}", detail = "Angle" },
+  { label = "linewidth", insert = "\\linewidth", detail = "Line width" },
+  { label = "textwidth", insert = "\\textwidth", detail = "Text width" },
+  { label = "columnwidth", insert = "\\columnwidth", detail = "Column width" },
+  { label = "vline", insert = "\\vline", detail = "Vertical line" },
+  { label = "hline", insert = "\\hline", detail = "Horizontal line" },
+  { label = "cline", insert = "\\cline{}", detail = "Partial horizontal line" },
+  { label = "multicolumn", insert = "\\multicolumn{}{}{}", detail = "Multi column" },
+  { label = "\\alpha", insert = "\\alpha ", detail = "Greek letter" },
+  { label = "\\beta", insert = "\\beta ", detail = "Greek letter" },
+  { label = "\\gamma", insert = "\\gamma ", detail = "Greek letter" },
+  { label = "\\delta", insert = "\\delta ", detail = "Greek letter" },
+  { label = "\\epsilon", insert = "\\epsilon ", detail = "Greek letter" },
+  { label = "\\varepsilon", insert = "\\varepsilon ", detail = "Greek letter" },
+  { label = "\\zeta", insert = "\\zeta ", detail = "Greek letter" },
+  { label = "\\eta", insert = "\\eta ", detail = "Greek letter" },
+  { label = "\\theta", insert = "\\theta ", detail = "Greek letter" },
+  { label = "\\vartheta", insert = "\\vartheta ", detail = "Greek letter" },
+  { label = "\\iota", insert = "\\iota ", detail = "Greek letter" },
+  { label = "\\kappa", insert = "\\kappa ", detail = "Greek letter" },
+  { label = "\\lambda", insert = "\\lambda ", detail = "Greek letter" },
+  { label = "\\mu", insert = "\\mu ", detail = "Greek letter" },
+  { label = "\\nu", insert = "\\nu ", detail = "Greek letter" },
+  { label = "\\xi", insert = "\\xi ", detail = "Greek letter" },
+  { label = "\\pi", insert = "\\pi ", detail = "Greek letter" },
+  { label = "\\varpi", insert = "\\varpi ", detail = "Greek letter" },
+  { label = "\\rho", insert = "\\rho ", detail = "Greek letter" },
+  { label = "\\varrho", insert = "\\varrho ", detail = "Greek letter" },
+  { label = "\\sigma", insert = "\\sigma ", detail = "Greek letter" },
+  { label = "\\varsigma", insert = "\\varsigma ", detail = "Greek letter" },
+  { label = "\\tau", insert = "\\tau ", detail = "Greek letter" },
+  { label = "\\upsilon", insert = "\\upsilon ", detail = "Greek letter" },
+  { label = "\\phi", insert = "\\phi ", detail = "Greek letter" },
+  { label = "\\varphi", insert = "\\varphi ", detail = "Greek letter" },
+  { label = "\\chi", insert = "\\chi ", detail = "Greek letter" },
+  { label = "\\psi", insert = "\\psi ", detail = "Greek letter" },
+  { label = "\\omega", insert = "\\omega ", detail = "Greek letter" },
+  { label = "\\Gamma", insert = "\\Gamma ", detail = "Greek letter" },
+  { label = "\\Delta", insert = "\\Delta ", detail = "Greek letter" },
+  { label = "\\Theta", insert = "\\Theta ", detail = "Greek letter" },
+  { label = "\\Lambda", insert = "\\Lambda ", detail = "Greek letter" },
+  { label = "\\Xi", insert = "\\Xi ", detail = "Greek letter" },
+  { label = "\\Pi", insert = "\\Pi ", detail = "Greek letter" },
+  { label = "\\Sigma", insert = "\\Sigma ", detail = "Greek letter" },
+  { label = "\\Upsilon", insert = "\\Upsilon ", detail = "Greek letter" },
+  { label = "\\Phi", insert = "\\Phi ", detail = "Greek letter" },
+  { label = "\\Psi", insert = "\\Psi ", detail = "Greek letter" },
+  { label = "\\Omega", insert = "\\Omega ", detail = "Greek letter" },
+]

@@ -46,14 +46,15 @@ signed_at = "2026-12-31"
 
 ### Trust rules
 
-- Installable states: `verified` (signer in local trust store), `unknown` (valid signature but unknown signer; the UI offers "Trust signer" after install), `unsigned`.
+- Installable states: `verified` (signer in local trust store), `unknown` (valid signature but unknown signer), `unsigned`.
+- Koine does not ship trust with the app or with a package. Importing a signed plugin with an unknown signer leaves it in the `unknown` state until the user explicitly trusts the signer from the plugin card or the Trust tab.
 - A failed signature verification is the only hard rejection; nothing is written to disk.
 - TOFU / signer continuity: once a plugin id has a recorded signer, any later install or update must be signed by the same key; unsigned or differently signed replacements are rejected.
 - The trust store maps `key_id -> { name, public_key, added_at }`. New trust records start unnamed ("Unnamed signer") and can be renamed or forgotten. Forgetting a signer returns affected plugins to "Unknown signer" without uninstalling them.
 
 ### Import / export
 
-- Import (Settings -> Plugins -> Import `.knx...`): validates package, manifest, API version, signature and continuity, extracts into a temporary directory and swaps atomically; upgrades keep the settings file; importing an unknown signer prompts for trust.
+- Import (Settings -> Plugins -> Import `.knx...`): validates package, manifest, API version, signature and continuity, extracts into a temporary directory and swaps atomically; upgrades keep the settings file. Import never grants trust automatically: an unknown signer stays unknown until the user explicitly trusts it.
 - Export: packs the installed plugin directory. If the recorded signature still matches the files the package keeps `koine-signature.toml` (kept); if files changed it is stripped (dropped); unsigned plugins stay unsigned (none).
 - Enable/disable: disabling unloads the Lua state; enabling loads it again.
 - Uninstall: user-installed plugins only; removes the plugin directory and keeps `plugin-settings/<id>.toml`.
@@ -70,11 +71,14 @@ description = "..."
 license = "BSD-2-Clause"
 authors = ["Koine"]
 entry = "main.lua"       # relative path inside the plugin directory
-syntax = "latex"         # core editor mode: typst / latex / roff / bibtex / asciidoc / plain
 extensions = ["tex", "ltx"]
 completion = "completions.toml"  # optional relative path to completion items
 icon = "icon.svg"                # optional relative path (.svg / .png / .jpg / .webp)
 capabilities = ["build", "settings.own", "language", "synctex"]
+
+[syntax]
+file = "syntax.toml"            # declarative highlighting rules shipped by the plugin
+completion_trigger = "\\"      # optional trigger stripped before matching completion labels
 
 [[settings]]
 key = "renderer"
@@ -112,7 +116,18 @@ Capabilities whitelist: `build`, `settings.own`, `language`, `synctex`; unknown 
 
 Outline rule fields: `pattern` (regex), `level` or `level_group` + `level_offset`, `title_group` (default 1), `strip_marks`.
 
-Plugin fields: `completion` points to a TOML file with `[[items]]` entries (`label`, optional `insert`, optional `detail`) loaded into the editor's completion popup; `icon` points to an image (max 512 KiB) shown in plugin cards, settings and the language selector. Both paths must be relative and stay inside the plugin directory.
+Plugin fields: `completion` points to a TOML file with `items = [{ label = "...", insert = "...", detail = "..." }]` (or `[[items]]` entries) loaded into the editor's completion popup; `syntax` points to a TOML file with declarative highlighting rules; `icon` points to an image (max 512 KiB) shown in plugin cards, settings and the language selector. All paths must be relative and stay inside the plugin directory. The host has no built-in language branches: highlighting, completion trigger handling and symbol/format hooks are supplied by plugins.
+
+Syntax rule fields in `syntax.toml`:
+
+```toml
+[[rules]]
+pattern = '^#set\\b'   # regular expression matched at the current position
+token = "keyword"        # CodeMirror legacy token class (comment, keyword, string, number, atom, attribute, header, meta, operator, punctuation, url, link, strong, emphasis, ...)
+sol = true               # optional: match only at the start of a line
+```
+
+Rules are tried in order; a plugin may define up to 512 rules (file limit 512 KiB). Patterns are validated by both the host and the plugin checker. Completion triggers are optional; when present, completions only open after the trigger and the trigger is stripped from the typed prefix before matching labels.
 
 ## API `v1.0`
 

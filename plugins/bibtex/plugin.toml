@@ -7,11 +7,14 @@ description = "BibTeX bibliography support: syntax highlighting and entry outlin
 license = "BSD-2-Clause"
 authors = ["Koine"]
 entry = "main.lua"
-syntax = "bibtex"
 extensions = ["bib"]
 completion = "completions.toml"
 icon = "icon.svg"
 capabilities = ["language"]
+
+[syntax]
+file = "syntax.toml"
+completion_trigger = "@"
 
 [[outline]]
 pattern = "^@\\w+\\{([^,]+),"
