@@ -149,6 +149,7 @@ Tables:
     log_format = "latex",                   -- optional, "latex" parses .log into structured diagnostics
     timeout_secs = 180,
     watch = false,                          -- optional, true runs a persistent watch command
+    watch_rebuild = false,                  -- optional, rerun a one-shot cmd when the source file changes (implies watch)
     previews = {                            -- optional; defaults to artifact as one PDF preview
       { kind = "html", artifact = "{out}/{stem}.html" },
       { kind = "text", artifact = "{out}/{stem}.txt", cmd = "mandoc -T utf8 {file}", stdout = "{out}/{stem}.txt" },

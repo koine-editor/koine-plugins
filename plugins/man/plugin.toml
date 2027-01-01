@@ -16,6 +16,13 @@ capabilities = ["build", "settings.own", "language"]
 file = "syntax.toml"
 
 [[settings]]
+key = "continuous"
+kind = "toggle"
+label = "Live preview"
+help = "Rebuild the previews when the source file changes while editing."
+default_on = true
+
+[[settings]]
 key = "html_command"
 kind = "text"
 label = "HTML preview command"
