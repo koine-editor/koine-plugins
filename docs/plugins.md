@@ -110,17 +110,34 @@ Setting fields:
 - `toggle`: `default_on`
 - `select`: `options`, `default` (must be one of the options)
 - `range` / `number`: `min` / `max` / `step` / `unit`, `default` (numeric)
-- common: `key`, `kind`, `label`, `help`
+- `directory`: read-only Koine-owned directory for this plugin (`~/.config/koine/macros/<plugin-id>` on Linux), with `accept = ["sty"]` deciding which files can be imported; the host renders Open folder and Import buttons
+- common: `key`, `kind`, `label`, `help`, `group` (optional section heading), `disabled_when = [{ key = "other_key", equals = true|"value"|number }]` (the host disables the control while any condition matches; the plugin build hook should also enforce the rule)
+
+### Plugin localization
+
+A plugin may declare the UI languages it supports:
+
+```toml
+[plugin]
+langs = ["en", "zh-CN"]
+```
+
+- `langs` must include `en` as fallback. Missing translations fall back to the English source text.
+- Translation tables live in `lang/<locale>.toml`. Keys are the exact English source strings used in `plugin.toml` (labels, help, placeholders, groups, options) and in Lua `T("...")` calls. Reserved keys `name` and `description` override the manifest plugin name and description.
+- Lua plugins get `T(text)` and `koine.t(text)` for runtime strings; missing keys return the source text. The active language follows the Koine interface language.
+- `lang/` files are included in `.knx` packages and validated by `tools/check-plugins.py` (TOML strings and placeholder consistency).
 
 Capabilities whitelist: `build`, `settings.own`, `language`, `synctex`, `network.http`, `document.read`, `document.write`, `ui.panel`, `ui.notify`, `data.own`; unknown capabilities reject the plugin at load time.
 
 Extended host APIs (gated by capabilities):
 
 - `network.http`: `koine.http.request(spec)` and `koine.http.stream(spec, on_chunk)`; HTTPS only, or HTTP for localhost/loopback; JSON/body request bodies, 2 MiB request limit, 8 MiB stream limit, 180 s timeout, SSE-friendly chunk callbacks.
+- Build hooks may return `env_prepend = { TEXINPUTS = "{macro_dir}//:" }` to prepend values to environment variables for every build pass, rerun, watch and preview command; existing values are preserved with the platform path separator. `PATH`, `HOME`, `USERPROFILE`, `SYSTEMROOT` and `WINDIR` cannot be overridden. Build templates support `{file}`, `{name}`, `{stem}`, `{dir}`, `{out}` and `{macro_dir}` (the plugin macro directory); `koine.path_sep` exposes `:` or `;`.
 - `document.read` / `document.write`: `koine.document.get_text()`, `get_path()`, `get_dirty()`, `get_selection()`, `replace_text(text)` (live editor transaction, undoable).
 - `document.write`: `koine.diff.extract(text)` parses fenced `koine-diff` blocks into `{reply, patches}`; `koine.diff.apply(text, patches)` matches removed lines verbatim and fails atomically.
 - `ui.panel`: `koine.ui.register_panel({ id, title, render = fn, commands = { ... } })`, `koine.ui.update_panel(id, blocks)` for streamed panel updates.
 - `ui.notify`: `koine.ui.notify(message, level)`.
+- `koine.paths.koine_dir(name)` returns a Koine-owned per-plugin directory (`<config>/<name>/<plugin-id>`) and creates it; for example `koine.paths.koine_dir("macros")`.
 - `data.own`: `koine.data.read(name)` and `koine.data.write(name, text)` in the plugin data directory (4 MiB limit, simple file names only).
 - `koine.json.encode(value)` / `koine.json.decode(text)` are available to all plugins.
 

@@ -24,7 +24,7 @@ ALLOWED_CAPABILITIES = {
     "ui.notify",
     "data.own",
 }
-ALLOWED_KINDS = {"text", "number", "range", "toggle", "select"}
+ALLOWED_KINDS = {"text", "number", "range", "toggle", "select", "directory"}
 
 
 def fail(message: str) -> None:
@@ -54,6 +54,32 @@ def main() -> None:
         entry = plugin.get("entry", "main.lua")
         if not (manifest_path.parent / entry).is_file():
             fail(f"{plugin_id}: missing entry file {entry!r}")
+        langs = plugin.get("langs", [])
+        if langs:
+            if not isinstance(langs, list) or len(langs) > 32:
+                fail(f"{plugin_id}: langs must be a list of locale tags")
+            for tag in langs:
+                if not isinstance(tag, str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]{0,19}", tag):
+                    fail(f"{plugin_id}: invalid language tag {tag!r}")
+            if "en" not in langs:
+                fail(f"{plugin_id}: langs must include 'en' as fallback")
+            lang_dir = manifest_path.parent / "lang"
+            if lang_dir.is_dir():
+                for lang_file in sorted(lang_dir.glob("*.toml")):
+                    if lang_file.stem not in langs:
+                        fail(f"{plugin_id}: lang/{lang_file.name} is not declared in langs")
+                    try:
+                        table = tomllib.loads(lang_file.read_text(encoding="utf-8"))
+                    except Exception as error:
+                        fail(f"{plugin_id}: invalid lang/{lang_file.name}: {error}")
+                    for key, value in table.items():
+                        if not isinstance(value, str):
+                            fail(f"{plugin_id}: lang/{lang_file.name} key {key!r} must be a string")
+                        if key not in ("name", "description"):
+                            key_vars = sorted(re.findall(r"\{[a-zA-Z0-9_]+\}", key))
+                            value_vars = sorted(re.findall(r"\{[a-zA-Z0-9_]+\}", value))
+                            if key_vars != value_vars:
+                                fail(f"{plugin_id}: lang/{lang_file.name} placeholder mismatch for {key!r}")
         if "syntax" in plugin:
             fail(f"{plugin_id}: [plugin].syntax is removed; use a root [syntax] table")
         if "language" not in plugin.get("capabilities", []):
@@ -67,6 +93,8 @@ def main() -> None:
                     fail(f"{plugin_id}: bad setting kind {setting.get('kind')!r}")
                 if setting.get("kind") == "select" and not setting.get("options"):
                     fail(f"{plugin_id}: select setting without options")
+                if setting.get("kind") == "directory" and not setting.get("accept"):
+                    fail(f"{plugin_id}: directory setting without accept extensions")
             if compat.get("plugin_api", {}).get(plugin_id) != plugin.get("api"):
                 fail(f"{plugin_id}: compatibility.json plugin_api mismatch")
             if compat.get("plugins", {}).get(plugin_id) != plugin.get("version"):

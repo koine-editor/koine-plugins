@@ -10,6 +10,7 @@ entry = "main.lua"
 extensions = ["tex", "ltx"]
 completion = "completions.toml"
 icon = "icon.svg"
+langs = ["en", "zh-CN"]
 capabilities = ["build", "settings.own", "language", "synctex"]
 
 [syntax]
@@ -17,27 +18,102 @@ file = "syntax.toml"
 completion_trigger = "\\"
 
 [[settings]]
-key = "renderer"
-kind = "select"
-label = "Renderer"
-help = "Tool used when the command override is empty."
-options = ["latexmk", "xelatex", "pdflatex", "tectonic"]
-default = "latexmk"
+key = "clean_temp"
+kind = "toggle"
+group = "General"
+label = "Delete temporary files"
+help = "Remove LaTeX auxiliary files after a build. The SyncTeX file is kept for forward and inverse sync."
+default_on = true
+
+[[settings]]
+key = "macro_dir"
+kind = "directory"
+group = "General"
+label = "Macro package folder"
+help = "Imported .sty files are kept here and searched during builds so \\usepackage{name} finds name.sty."
+accept = ["sty"]
+
+[[settings]]
+key = "inject_macro_path"
+kind = "toggle"
+group = "General"
+label = "Inject macro search path during builds"
+help = "Adds the Koine macro folder to TEXINPUTS for every build, including custom commands."
+default_on = true
+
+[[settings]]
+key = "custom_command"
+kind = "toggle"
+group = "Build mode"
+label = "Use custom command"
+help = "When enabled, all generated startup options are ignored and the command below is used verbatim."
+default_on = false
 
 [[settings]]
 key = "command"
 kind = "text"
-label = "Build command override"
-help = "Leave empty to use the selected renderer. Placeholders: {file} {name} {stem} {dir} {out}"
+group = "Build mode"
+label = "Custom build command"
+help = "Placeholders: {file} {name} {stem} {dir} {out} {macro_dir}"
 placeholder = "latexmk -pdf -synctex=1 -interaction=nonstopmode -file-line-error {name}"
 default_text = ""
+disabled_when = [{ key = "custom_command", equals = false }]
 
 [[settings]]
-key = "clean_temp"
+key = "renderer"
+kind = "select"
+group = "Generated startup arguments"
+label = "Renderer"
+help = "Tool used when custom command mode is off."
+options = ["latexmk", "xelatex", "pdflatex", "tectonic"]
+default = "latexmk"
+disabled_when = [{ key = "custom_command", equals = true }]
+
+[[settings]]
+key = "synctex"
 kind = "toggle"
-label = "Delete temporary files"
-help = "Remove LaTeX auxiliary files after a build. The SyncTeX file is kept for forward and inverse sync."
+group = "Generated startup arguments"
+label = "SyncTeX"
+help = "Add -synctex=1 for forward and inverse search."
 default_on = true
+disabled_when = [{ key = "custom_command", equals = true }, { key = "renderer", equals = "tectonic" }]
+
+[[settings]]
+key = "file_line_error"
+kind = "toggle"
+group = "Generated startup arguments"
+label = "file-line-error"
+help = "Pass -file-line-error to the TeX engine."
+default_on = true
+disabled_when = [{ key = "custom_command", equals = true }, { key = "renderer", equals = "tectonic" }]
+
+[[settings]]
+key = "interaction"
+kind = "select"
+group = "Generated startup arguments"
+label = "Interaction"
+help = "TeX interaction mode passed with -interaction=..."
+options = ["nonstopmode", "errorstopmode", "scrollmode", "batchmode"]
+default = "nonstopmode"
+disabled_when = [{ key = "custom_command", equals = true }, { key = "renderer", equals = "tectonic" }]
+
+[[settings]]
+key = "shell_escape"
+kind = "toggle"
+group = "Generated startup arguments"
+label = "Shell escape"
+help = "Allow restricted shell commands with -shell-escape. Only enable for documents you trust."
+default_on = false
+disabled_when = [{ key = "custom_command", equals = true }, { key = "renderer", equals = "tectonic" }]
+
+[[settings]]
+key = "extra_args"
+kind = "text"
+group = "Generated startup arguments"
+label = "Extra arguments"
+help = "Additional arguments appended to the generated command before the input file."
+default_text = ""
+disabled_when = [{ key = "custom_command", equals = true }]
 
 [[outline]]
 pattern = "^\\s*\\\\part\\*?\\s*\\{([^}]*)\\}"
