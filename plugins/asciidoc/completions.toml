@@ -1,0 +1,104 @@
+[[items]]
+label = ":toc:"
+insert = ":toc:"
+detail = "Table of contents attribute"
+
+[[items]]
+label = ":toclevels:"
+insert = ":toclevels: 3"
+detail = "TOC levels"
+
+[[items]]
+label = ":icons: font"
+insert = ":icons: font"
+detail = "Icons attribute"
+
+[[items]]
+label = ":source-highlighter:"
+insert = ":source-highlighter: highlight.js"
+detail = "Highlighter"
+
+[[items]]
+label = "include::"
+insert = "include::[]"
+detail = "Include file"
+
+[[items]]
+label = "image::"
+insert = "image::[]"
+detail = "Image"
+
+[[items]]
+label = "link:"
+insert = "link:[]"
+detail = "Link"
+
+[[items]]
+label = "xref:"
+insert = "xref:[]"
+detail = "Cross reference"
+
+[[items]]
+label = "ifdef::"
+insert = "ifdef::[]\n\nendif::[]"
+detail = "Conditional block"
+
+[[items]]
+label = "ifndef::"
+insert = "ifndef::[]\n\nendif::[]"
+detail = "Negative conditional block"
+
+[[items]]
+label = "endif::"
+insert = "endif::[]"
+detail = "End conditional"
+
+[[items]]
+label = "[source,"
+insert = "[source,]\n----\n\n----"
+detail = "Source code block"
+
+[[items]]
+label = "[NOTE]"
+insert = "[NOTE]\n====\n\n===="
+detail = "Note block"
+
+[[items]]
+label = "[TIP]"
+insert = "[TIP]\n====\n\n===="
+detail = "Tip block"
+
+[[items]]
+label = "[WARNING]"
+insert = "[WARNING]\n====\n\n===="
+detail = "Warning block"
+
+[[items]]
+label = "[IMPORTANT]"
+insert = "[IMPORTANT]\n====\n\n===="
+detail = "Important block"
+
+[[items]]
+label = "[CAUTION]"
+insert = "[CAUTION]\n====\n\n===="
+detail = "Caution block"
+
+[[items]]
+label = "----"
+insert = "----\n\n----"
+detail = "Listing block"
+
+[[items]]
+label = "===="
+insert = "====\n\n===="
+detail = "Example block"
+
+[[items]]
+label = "...."
+insert = "....\n\n...."
+detail = "Literal block"
+
+[[items]]
+label = "****"
+insert = "****\n\n****"
+detail = "Sidebar block"

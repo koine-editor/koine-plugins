@@ -1,6 +1,6 @@
 # Koine Plugins
 
-All language support in Koine comes from plugins: a Lua program plus a `plugin.toml` manifest. The editor ships no bundled plugins. This repository is the official plugin repository and contains the `typst`, `latex` and `roff` plugins. During development Koine discovers them from a sibling checkout (`../koine-plugins/plugins`) or `KOINE_PLUGINS_DIR`; release packages do not include them.
+All language support in Koine comes from plugins: a Lua program plus a `plugin.toml` manifest. The editor ships no bundled plugins. This repository is the official plugin repository and contains the `typst`, `tex`, `roff`, `bibtex` and `asciidoc` plugins. During development Koine discovers them from a sibling checkout (`../koine-plugins/plugins`) or `KOINE_PLUGINS_DIR`; release packages do not include them.
 
 ## Discovery
 
@@ -62,8 +62,8 @@ signed_at = "2026-12-31"
 
 ```toml
 [plugin]
-id = "latex"             # lowercase letters, digits, . - _
-name = "LaTeX"
+id = "tex"               # lowercase letters, digits, . - _
+name = "TeX"
 version = "0.1.0"        # plugin's own version
 api = "v1.0"             # host API version
 description = "..."
@@ -72,6 +72,8 @@ authors = ["Koine"]
 entry = "main.lua"       # relative path inside the plugin directory
 syntax = "latex"         # core editor mode: typst / latex / roff / bibtex / asciidoc / plain
 extensions = ["tex", "ltx"]
+completion = "completions.toml"  # optional relative path to completion items
+icon = "icon.svg"                # optional relative path (.svg / .png / .jpg / .webp)
 capabilities = ["build", "settings.own", "language"]
 
 [[settings]]
@@ -110,6 +112,8 @@ Capabilities whitelist: `build`, `settings.own`, `language`; unknown capabilitie
 
 Outline rule fields: `pattern` (regex), `level` or `level_group` + `level_offset`, `title_group` (default 1), `strip_marks`.
 
+Plugin fields: `completion` points to a TOML file with `[[items]]` entries (`label`, optional `insert`, optional `detail`) loaded into the editor's completion popup; `icon` points to an image (max 512 KiB) shown in plugin cards, settings and the language selector. Both paths must be relative and stay inside the plugin directory.
+
 ## API `v1.0`
 
 Host API is `v1.0`. A plugin with `api = "v1.0"` must share the host major version and must not require a newer minor version; incompatible plugins are rejected before import or load. Backward-compatible additions bump the minor; renames, semantic changes or removed capabilities bump the major.
@@ -129,12 +133,14 @@ Tables:
     stdout = "{out}/{stem}.pdf",            -- optional, redirects stdout to a file
     log_format = "latex",                   -- optional, "latex" parses .log into structured diagnostics
     timeout_secs = 180,
+    watch = false,                          -- optional, true runs a persistent watch command
   }
   ```
+  When `watch = true` the host starts `cmd` once, streams its output to the build log, treats the artifact as a continuous build target and stops it when the document changes or the user cancels.
   The host expands placeholders: `{file} {name} {stem} {dir} {out}` (`{out}` = `<dir>/.koine`).
 - `language`: `koine.language.define({ format = function(action, selection) ... end, symbol = function(item) ... end })`
   - `format` returns `{ before, after }` or `{ line_prefix }`; `action` is `heading/bold/italic/code/math/list/link`
-  - `symbol` returns the inserted string (`item = { id, label, latex, typst }`)
+  - `symbol` returns the inserted string (`item = { id, label, latex, typst }`); plugins should return syntax for their own language (TeX commands, Typst `#sym.*`/math functions, Roff escapes, AsciiDoc references) rather than raw characters
 
 ## Update source
 
@@ -148,14 +154,14 @@ A plugin may declare `[update] manifest = "..."`; it must be HTTPS (HTTP on `127
   "generated_at": "2026-12-31T00:00:00Z",
   "plugins": [
     {
-      "id": "latex",
-      "name": "LaTeX",
+      "id": "tex",
+      "name": "TeX",
       "api": "v1.0",
       "version": "0.1.1",
-      "file": "latex-0.1.1.knx",
+      "file": "tex-0.1.1.knx",
       "size": 1234,
       "sha256": "<64 hex characters>",
-      "url": "https://.../latex-0.1.1.knx",
+      "url": "https://.../tex-0.1.1.knx",
       "notes": "Release notes."
     }
   ]
@@ -169,8 +175,8 @@ The host offers an update only when the manifest version is strictly greater tha
 - `tools/pack-plugin.py`: pack `.knx`, sign and verify with Ed25519
   ```sh
   python3 tools/pack-plugin.py --new-key ~/koine-plugin-key.pem
-  python3 tools/pack-plugin.py plugins/latex --key ~/koine-plugin-key.pem
-  python3 tools/pack-plugin.py --verify release/latex-0.1.0.knx
+  python3 tools/pack-plugin.py plugins/tex --key ~/koine-plugin-key.pem
+  python3 tools/pack-plugin.py --verify release/tex-0.1.0.knx
   ```
 - `tools/make-latest.py`: scan `release/*.knx` and generate `latest.json`
 - `tools/check-plugins.py`: verify manifests against `compatibility.json`
@@ -182,6 +188,8 @@ The host offers an update only when the manifest version is strictly greater tha
 
 | id | extensions | notes |
 |---|---|---|
-| `typst` | `.typ` | command setting; Typst syntax/outline/format/symbol hooks |
-| `latex` | `.tex` `.ltx` | `renderer` select (latexmk / xelatex / pdflatex / tectonic) + command override; `.log` diagnostics |
+| `typst` | `.typ` | command setting with continuous `typst watch` mode; Typst syntax/outline/format/symbol hooks |
+| `tex` | `.tex` `.ltx` | `renderer` select (latexmk / xelatex / pdflatex / tectonic) + command override; `.log` diagnostics |
 | `roff` | `.roff` `.man` `.ms` `.me` `.mom` `.1`-`.9` | `macro` select (ms / me / mom / man) + command override; groff PDF output; troff syntax/outline/format/symbol hooks |
+| `bibtex` | `.bib` | BibTeX syntax and entry-key outline (no build hook) |
+| `asciidoc` | `.adoc` `.asciidoc` `.ad` | command override (default `asciidoctor-pdf`); AsciiDoc syntax, outline, format/symbol hooks |

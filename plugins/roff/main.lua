@@ -33,6 +33,35 @@ koine.language.define({
     return nil
   end,
   symbol = function(item)
-    return item.label
+    local id = item.id or ""
+    local templates = {
+      ["tpl.section"] = ".SH ",
+      ["tpl.subsection"] = ".SS ",
+      ["tpl.bold"] = "\\fB\\fR",
+      ["tpl.italic"] = "\\fI\\fR",
+      ["tpl.code"] = "\\f[CR]\\fR",
+      ["tpl.itemize"] = ".IP \\(bu 2\n",
+      ["tpl.bullet"] = ".IP \\(bu 2\n",
+      ["tpl.enumerate"] = ".IP 1. 2\n",
+      ["tpl.enum"] = ".IP 1. 2\n",
+    }
+    if templates[id] then
+      return templates[id]
+    end
+    local label = item.label or ""
+    local count = 0
+    local only = nil
+    for _, code in utf8.codes(label) do
+      count = count + 1
+      only = code
+    end
+    if count == 1 and only and only >= 128 then
+      return string.format("\\[u%04X]", only)
+    end
+    if item.latex ~= nil and item.latex ~= "" and count > 1 then
+      -- combining forms do not have a single groff glyph
+      return label
+    end
+    return label
   end,
 })

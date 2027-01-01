@@ -1,0 +1,49 @@
+[plugin]
+id = "asciidoc"
+name = "AsciiDoc"
+version = "0.1.0"
+api = "v1.0"
+description = "AsciiDoc language support: syntax, outline, formatting and PDF build."
+license = "BSD-2-Clause"
+authors = ["Koine"]
+entry = "main.lua"
+syntax = "asciidoc"
+extensions = ["adoc", "asciidoc", "ad"]
+completion = "completions.toml"
+icon = "icon.svg"
+capabilities = ["build", "settings.own", "language"]
+
+[[settings]]
+key = "command"
+kind = "text"
+label = "Build command"
+help = "Placeholders: {file} {name} {stem} {dir} {out}"
+default_text = "asciidoctor-pdf -o {out}/{stem}.pdf {file}"
+
+[[outline]]
+pattern = "^=\\s+(.+)$"
+level = 0
+title_group = 1
+
+[[outline]]
+pattern = "^==\\s+(.+)$"
+level = 1
+title_group = 1
+
+[[outline]]
+pattern = "^===\\s+(.+)$"
+level = 2
+title_group = 1
+
+[[outline]]
+pattern = "^====\\s+(.+)$"
+level = 3
+title_group = 1
+
+[[outline]]
+pattern = "^=====\\s+(.+)$"
+level = 4
+title_group = 1
+
+[update]
+manifest = "https://raw.githubusercontent.com/koine-editor/koine-plugins/main/latest.json"

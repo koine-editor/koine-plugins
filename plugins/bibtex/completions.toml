@@ -1,0 +1,159 @@
+[[items]]
+label = "article"
+insert = "@article{key,\n  author = {},\n  title = {},\n  journal = {},\n  year = {}\n}"
+detail = "Article"
+
+[[items]]
+label = "book"
+insert = "@book{key,\n  author = {},\n  title = {},\n  publisher = {},\n  year = {}\n}"
+detail = "Book"
+
+[[items]]
+label = "inproceedings"
+insert = "@inproceedings{key,\n  author = {},\n  title = {},\n  booktitle = {},\n  year = {}\n}"
+detail = "Conference paper"
+
+[[items]]
+label = "incollection"
+insert = "@incollection{key,\n  author = {},\n  title = {},\n  booktitle = {},\n  publisher = {},\n  year = {}\n}"
+detail = "Book chapter"
+
+[[items]]
+label = "phdthesis"
+insert = "@phdthesis{key,\n  author = {},\n  title = {},\n  school = {},\n  year = {}\n}"
+detail = "PhD thesis"
+
+[[items]]
+label = "mastersthesis"
+insert = "@mastersthesis{key,\n  author = {},\n  title = {},\n  school = {},\n  year = {}\n}"
+detail = "Master thesis"
+
+[[items]]
+label = "techreport"
+insert = "@techreport{key,\n  author = {},\n  title = {},\n  institution = {},\n  year = {}\n}"
+detail = "Technical report"
+
+[[items]]
+label = "misc"
+insert = "@misc{key,\n  author = {},\n  title = {},\n  year = {}\n}"
+detail = "Misc"
+
+[[items]]
+label = "online"
+insert = "@online{key,\n  author = {},\n  title = {},\n  url = {},\n  year = {}\n}"
+detail = "Online resource"
+
+[[items]]
+label = "manual"
+insert = "@manual{key,\n  title = {},\n  year = {}\n}"
+detail = "Manual"
+
+[[items]]
+label = "proceedings"
+insert = "@proceedings{key,\n  title = {},\n  year = {}\n}"
+detail = "Proceedings"
+
+[[items]]
+label = "author"
+insert = "author = {}"
+detail = "Author field"
+
+[[items]]
+label = "title"
+insert = "title = {}"
+detail = "Title field"
+
+[[items]]
+label = "year"
+insert = "year = {}"
+detail = "Year field"
+
+[[items]]
+label = "journal"
+insert = "journal = {}"
+detail = "Journal field"
+
+[[items]]
+label = "booktitle"
+insert = "booktitle = {}"
+detail = "Book title field"
+
+[[items]]
+label = "publisher"
+insert = "publisher = {}"
+detail = "Publisher field"
+
+[[items]]
+label = "volume"
+insert = "volume = {}"
+detail = "Volume field"
+
+[[items]]
+label = "number"
+insert = "number = {}"
+detail = "Number field"
+
+[[items]]
+label = "pages"
+insert = "pages = {}"
+detail = "Pages field"
+
+[[items]]
+label = "doi"
+insert = "doi = {}"
+detail = "DOI field"
+
+[[items]]
+label = "url"
+insert = "url = {}"
+detail = "URL field"
+
+[[items]]
+label = "note"
+insert = "note = {}"
+detail = "Note field"
+
+[[items]]
+label = "editor"
+insert = "editor = {}"
+detail = "Editor field"
+
+[[items]]
+label = "address"
+insert = "address = {}"
+detail = "Address field"
+
+[[items]]
+label = "month"
+insert = "month = {}"
+detail = "Month field"
+
+[[items]]
+label = "school"
+insert = "school = {}"
+detail = "School field"
+
+[[items]]
+label = "institution"
+insert = "institution = {}"
+detail = "Institution field"
+
+[[items]]
+label = "isbn"
+insert = "isbn = {}"
+detail = "ISBN field"
+
+[[items]]
+label = "issn"
+insert = "issn = {}"
+detail = "ISSN field"
+
+[[items]]
+label = "keywords"
+insert = "keywords = {}"
+detail = "Keywords field"
+
+[[items]]
+label = "abstract"
+insert = "abstract = {}"
+detail = "Abstract field"

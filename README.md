@@ -1,6 +1,6 @@
 # Koine Plugins
 
-Official Koine language plugins: Typst, LaTeX and Roff.
+Official Koine language plugins: Typst, TeX, Roff, BibTeX and AsciiDoc.
 
 This repository is separate from the Koine editor repository. The editor ships
 with no bundled plugins; install `.knx` packages from the editor's
@@ -9,7 +9,7 @@ development.
 
 ## Layout
 
-- `plugins/<id>/` - plugin source (`plugin.toml`, `main.lua`)
+- `plugins/<id>/` - plugin source (`plugin.toml`, `main.lua`, optional `completions.toml` and `icon.svg`)
 - `tools/pack-plugin.py` - pack, sign and verify `.knx` packages (Ed25519)
 - `tools/make-latest.py` - generate `latest.json` from `release/*.knx`
 - `tools/check-plugins.py` and `tools/check.sh` - manifest and package checks
@@ -22,16 +22,18 @@ development.
 
 | id | extensions | notes |
 |---|---|---|
-| `typst` | `.typ` | command template setting, outline, format/symbol hooks |
-| `latex` | `.tex` `.ltx` | renderer select + command override, `.log` diagnostics |
+| `typst` | `.typ` | command template setting, continuous `typst watch` mode, outline, format/symbol hooks |
+| `tex` | `.tex` `.ltx` | renderer select + command override, `.log` diagnostics |
 | `roff` | `.roff` `.man` `.ms` `.me` `.mom` `.1`-`.9` | macro package select + command override, groff PDF, troff hooks |
+| `bibtex` | `.bib` | BibTeX syntax and entry-key outline |
+| `asciidoc` | `.adoc` `.asciidoc` `.ad` | command override (default `asciidoctor-pdf`), AsciiDoc syntax/outline/format hooks |
 
 ## Packaging
 
 ```sh
 python3 tools/pack-plugin.py --new-key ~/koine-plugin-key.pem
-python3 tools/pack-plugin.py plugins/latex --key ~/koine-plugin-key.pem
-python3 tools/pack-plugin.py --verify release/latex-0.1.0.knx
+python3 tools/pack-plugin.py plugins/tex --key ~/koine-plugin-key.pem
+python3 tools/pack-plugin.py --verify release/tex-0.1.0.knx
 python3 tools/make-latest.py --dir release
 ./tools/check.sh
 ```

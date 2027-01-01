@@ -1,0 +1,194 @@
+[[items]]
+label = ".SH"
+insert = ".SH "
+detail = "Section heading"
+
+[[items]]
+label = ".SS"
+insert = ".SS "
+detail = "Subsection heading"
+
+[[items]]
+label = ".NH"
+insert = ".NH "
+detail = "Numbered heading"
+
+[[items]]
+label = ".PP"
+insert = ".PP "
+detail = "Paragraph"
+
+[[items]]
+label = ".LP"
+insert = ".LP "
+detail = "Paragraph (left)"
+
+[[items]]
+label = ".IP"
+insert = ".IP "
+detail = "Indented paragraph"
+
+[[items]]
+label = ".TP"
+insert = ".TP "
+detail = "Tagged paragraph"
+
+[[items]]
+label = ".B"
+insert = ".B "
+detail = "Bold"
+
+[[items]]
+label = ".I"
+insert = ".I "
+detail = "Italic"
+
+[[items]]
+label = ".BR"
+insert = ".BR "
+detail = "Bold roman"
+
+[[items]]
+label = ".BI"
+insert = ".BI "
+detail = "Bold italic"
+
+[[items]]
+label = ".IR"
+insert = ".IR "
+detail = "Italic roman"
+
+[[items]]
+label = ".RB"
+insert = ".RB "
+detail = "Roman bold"
+
+[[items]]
+label = ".RI"
+insert = ".RI "
+detail = "Roman italic"
+
+[[items]]
+label = ".nf"
+insert = ".nf "
+detail = "No fill"
+
+[[items]]
+label = ".fi"
+insert = ".fi "
+detail = "Fill"
+
+[[items]]
+label = ".sp"
+insert = ".sp "
+detail = "Space"
+
+[[items]]
+label = ".br"
+insert = ".br "
+detail = "Break"
+
+[[items]]
+label = ".ce"
+insert = ".ce "
+detail = "Center"
+
+[[items]]
+label = ".na"
+insert = ".na "
+detail = "No adjust"
+
+[[items]]
+label = ".ad"
+insert = ".ad "
+detail = "Adjust"
+
+[[items]]
+label = ".hy"
+insert = ".hy "
+detail = "Hyphenation"
+
+[[items]]
+label = ".ds"
+insert = ".ds "
+detail = "Define string"
+
+[[items]]
+label = ".nr"
+insert = ".nr "
+detail = "Define number"
+
+[[items]]
+label = ".so"
+insert = ".so "
+detail = "Source file"
+
+[[items]]
+label = ".TH"
+insert = ".TH "
+detail = "Man title"
+
+[[items]]
+label = ".TL"
+insert = ".TL "
+detail = "Document title"
+
+[[items]]
+label = ".AU"
+insert = ".AU "
+detail = "Author"
+
+[[items]]
+label = ".AI"
+insert = ".AI "
+detail = "Author institution"
+
+[[items]]
+label = ".AB"
+insert = ".AB "
+detail = "Abstract begin"
+
+[[items]]
+label = ".AE"
+insert = ".AE "
+detail = "Abstract end"
+
+[[items]]
+label = ".QS"
+insert = ".QS "
+detail = "Quote start"
+
+[[items]]
+label = ".QE"
+insert = ".QE "
+detail = "Quote end"
+
+[[items]]
+label = ".TS"
+insert = ".TS "
+detail = "Table start"
+
+[[items]]
+label = ".TE"
+insert = ".TE "
+detail = "Table end"
+
+[[items]]
+label = ".EQ"
+insert = ".EQ "
+detail = "Equation start"
+
+[[items]]
+label = ".EN"
+insert = ".EN "
+detail = "Equation end"
+
+[[items]]
+label = ".PS"
+insert = ".PS "
+detail = "Picture start"
+
+[[items]]
+label = ".PE"
+insert = ".PE "
+detail = "Picture end"

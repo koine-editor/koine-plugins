@@ -9,6 +9,8 @@ authors = ["Koine"]
 entry = "main.lua"
 syntax = "typst"
 extensions = ["typ"]
+completion = "completions.toml"
+icon = "icon.svg"
 capabilities = ["build", "settings.own", "language"]
 
 [[settings]]
@@ -17,6 +19,13 @@ kind = "text"
 label = "Build command"
 help = "Placeholders: {file} {name} {stem} {dir} {out}"
 default_text = "typst compile --root {dir} {file} {out}/{stem}.pdf"
+
+[[settings]]
+key = "continuous"
+kind = "toggle"
+label = "Continuous mode (typst watch)"
+help = "Keep typst watch running and refresh the preview when the PDF changes."
+default_on = true
 
 [[outline]]
 pattern = "^\\s*(=+)\\s+(.*?)\\s*$"

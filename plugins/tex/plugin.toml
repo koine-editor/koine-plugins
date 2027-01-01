@@ -1,14 +1,16 @@
 [plugin]
-id = "latex"
-name = "LaTeX"
+id = "tex"
+name = "TeX"
 version = "0.1.0"
 api = "v1.0"
-description = "LaTeX language support: syntax, outline, build and log diagnostics."
+description = "TeX/LaTeX language support: syntax, outline, build and log diagnostics."
 license = "BSD-2-Clause"
 authors = ["Koine"]
 entry = "main.lua"
 syntax = "latex"
 extensions = ["tex", "ltx"]
+completion = "completions.toml"
+icon = "icon.svg"
 capabilities = ["build", "settings.own", "language"]
 
 [[settings]]

@@ -1,0 +1,304 @@
+[[items]]
+label = "set"
+insert = "#set "
+detail = "Set rule"
+
+[[items]]
+label = "show"
+insert = "#show: "
+detail = "Show rule"
+
+[[items]]
+label = "let"
+insert = "#let  = "
+detail = "Let binding"
+
+[[items]]
+label = "import"
+insert = "#import \"\""
+detail = "Import module"
+
+[[items]]
+label = "include"
+insert = "#include \"\""
+detail = "Include file"
+
+[[items]]
+label = "figure"
+insert = "#figure(\n  \n)"
+detail = "Figure"
+
+[[items]]
+label = "image"
+insert = "#image(\"\", width: 100%)"
+detail = "Image"
+
+[[items]]
+label = "table"
+insert = "#table(\n  columns: ,\n  \n)"
+detail = "Table"
+
+[[items]]
+label = "grid"
+insert = "#grid(\n  columns: ,\n  \n)"
+detail = "Grid"
+
+[[items]]
+label = "stack"
+insert = "#stack("
+detail = "Stack"
+
+[[items]]
+label = "columns"
+insert = "#columns("
+detail = "Columns"
+
+[[items]]
+label = "place"
+insert = "#place("
+detail = "Place"
+
+[[items]]
+label = "align"
+insert = "#align(center, )"
+detail = "Align"
+
+[[items]]
+label = "text"
+insert = "#text(size: , )"
+detail = "Text"
+
+[[items]]
+label = "heading"
+insert = "#heading()"
+detail = "Heading"
+
+[[items]]
+label = "link"
+insert = "#link(\"\")[]"
+detail = "Link"
+
+[[items]]
+label = "cite"
+insert = "#cite(<>)"
+detail = "Citation"
+
+[[items]]
+label = "bibliography"
+insert = "#bibliography(\"\")"
+detail = "Bibliography"
+
+[[items]]
+label = "label"
+insert = "#label(\"\")\n"
+detail = "Label"
+
+[[items]]
+label = "ref"
+insert = "#ref(<>)\n"
+detail = "Reference"
+
+[[items]]
+label = "footnote"
+insert = "#footnote[]"
+detail = "Footnote"
+
+[[items]]
+label = "list"
+insert = "#list("
+detail = "List"
+
+[[items]]
+label = "enum"
+insert = "#enum("
+detail = "Enumeration"
+
+[[items]]
+label = "terms"
+insert = "#terms("
+detail = "Terms"
+
+[[items]]
+label = "equation"
+insert = "#equation("
+detail = "Equation"
+
+[[items]]
+label = "box"
+insert = "#box("
+detail = "Box"
+
+[[items]]
+label = "block"
+insert = "#block("
+detail = "Block"
+
+[[items]]
+label = "rect"
+insert = "#rect("
+detail = "Rectangle"
+
+[[items]]
+label = "circle"
+insert = "#circle("
+detail = "Circle"
+
+[[items]]
+label = "line"
+insert = "#line("
+detail = "Line"
+
+[[items]]
+label = "path"
+insert = "#path("
+detail = "Path"
+
+[[items]]
+label = "page"
+insert = "#page("
+detail = "Page setup"
+
+[[items]]
+label = "par"
+insert = "#par("
+detail = "Paragraph"
+
+[[items]]
+label = "h"
+insert = "#h("
+detail = "Horizontal space"
+
+[[items]]
+label = "v"
+insert = "#v("
+detail = "Vertical space"
+
+[[items]]
+label = "outline"
+insert = "#outline()"
+detail = "Outline"
+
+[[items]]
+label = "raw"
+insert = "#raw(\"\", lang: \"\")"
+detail = "Raw text"
+
+[[items]]
+label = "underline"
+insert = "#underline[]"
+detail = "Underline"
+
+[[items]]
+label = "strike"
+insert = "#strike[]"
+detail = "Strikethrough"
+
+[[items]]
+label = "highlight"
+insert = "#highlight[]"
+detail = "Highlight"
+
+[[items]]
+label = "super"
+insert = "#super[]"
+detail = "Superscript"
+
+[[items]]
+label = "sub"
+insert = "#sub[]"
+detail = "Subscript"
+
+[[items]]
+label = "smallcaps"
+insert = "#smallcaps[]"
+detail = "Small caps"
+
+[[items]]
+label = "strong"
+insert = "#strong[]"
+detail = "Strong"
+
+[[items]]
+label = "emph"
+insert = "#emph[]"
+detail = "Emphasis"
+
+[[items]]
+label = "calc"
+insert = "#calc."
+detail = "Calculation"
+
+[[items]]
+label = "sys"
+insert = "#sys."
+detail = "System"
+
+[[items]]
+label = "lorem"
+insert = "#lorem()"
+detail = "Lorem ipsum"
+
+[[items]]
+label = "panic"
+insert = "#panic()"
+detail = "Panic"
+
+[[items]]
+label = "assert"
+insert = "#assert()"
+detail = "Assert"
+
+[[items]]
+label = "repr"
+insert = "#repr()"
+detail = "Representation"
+
+[[items]]
+label = "str"
+insert = "#str()"
+detail = "String"
+
+[[items]]
+label = "int"
+insert = "#int()"
+detail = "Integer"
+
+[[items]]
+label = "float"
+insert = "#float()"
+detail = "Float"
+
+[[items]]
+label = "array"
+insert = "#array()"
+detail = "Array"
+
+[[items]]
+label = "dict"
+insert = "#dict()"
+detail = "Dictionary"
+
+[[items]]
+label = "content"
+insert = "#content()"
+detail = "Content"
+
+[[items]]
+label = "none"
+insert = "#none"
+detail = "None"
+
+[[items]]
+label = "auto"
+insert = "#auto"
+detail = "Auto"
+
+[[items]]
+label = "true"
+insert = "#true"
+detail = "True"
+
+[[items]]
+label = "false"
+insert = "#false"
+detail = "False"
