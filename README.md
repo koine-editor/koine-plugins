@@ -24,7 +24,8 @@ development.
 |---|---|---|
 | `typst` | `.typ` | command template setting, continuous `typst watch` mode, outline, format/symbol hooks |
 | `tex` | `.tex` `.ltx` | renderer select + command override, `.log` diagnostics |
-| `roff` | `.roff` `.man` `.ms` `.me` `.mom` `.1`-`.9` | macro package select + command override, groff PDF, troff hooks |
+| `roff` | `.roff` `.ms` `.me` `.mom` | macro package select + command override, groff PDF, troff hooks |
+| `man` | `.man` `.1`-`.9` | Roff man pages rendered with `mandoc` (HTML and terminal previews) |
 | `bibtex` | `.bib` | BibTeX syntax and entry-key outline |
 | `asciidoc` | `.adoc` `.asciidoc` `.ad` | command override (default `asciidoctor-pdf`), AsciiDoc syntax/outline/format hooks |
 

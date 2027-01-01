@@ -8,13 +8,15 @@
     "bibtex": "v1.0",
     "roff": "v1.0",
     "typst": "v1.0",
-    "tex": "v1.0"
+    "tex": "v1.0",
+    "man": "v1.0"
   },
   "plugins": {
     "asciidoc": "0.1.0",
     "bibtex": "0.1.0",
     "roff": "0.1.0",
     "typst": "0.1.0",
-    "tex": "0.1.0"
+    "tex": "0.1.0",
+    "man": "0.1.0"
   }
 }

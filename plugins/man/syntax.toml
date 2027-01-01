@@ -1,0 +1,30 @@
+# Declarative syntax rules for man(7)/mdoc(7) Roff sources.
+[[rules]]
+pattern = '^\.[\"#].*'
+token = "comment"
+sol = true
+
+[[rules]]
+pattern = '^\.[A-Za-z][A-Za-z0-9]*'
+token = "keyword"
+sol = true
+
+[[rules]]
+pattern = '\\".*'
+token = "comment"
+
+[[rules]]
+pattern = '"[^"]*"'
+token = "string"
+
+[[rules]]
+pattern = '\\f(?:\[[^\]]*\]|.)'
+token = "string"
+
+[[rules]]
+pattern = '\\(?:\[[^\]]*\]|.)'
+token = "meta"
+
+[[rules]]
+pattern = '[0-9]+'
+token = "number"

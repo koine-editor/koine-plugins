@@ -1,0 +1,99 @@
+[[items]]
+label = ".TH"
+insert = ".TH 1 \"\" \"\" \"\""
+detail = "Title header"
+
+[[items]]
+label = ".SH"
+insert = ".SH "
+detail = "Section heading"
+
+[[items]]
+label = ".SS"
+insert = ".SS "
+detail = "Subsection heading"
+
+[[items]]
+label = ".PP"
+insert = ".PP"
+detail = "Paragraph"
+
+[[items]]
+label = ".TP"
+insert = ".TP"
+detail = "Tagged paragraph"
+
+[[items]]
+label = ".IP"
+insert = ".IP "
+detail = "Indented paragraph"
+
+[[items]]
+label = ".B"
+insert = ".B "
+detail = "Bold text"
+
+[[items]]
+label = ".I"
+insert = ".I "
+detail = "Italic text"
+
+[[items]]
+label = ".BR"
+insert = ".BR "
+detail = "Alternating bold and roman"
+
+[[items]]
+label = ".IR"
+insert = ".IR "
+detail = "Alternating italic and roman"
+
+[[items]]
+label = ".RB"
+insert = ".RB "
+detail = "Alternating roman and bold"
+
+[[items]]
+label = ".RI"
+insert = ".RI "
+detail = "Alternating roman and italic"
+
+[[items]]
+label = ".Nm"
+insert = ".Nm "
+detail = "Command name"
+
+[[items]]
+label = ".Nd"
+insert = ".Nd "
+detail = "One-line description"
+
+[[items]]
+label = ".Fl"
+insert = ".Fl "
+detail = "Command-line flag"
+
+[[items]]
+label = ".Ar"
+insert = ".Ar "
+detail = "Command-line argument"
+
+[[items]]
+label = ".Op"
+insert = ".Op "
+detail = "Optional argument"
+
+[[items]]
+label = ".Xr"
+insert = ".Xr "
+detail = "Cross reference"
+
+[[items]]
+label = ".Dl"
+insert = ".Dl "
+detail = "Displayed literal"
+
+[[items]]
+label = ".EX"
+insert = ".EX\n\n.EE"
+detail = "Example block"

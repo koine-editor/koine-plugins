@@ -149,8 +149,13 @@ Tables:
     log_format = "latex",                   -- optional, "latex" parses .log into structured diagnostics
     timeout_secs = 180,
     watch = false,                          -- optional, true runs a persistent watch command
+    previews = {                            -- optional; defaults to artifact as one PDF preview
+      { kind = "html", artifact = "{out}/{stem}.html" },
+      { kind = "text", artifact = "{out}/{stem}.txt", cmd = "mandoc -T utf8 {file}", stdout = "{out}/{stem}.txt" },
+    },
   }
   ```
+  Preview kinds are `pdf`, `html`, `text` and `terminal`. `artifact` without `previews` is treated as a single `pdf` preview for backward compatibility. A preview entry with `cmd` runs that command after the primary build succeeds; optional `stdout` redirects its stdout to a file (placeholders are expanded in both fields).
   When `watch = true` the host starts `cmd` once, streams its output to the build log, treats the artifact as a continuous build target and stops it when the document changes or the user cancels.
   The host expands placeholders: `{file} {name} {stem} {dir} {out}` (`{out}` = `<dir>/.koine`).
 - `language`: `koine.language.define({ format = function(action, selection) ... end, symbol = function(item) ... end })`

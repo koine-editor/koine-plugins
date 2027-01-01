@@ -1,0 +1,43 @@
+[plugin]
+id = "man"
+name = "Man"
+version = "0.1.0"
+api = "v1.0"
+description = "Roff man page support using mandoc: HTML and terminal previews."
+license = "BSD-2-Clause"
+authors = ["Koine"]
+entry = "main.lua"
+extensions = ["man", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+completion = "completions.toml"
+icon = "icon.svg"
+capabilities = ["build", "settings.own", "language"]
+
+[syntax]
+file = "syntax.toml"
+
+[[settings]]
+key = "html_command"
+kind = "text"
+label = "HTML preview command"
+help = "Leave empty to use mandoc -T html. Placeholders: {file} {name} {stem} {dir} {out}"
+default_text = ""
+
+[[settings]]
+key = "text_command"
+kind = "text"
+label = "Terminal preview command"
+help = "Leave empty to use mandoc -T utf8 -O width=68."
+default_text = ""
+
+[[outline]]
+pattern = "^\\.SH\\s+(.+)$"
+level = 0
+title_group = 1
+
+[[outline]]
+pattern = "^\\.SS\\s+(.+)$"
+level = 1
+title_group = 1
+
+[update]
+manifest = "https://raw.githubusercontent.com/koine-editor/koine-plugins/main/latest.json"
