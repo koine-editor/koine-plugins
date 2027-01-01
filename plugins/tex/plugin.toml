@@ -69,5 +69,15 @@ pattern = "^\\s*\\\\paragraph\\*?\\s*\\{([^}]*)\\}"
 level = 5
 title_group = 1
 
+[[related]]
+pattern = '^\s*\\(?:input|include|subfile)\s*\{([^}]+)\}'
+extension = "tex"
+
+[[related]]
+pattern = '^\s*\\subimport\s*\{([^}]*)\}\s*\{([^}]+)\}'
+prefix_group = 1
+target_group = 2
+extension = "tex"
+
 [update]
 manifest = "https://raw.githubusercontent.com/koine-editor/koine-plugins/main/latest.json"

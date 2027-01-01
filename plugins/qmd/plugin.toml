@@ -1,0 +1,29 @@
+[plugin]
+id = "qmd"
+name = "Quarto"
+version = "0.1.0"
+api = "v1.0"
+description = "Quarto Markdown support: syntax highlighting, outline and related file discovery."
+license = "BSD-2-Clause"
+authors = ["Koine"]
+entry = "main.lua"
+extensions = ["qmd"]
+icon = "icon.svg"
+capabilities = ["language"]
+
+[syntax]
+file = "syntax.toml"
+
+[[outline]]
+pattern = "^(#{1,6})\\s+(.+?)\\s*#*\\s*$"
+level_group = 1
+level_offset = -1
+title_group = 2
+strip_marks = true
+
+[[related]]
+pattern = '\{\{<\s*include\s+([^>\s]+)\s*>\}\}'
+extension = "qmd"
+
+[update]
+manifest = "https://raw.githubusercontent.com/koine-editor/koine-plugins/main/latest.json"

@@ -1,6 +1,6 @@
 # Koine Plugins
 
-Official Koine language plugins: Typst, TeX, Roff, BibTeX and AsciiDoc.
+Official Koine plugins: Typst, TeX, Roff, BibTeX, AsciiDoc, Quarto and the AI Assistant extension.
 
 This repository is separate from the Koine editor repository. The editor ships
 with no bundled plugins; install `.knx` packages from the editor's
@@ -14,7 +14,8 @@ development.
 - `tools/make-latest.py` - generate `latest.json` from `release/*.knx`
 - `tools/check-plugins.py` and `tools/check.sh` - manifest and package checks
 - `compatibility.json` - host API and plugin version contract
-- `latest.json` - update manifest served from the main branch
+- `catalog.json` - catalog metadata (descriptions, tools, localized install guides)
+- `latest.json` - generated, minified update manifest served from the main branch
 - `docs/plugins.md` - plugin format, API and tool documentation
 - `.github/workflows/verify.yml` - CI running `tools/check.sh`
 
@@ -28,6 +29,8 @@ development.
 | `man` | `.man` `.1`-`.9` | Roff man pages rendered with `mandoc` (HTML and terminal previews) |
 | `bibtex` | `.bib` | BibTeX syntax and entry-key outline |
 | `asciidoc` | `.adoc` `.asciidoc` `.ad` | command override (default `asciidoctor-pdf`), AsciiDoc syntax/outline/format hooks |
+| `qmd` | `.qmd` | Quarto Markdown syntax, heading outline, format/symbol hooks and `{{< include >}}` related files |
+| `ai` | — | OpenAI-compatible AI assistant panel: chat, presets, streaming, diffs with explicit apply and local chat history |
 
 ## Packaging
 
@@ -45,6 +48,16 @@ The update manifest URL used by the plugins is:
 
 See `docs/plugins.md` for the full format, API `v1.0`, trust rules and update
 source schema.
+
+## Icon sources
+
+Plugin icons use the official project wordmarks and logos:
+
+- Typst, Asciidoctor, GNU and OpenBSD: adapted from [Simple Icons](https://simpleicons.org/) (CC0 1.0).
+- LaTeX and BibTeX: official logos from Wikimedia Commons.
+- Quarto: official icon from the Quarto website assets (`quarto-dev/quarto-web`, `assets/images/quarto-icon.svg`).
+
+All names and logos are trademarks of their respective projects.
 
 ## License
 

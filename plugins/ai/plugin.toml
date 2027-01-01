@@ -1,0 +1,46 @@
+[plugin]
+id = "ai"
+name = "AI Assistant"
+version = "0.1.0"
+api = "v1.0"
+description = "OpenAI-compatible writing assistant: chat, presets, reviewable document changes and local history."
+license = "BSD-2-Clause"
+authors = ["Koine"]
+entry = "main.lua"
+extensions = []
+icon = "icon.svg"
+capabilities = ["network.http", "document.read", "document.write", "ui.panel", "ui.notify", "data.own", "settings.own"]
+
+[[settings]]
+key = "base_url"
+kind = "text"
+label = "Endpoint URL"
+help = "OpenAI-compatible URL including /v1. Local services such as Ollama can use http://127.0.0.1:11434/v1."
+placeholder = "https://api.openai.com/v1"
+default_text = "https://api.openai.com/v1"
+
+[[settings]]
+key = "model"
+kind = "text"
+label = "Model name"
+help = "Model name from your provider documentation."
+placeholder = "gpt-4o-mini"
+default_text = "gpt-4o-mini"
+
+[[settings]]
+key = "api_key"
+kind = "text"
+label = "API key"
+help = "Sent only to the endpoint above. Local services usually accept any non-empty value."
+placeholder = "sk-..."
+secret = true
+
+[[settings]]
+key = "stream"
+kind = "toggle"
+label = "Stream output"
+help = "Show text while it is being generated. Falls back to a plain JSON response when the endpoint ignores streaming."
+default_on = true
+
+[update]
+manifest = "https://raw.githubusercontent.com/koine-editor/koine-plugins/main/latest.json"

@@ -12,7 +12,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PLUGINS_DIR = ROOT / "plugins"
 COMPAT = ROOT / "compatibility.json"
-ALLOWED_CAPABILITIES = {"build", "settings.own", "language", "synctex"}
+ALLOWED_CAPABILITIES = {
+    "build",
+    "settings.own",
+    "language",
+    "synctex",
+    "network.http",
+    "document.read",
+    "document.write",
+    "ui.panel",
+    "ui.notify",
+    "data.own",
+}
 ALLOWED_KINDS = {"text", "number", "range", "toggle", "select"}
 
 
@@ -45,6 +56,22 @@ def main() -> None:
             fail(f"{plugin_id}: missing entry file {entry!r}")
         if "syntax" in plugin:
             fail(f"{plugin_id}: [plugin].syntax is removed; use a root [syntax] table")
+        if "language" not in plugin.get("capabilities", []):
+            completion = plugin.get("completion")
+            if completion:
+                completion_path = manifest_path.parent / completion
+                if not completion_path.is_file():
+                    fail(f"{plugin_id}: missing completion file {completion!r}")
+            for setting in data.get("settings", []):
+                if setting.get("kind") not in ALLOWED_KINDS:
+                    fail(f"{plugin_id}: bad setting kind {setting.get('kind')!r}")
+                if setting.get("kind") == "select" and not setting.get("options"):
+                    fail(f"{plugin_id}: select setting without options")
+            if compat.get("plugin_api", {}).get(plugin_id) != plugin.get("api"):
+                fail(f"{plugin_id}: compatibility.json plugin_api mismatch")
+            if compat.get("plugins", {}).get(plugin_id) != plugin.get("version"):
+                fail(f"{plugin_id}: compatibility.json version mismatch")
+            continue
         syntax = data.get("syntax")
         if not isinstance(syntax, dict):
             fail(f"{plugin_id}: missing [syntax] declaration")
@@ -142,6 +169,26 @@ def main() -> None:
             if not completion_path.is_file():
                 fail(f"{plugin_id}: missing completion file {completion!r}")
             tomllib.loads(completion_path.read_text(encoding="utf-8"))
+        related = data.get("related", [])
+        if not isinstance(related, list) or len(related) > 64:
+            fail(f"{plugin_id}: related rules must be a list of at most 64 entries")
+        for rule in related:
+            pattern = rule.get("pattern") if isinstance(rule, dict) else None
+            if not isinstance(pattern, str) or not pattern:
+                fail(f"{plugin_id}: related rule missing pattern")
+            try:
+                compiled = re.compile(pattern)
+            except re.error as error:
+                fail(f"{plugin_id}: invalid related pattern {pattern!r}: {error}")
+            group = rule.get("target_group", 1)
+            if not isinstance(group, int) or isinstance(group, bool) or group < 1 or group > compiled.groups:
+                fail(f"{plugin_id}: related target_group {group!r} out of range")
+            prefix = rule.get("prefix_group")
+            if prefix is not None and (not isinstance(prefix, int) or isinstance(prefix, bool) or prefix < 1 or prefix > compiled.groups):
+                fail(f"{plugin_id}: related prefix_group {prefix!r} out of range")
+            extension = rule.get("extension")
+            if extension is not None and (not isinstance(extension, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,16}", extension)):
+                fail(f"{plugin_id}: invalid related extension {extension!r}")
         for setting in data.get("settings", []):
             if setting.get("kind") not in ALLOWED_KINDS:
                 fail(f"{plugin_id}: bad setting kind {setting.get('kind')!r}")

@@ -1,4 +1,3 @@
 *.pem
-release/
 __pycache__/
 *.pyc

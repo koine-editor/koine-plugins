@@ -1,0 +1,71 @@
+# Declarative syntax rules for the Quarto Markdown editor highlighter.
+[[rules]]
+pattern = '^---+\s*$'
+token = "meta"
+sol = true
+
+[[rules]]
+pattern = '^#{1,6}\s+.*'
+token = "header"
+sol = true
+
+[[rules]]
+pattern = '^```.*'
+token = "meta"
+sol = true
+
+[[rules]]
+pattern = '^:::[A-Za-z][A-Za-z0-9_-]*.*'
+token = "meta"
+sol = true
+
+[[rules]]
+pattern = '^\s*[-+*]\s+'
+token = "operator"
+sol = true
+
+[[rules]]
+pattern = '^\s*[0-9]+[.)]\s+'
+token = "operator"
+sol = true
+
+[[rules]]
+pattern = '^\s*>\s?'
+token = "meta"
+sol = true
+
+[[rules]]
+pattern = '<!--.*-->'
+token = "comment"
+
+[[rules]]
+pattern = '\{\{<[^>]*>\}\}'
+token = "meta"
+
+[[rules]]
+pattern = 'https?://\S+'
+token = "url"
+
+[[rules]]
+pattern = '\[[^\]\n]*\]\([^)\n]*\)'
+token = "link"
+
+[[rules]]
+pattern = '`[^`\n]+`'
+token = "monospace"
+
+[[rules]]
+pattern = '\*\*?[^*\n]+\*\*?'
+token = "strong"
+
+[[rules]]
+pattern = '__?[^_\n]+__?'
+token = "emphasis"
+
+[[rules]]
+pattern = '\$[^$\n]+\$'
+token = "string"
+
+[[rules]]
+pattern = '\[@[^\]\n]+\]'
+token = "keyword"

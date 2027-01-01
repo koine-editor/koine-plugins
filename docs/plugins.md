@@ -1,6 +1,6 @@
 # Koine Plugins
 
-All language support in Koine comes from plugins: a Lua program plus a `plugin.toml` manifest. The editor ships no bundled plugins. This repository is the official plugin repository and contains the `typst`, `tex`, `roff`, `bibtex` and `asciidoc` plugins. During development Koine discovers them from a sibling checkout (`../koine-plugins/plugins`) or `KOINE_PLUGINS_DIR`; release packages do not include them.
+All language support in Koine comes from plugins: a Lua program plus a `plugin.toml` manifest. The editor ships no bundled plugins. This repository is the official plugin repository and contains the `typst`, `tex`, `roff`, `bibtex`, `asciidoc`, `qmd` and the `ai` assistant extension. During development Koine discovers them from a sibling checkout (`../koine-plugins/plugins`) or `KOINE_PLUGINS_DIR`; release packages do not include them.
 
 ## Discovery
 
@@ -112,9 +112,35 @@ Setting fields:
 - `range` / `number`: `min` / `max` / `step` / `unit`, `default` (numeric)
 - common: `key`, `kind`, `label`, `help`
 
-Capabilities whitelist: `build`, `settings.own`, `language`, `synctex`; unknown capabilities reject the plugin at load time. `synctex` tells the host the plugin produces SyncTeX data so the forward/inverse search controls are shown for its documents (the TeX plugin declares it; its renderer commands pass `-synctex=1`).
+Capabilities whitelist: `build`, `settings.own`, `language`, `synctex`, `network.http`, `document.read`, `document.write`, `ui.panel`, `ui.notify`, `data.own`; unknown capabilities reject the plugin at load time.
+
+Extended host APIs (gated by capabilities):
+
+- `network.http`: `koine.http.request(spec)` and `koine.http.stream(spec, on_chunk)`; HTTPS only, or HTTP for localhost/loopback; JSON/body request bodies, 2 MiB request limit, 8 MiB stream limit, 180 s timeout, SSE-friendly chunk callbacks.
+- `document.read` / `document.write`: `koine.document.get_text()`, `get_path()`, `get_dirty()`, `get_selection()`, `replace_text(text)` (live editor transaction, undoable).
+- `document.write`: `koine.diff.extract(text)` parses fenced `koine-diff` blocks into `{reply, patches}`; `koine.diff.apply(text, patches)` matches removed lines verbatim and fails atomically.
+- `ui.panel`: `koine.ui.register_panel({ id, title, render = fn, commands = { ... } })`, `koine.ui.update_panel(id, blocks)` for streamed panel updates.
+- `ui.notify`: `koine.ui.notify(message, level)`.
+- `data.own`: `koine.data.read(name)` and `koine.data.write(name, text)` in the plugin data directory (4 MiB limit, simple file names only).
+- `koine.json.encode(value)` / `koine.json.decode(text)` are available to all plugins.
+
+Panel content blocks (Nota-style declarative DSL): `heading`, `hero`, `text`, `fields`, `list`, `empty`, `separator`, `message`, `diff`, `buttons`, `input`.
+
+- `text`: `{ text, tone? }` with tones `muted`, `warn`, `danger`, `success`.
+- `fields`: `items = { { label, value, tone? } }`.
+- `list`: `items = { { title, subtitle?, badge?, tone? } }`.
+- `hero`: `{ title, subtitle? }` centered empty-state header.
+- `message`: `{ from = "user" | "ai" | "error", text, copy?, streaming? }`; AI messages render Markdown, user messages render as chat bubbles.
+- `diff`: `{ title?, lines = { { op = "-" | "+" | " ", text } } }`.
+- `buttons`: `items = { { label, command, args?, style? = "primary" | "danger", disabled? } }`.
+- `input`: `{ command, args?, placeholder?, submitLabel?, label?, value?, multiline?, hint?, chips?, disabled? }`; `chips` is a list of button items rendered inside the composer. Multiline inputs send with Ctrl/Cmd+Enter; single-line inputs send with Enter.
+- `ui.show(panel_id)` focuses a panel, `ui.refresh(panel_id?)` asks the host to re-render, and `ui.open_settings()` opens this plugin's host-rendered settings page.
+
+Plugin settings declared with `[[settings]]` are always edited in Settings -> Plugins -> plugin settings panel, not in the plugin sidebar; feature panels may call `koine.ui.open_settings()` to link there. `koine.settings.set(key, value)` (requires `settings.own`) validates and saves a declared setting programmatically and emits a settings-changed notification. Language-support plugins should not register panels; only feature plugins (assistant, tools, previews) use `ui.panel` and share the rightmost plugin panel through tabs. The host ignores panels declared by plugins with the `language` capability. `synctex` tells the host the plugin produces SyncTeX data so the forward/inverse search controls are shown for its documents (the TeX plugin declares it; its renderer commands pass `-synctex=1`).
 
 Outline rule fields: `pattern` (regex), `level` or `level_group` + `level_offset`, `title_group` (default 1), `strip_marks`.
+
+Related-file rule fields (`[[related]]`): `pattern` (regex), `target_group` (capture group, default 1), `prefix_group` (optional capture group prepended to the target, e.g. the directory argument of `\subimport`), `extension` (optional bare extension appended when the target has no extension). Koine uses these rules to list files referenced by the root or active document in the sidebar Files tab.
 
 Plugin fields: `completion` points to a TOML file with `items = [{ label = "...", insert = "...", detail = "..." }]` (or `[[items]]` entries) loaded into the editor's completion popup; `syntax` points to a TOML file with declarative highlighting rules; `icon` points to an image (max 512 KiB) shown in plugin cards, settings and the language selector. All paths must be relative and stay inside the plugin directory. The host has no built-in language branches: highlighting, completion trigger handling and symbol/format hooks are supplied by plugins.
 
@@ -250,3 +276,4 @@ The host offers an update only when the manifest version is strictly greater tha
 | `roff` | `.roff` `.man` `.ms` `.me` `.mom` `.1`-`.9` | `macro` select (ms / me / mom / man) + command override; groff PDF output; troff syntax/outline/format/symbol hooks |
 | `bibtex` | `.bib` | BibTeX syntax and entry-key outline (no build hook) |
 | `asciidoc` | `.adoc` `.asciidoc` `.ad` | command override (default `asciidoctor-pdf`); AsciiDoc syntax, outline, format/symbol hooks |
+| `qmd` | `.qmd` | Quarto Markdown syntax, outline, format/symbol hooks; `{{< include >}}` related files |
