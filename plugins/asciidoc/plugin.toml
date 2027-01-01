@@ -20,7 +20,7 @@ key = "command"
 kind = "text"
 label = "Build command"
 help = "Placeholders: {file} {name} {stem} {dir} {out}"
-default_text = "asciidoctor-pdf -o {out}/{stem}.pdf {file}"
+default_text = "asciidoctor-pdf -o {dir}/{stem}.pdf {file}"
 
 [[outline]]
 pattern = "^=\\s+(.+)$"

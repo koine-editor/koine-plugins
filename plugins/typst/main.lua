@@ -1,4 +1,4 @@
-local DEFAULT_COMMAND = "typst compile --root {dir} {file} {out}/{stem}.pdf"
+local DEFAULT_COMMAND = "typst compile --root {dir} {file} {dir}/{stem}.pdf"
 
 local SYMBOLS = {
   ["accent.overbrace"] = "brace.t",
@@ -349,15 +349,15 @@ local function build(ctx)
   end
   if koine.settings.get("continuous") and command == DEFAULT_COMMAND then
     return {
-      cmd = "typst watch --root {dir} {file} {out}/{stem}.pdf",
-      artifact = "{out}/{stem}.pdf",
+      cmd = "typst watch --root {dir} {file} {dir}/{stem}.pdf",
+      artifact = "{dir}/{stem}.pdf",
       timeout_secs = 180,
       watch = true,
     }
   end
   return {
     cmd = command,
-    artifact = "{out}/{stem}.pdf",
+    artifact = "{dir}/{stem}.pdf",
     timeout_secs = 180,
   }
 end

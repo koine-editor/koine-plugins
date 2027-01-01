@@ -1,20 +1,28 @@
 local RENDERERS = {
   latexmk = {
-    cmd = "latexmk -pdf -synctex=1 -interaction=nonstopmode -file-line-error -outdir={out} {name}",
+    cmd = "latexmk -pdf -synctex=1 -interaction=nonstopmode -file-line-error {name}",
     log = true,
   },
   xelatex = {
-    cmd = "xelatex -synctex=1 -interaction=nonstopmode -file-line-error -output-directory={out} {name}",
+    cmd = "xelatex -synctex=1 -interaction=nonstopmode -file-line-error {name}",
     log = true,
+    rerun = true,
   },
   pdflatex = {
-    cmd = "pdflatex -synctex=1 -interaction=nonstopmode -file-line-error -output-directory={out} {name}",
+    cmd = "pdflatex -synctex=1 -interaction=nonstopmode -file-line-error {name}",
     log = true,
+    rerun = true,
   },
   tectonic = {
-    cmd = "tectonic -X compile --outdir {out} {file}",
+    cmd = "tectonic -X compile --outdir {dir} {file}",
     log = false,
   },
+}
+
+local TEMP_SUFFIXES = {
+  ".aux", ".log", ".out", ".toc", ".lof", ".lot", ".fls",
+  ".fdb_latexmk", ".bbl", ".blg", ".bcf", ".run.xml",
+  ".nav", ".snm", ".vrb", ".xdv",
 }
 
 koine.build.define(function(ctx)
@@ -27,12 +35,20 @@ koine.build.define(function(ctx)
   end
   local spec = {
     cmd = cmd,
-    artifact = "{out}/{stem}.pdf",
+    artifact = "{dir}/{stem}.pdf",
     timeout_secs = 180,
+    rerun = override ~= "" or selected.rerun == true,
   }
   if selected.log then
-    spec.log = "{out}/{stem}.log"
+    spec.log = "{dir}/{stem}.log"
     spec.log_format = "latex"
+  end
+  if koine.settings.get("clean_temp") ~= false then
+    local cleanup = {}
+    for _, suffix in ipairs(TEMP_SUFFIXES) do
+      cleanup[#cleanup + 1] = "{dir}/{stem}" .. suffix
+    end
+    spec.cleanup = cleanup
   end
   return spec
 end)

@@ -92,7 +92,7 @@ default = "latexmk"
 key = "command"
 kind = "text"
 label = "Build command override"
-placeholder = "latexmk -pdf -outdir={out} {name}"
+placeholder = "latexmk -pdf -synctex=1 -interaction=nonstopmode -file-line-error {name}"
 default_text = ""
 
 [[outline]]
@@ -129,6 +129,37 @@ sol = true               # optional: match only at the start of a line
 
 Rules are tried in order; a plugin may define up to 512 rules (file limit 512 KiB). Patterns are validated by both the host and the plugin checker. Completion triggers are optional; when present, completions only open after the trigger and the trigger is stripped from the typed prefix before matching labels.
 
+Enter-key continuations use `[[newline]]` rules (up to 64):
+
+```toml
+[[newline]]
+pattern = '^[ \t]*\\item\b'   # matched against the current line before the cursor
+insert = '\item '                # inserted after the newline and current indentation
+```
+
+The host keeps the current line's leading whitespace and inserts `insert` on the new line. The TeX plugin uses this for `\item` lines and for `\begin{itemize}` / `enumerate` / `description`.
+
+Other optional editor behaviors in `syntax.toml`:
+
+```toml
+word_chars = '\@'          # extra characters treated as part of words (double-click selection)
+line_comment = "%"          # line comment prefix for toggle-comment (Mod-/)
+
+[[indent]]
+pattern = '^[ \t]*%+[ \t]*' # prefix copied to the next line (otherwise leading whitespace is preserved)
+
+[[environment]]
+begin = '\\begin\{([^{}]+)\}'
+end = '\\end\{([^{}]+)\}'
+end_prefix = '\\end\{'   # typing this prefix auto-fills the innermost open environment
+
+[[pair]]
+open = "{"
+close = "}"
+```
+
+`environment` rules let the host scan the document for unclosed environments: typing the `end_prefix` automatically inserts `{name}` for the innermost open environment, and typing inside `\end{...}` completes open environment names. `pair` rules enable double-click balanced selection and the `Mod-Shift-b` select-balanced-delimiters command. Up to 32 indent rules, 8 environment rules and 16 delimiter pairs are accepted.
+
 ## API `v1.0`
 
 Host API is `v1.0`. A plugin with `api = "v1.0"` must share the host major version and must not require a newer minor version; incompatible plugins are rejected before import or load. Backward-compatible additions bump the minor; renames, semantic changes or removed capabilities bump the major.
@@ -143,13 +174,18 @@ Tables:
   ```lua
   {
     cmd = "groff -Tpdf -Kutf8 -ms {file}",  -- string or array of strings
-    artifact = "{out}/{stem}.pdf",
-    log = "{out}/{stem}.log",               -- optional
+    artifact = "{dir}/{stem}.pdf",          -- default output: next to the source file
+    log = "{dir}/{stem}.log",               -- optional
     stdout = "{out}/{stem}.pdf",            -- optional, redirects stdout to a file
     log_format = "latex",                   -- optional, "latex" parses .log into structured diagnostics
     timeout_secs = 180,
+    rerun = false,                          -- optional, rerun while the LaTeX log requests another pass (up to 4 passes)
     watch = false,                          -- optional, true runs a persistent watch command
     watch_rebuild = false,                  -- optional, rerun a one-shot cmd when the source file changes (implies watch)
+    cleanup = {                             -- optional, temporary files removed after the build
+      "{dir}/{stem}.aux",
+      "{dir}/{stem}.log",
+    },
     previews = {                            -- optional; defaults to artifact as one PDF preview
       { kind = "html", artifact = "{out}/{stem}.html" },
       { kind = "text", artifact = "{out}/{stem}.txt", cmd = "mandoc -T utf8 {file}", stdout = "{out}/{stem}.txt" },
@@ -158,7 +194,7 @@ Tables:
   ```
   Preview kinds are `pdf`, `html`, `text` and `terminal`. `artifact` without `previews` is treated as a single `pdf` preview for backward compatibility. A preview entry with `cmd` runs that command after the primary build succeeds; optional `stdout` redirects its stdout to a file (placeholders are expanded in both fields).
   When `watch = true` the host starts `cmd` once, streams its output to the build log, treats the artifact as a continuous build target and stops it when the document changes or the user cancels.
-  The host expands placeholders: `{file} {name} {stem} {dir} {out}` (`{out}` = `<dir>/.koine`).
+  The host expands placeholders: `{file} {name} {stem} {dir} {out}` (`{dir}` = source directory, `{out}` = `<dir>/.koine`). `cleanup` entries are expanded the same way, must stay inside `{dir}` or `{out}`, and never delete artifacts or preview outputs. Official PDF plugins write next to the source by default; the TeX plugin removes auxiliary files unless its `Delete temporary files` setting is disabled.
 - `language`: `koine.language.define({ format = function(action, selection) ... end, symbol = function(item) ... end })`
   - `format` returns `{ before, after }` or `{ line_prefix }`; `action` is `heading/bold/italic/code/math/list/link`
   - `symbol` returns the inserted string (`item = { id, label, latex, typst }`); plugins should return syntax for their own language (TeX commands, Typst `#sym.*`/math functions, Roff escapes, AsciiDoc references) rather than raw characters

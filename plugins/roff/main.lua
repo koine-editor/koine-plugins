@@ -7,8 +7,8 @@ koine.build.define(function(ctx)
   end
   return {
     cmd = cmd,
-    artifact = "{out}/{stem}.pdf",
-    stdout = "{out}/{stem}.pdf",
+    artifact = "{dir}/{stem}.pdf",
+    stdout = "{dir}/{stem}.pdf",
     timeout_secs = 180,
   }
 end)

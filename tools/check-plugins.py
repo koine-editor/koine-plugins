@@ -59,7 +59,8 @@ def main() -> None:
         trigger = syntax.get("completion_trigger")
         if trigger is not None and (not isinstance(trigger, str) or not trigger or len(trigger) > 8 or any(c.isspace() for c in trigger)):
             fail(f"{plugin_id}: invalid completion_trigger {trigger!r}")
-        rules = tomllib.loads(syntax_path.read_text(encoding="utf-8")).get("rules", [])
+        syntax_data = tomllib.loads(syntax_path.read_text(encoding="utf-8"))
+        rules = syntax_data.get("rules", [])
         if not rules or len(rules) > 512:
             fail(f"{plugin_id}: syntax file {syntax_file!r} must define 1-512 rules")
         for rule in rules:
@@ -75,6 +76,66 @@ def main() -> None:
                 re.compile(pattern)
             except re.error as error:
                 fail(f"{plugin_id}: invalid syntax pattern {pattern!r}: {error}")
+        newline_rules = syntax_data.get("newline", [])
+        if not isinstance(newline_rules, list) or len(newline_rules) > 64:
+            fail(f"{plugin_id}: syntax file {syntax_file!r} must define at most 64 newline rules")
+        for rule in newline_rules:
+            pattern = rule.get("pattern")
+            insert = rule.get("insert")
+            if not isinstance(pattern, str) or not pattern:
+                fail(f"{plugin_id}: newline rule missing pattern")
+            if not isinstance(insert, str) or not insert or len(insert) > 256 or "\n" in insert:
+                fail(f"{plugin_id}: invalid newline insert {insert!r}")
+            try:
+                re.compile(pattern)
+            except re.error as error:
+                fail(f"{plugin_id}: invalid newline pattern {pattern!r}: {error}")
+        for rule in syntax_data.get("indent", []):
+            pattern = rule.get("pattern") if isinstance(rule, dict) else None
+            if not isinstance(pattern, str) or not pattern:
+                fail(f"{plugin_id}: indent rule missing pattern")
+            try:
+                re.compile(pattern)
+            except re.error as error:
+                fail(f"{plugin_id}: invalid indent pattern {pattern!r}: {error}")
+        if len(syntax_data.get("indent", [])) > 32:
+            fail(f"{plugin_id}: too many indent rules")
+        environments = syntax_data.get("environment", [])
+        if not isinstance(environments, list) or len(environments) > 8:
+            fail(f"{plugin_id}: must define at most 8 environment rules")
+        for rule in environments:
+            for field in ("begin", "end"):
+                pattern = rule.get(field) if isinstance(rule, dict) else None
+                if not isinstance(pattern, str) or not pattern:
+                    fail(f"{plugin_id}: environment rule missing {field}")
+                try:
+                    compiled = re.compile(pattern)
+                except re.error as error:
+                    fail(f"{plugin_id}: invalid environment {field} pattern {pattern!r}: {error}")
+                if compiled.groups < 1:
+                    fail(f"{plugin_id}: environment {field} pattern needs a capture group")
+            prefix = rule.get("end_prefix")
+            if prefix is not None:
+                if not isinstance(prefix, str) or not prefix:
+                    fail(f"{plugin_id}: invalid environment end_prefix {prefix!r}")
+                try:
+                    re.compile(prefix)
+                except re.error as error:
+                    fail(f"{plugin_id}: invalid environment end_prefix {prefix!r}: {error}")
+        pairs = syntax_data.get("pair", [])
+        if not isinstance(pairs, list) or len(pairs) > 16:
+            fail(f"{plugin_id}: must define at most 16 delimiter pairs")
+        for rule in pairs:
+            op = rule.get("open") if isinstance(rule, dict) else None
+            cl = rule.get("close") if isinstance(rule, dict) else None
+            if not isinstance(op, str) or not isinstance(cl, str) or len(op) != 1 or len(cl) != 1 or op == cl:
+                fail(f"{plugin_id}: invalid delimiter pair {rule!r}")
+        word_chars = syntax_data.get("word_chars")
+        if word_chars is not None and (not isinstance(word_chars, str) or len(word_chars.strip()) > 32 or any(c.isspace() for c in word_chars.strip())):
+            fail(f"{plugin_id}: invalid word_chars {word_chars!r}")
+        line_comment = syntax_data.get("line_comment")
+        if line_comment is not None and (not isinstance(line_comment, str) or not line_comment.strip() or len(line_comment) > 8 or "\n" in line_comment):
+            fail(f"{plugin_id}: invalid line_comment {line_comment!r}")
         completion = plugin.get("completion")
         if completion:
             completion_path = manifest_path.parent / completion

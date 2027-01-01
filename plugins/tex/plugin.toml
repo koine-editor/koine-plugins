@@ -29,8 +29,15 @@ key = "command"
 kind = "text"
 label = "Build command override"
 help = "Leave empty to use the selected renderer. Placeholders: {file} {name} {stem} {dir} {out}"
-placeholder = "latexmk -pdf -outdir={out} {name}"
+placeholder = "latexmk -pdf -synctex=1 -interaction=nonstopmode -file-line-error {name}"
 default_text = ""
+
+[[settings]]
+key = "clean_temp"
+kind = "toggle"
+label = "Delete temporary files"
+help = "Remove LaTeX auxiliary files after a build. The SyncTeX file is kept for forward and inverse sync."
+default_on = true
 
 [[outline]]
 pattern = "^\\s*\\\\part\\*?\\s*\\{([^}]*)\\}"

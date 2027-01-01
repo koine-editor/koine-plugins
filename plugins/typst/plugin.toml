@@ -21,7 +21,7 @@ key = "command"
 kind = "text"
 label = "Build command"
 help = "Placeholders: {file} {name} {stem} {dir} {out}"
-default_text = "typst compile --root {dir} {file} {out}/{stem}.pdf"
+default_text = "typst compile --root {dir} {file} {dir}/{stem}.pdf"
 
 [[settings]]
 key = "continuous"
