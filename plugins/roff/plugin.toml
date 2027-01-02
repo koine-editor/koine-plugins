@@ -1,7 +1,7 @@
 [plugin]
 id = "roff"
 name = "Roff"
-version = "0.1.1"
+version = "0.1.2"
 api = "v1.0"
 description = "Roff (groff) language support: troff syntax, outline, macros and PDF build."
 license = "BSD-2-Clause"
@@ -45,6 +45,13 @@ label = "Build command override"
 help = "Leave empty to use groff with the selected macro package."
 placeholder = "groff -Tpdf -Kutf8 -ms {file}"
 default_text = ""
+
+[[settings]]
+key = "groff_path"
+kind = "file"
+label = "groff executable"
+help = "Absolute path to groff; leave empty to use PATH."
+placeholder = "/path/to/groff"
 
 [[outline]]
 pattern = "^\\.SH\\s+(.+)$"

@@ -24,7 +24,7 @@ ALLOWED_CAPABILITIES = {
     "ui.notify",
     "data.own",
 }
-ALLOWED_KINDS = {"text", "number", "range", "toggle", "select", "directory"}
+ALLOWED_KINDS = {"text", "number", "range", "toggle", "select", "directory", "file"}
 
 
 def fail(message: str) -> None:

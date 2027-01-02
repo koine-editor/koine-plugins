@@ -111,6 +111,7 @@ Setting fields:
 - `select`: `options`, `default` (must be one of the options)
 - `range` / `number`: `min` / `max` / `step` / `unit`, `default` (numeric)
 - `directory`: read-only Koine-owned directory for this plugin (`~/.config/koine/macros/<plugin-id>` on Linux), with `accept = ["sty"]` deciding which files can be imported; the host renders Open folder and Import buttons
+- `file`: path to an external file such as a tool executable; the host renders a text input and a native Browse button (for example TeX `xelatex_path` or Typst `typst_path`)
 - common: `key`, `kind`, `label`, `help`, `group` (optional section heading), `disabled_when = [{ key = "other_key", equals = true|"value"|number }]` (the host disables the control while any condition matches; the plugin build hook should also enforce the rule)
 
 ### Plugin localization
@@ -132,7 +133,7 @@ Capabilities whitelist: `build`, `settings.own`, `language`, `synctex`, `network
 Extended host APIs (gated by capabilities):
 
 - `network.http`: `koine.http.request(spec)` and `koine.http.stream(spec, on_chunk)`; HTTPS only, or HTTP for localhost/loopback; JSON/body request bodies, 2 MiB request limit, 8 MiB stream limit, 180 s timeout, SSE-friendly chunk callbacks.
-- Build hooks may return `env_prepend = { TEXINPUTS = "{macro_dir}//:" }` to prepend values to environment variables for every build pass, rerun, watch and preview command; existing values are preserved with the platform path separator. `PATH`, `HOME`, `USERPROFILE`, `SYSTEMROOT` and `WINDIR` cannot be overridden. Build templates support `{file}`, `{name}`, `{stem}`, `{dir}`, `{out}` and `{macro_dir}` (the plugin macro directory); `koine.path_sep` exposes `:` or `;`.
+- Build hooks may return `env_prepend = { TEXINPUTS = "{macro_dir}//:" }` to prepend values to environment variables for every build pass, rerun, watch and preview command; existing values are preserved with the platform path separator. `PATH` is prepended to the host child path (it can never be replaced); `HOME`, `USERPROFILE`, `SYSTEMROOT` and `WINDIR` cannot be changed. Build templates support `{file}`, `{name}`, `{stem}`, `{dir}`, `{out}` and `{macro_dir}` (the plugin macro directory); `koine.path_sep` exposes `:` or `;`.
 - `document.read` / `document.write`: `koine.document.get_text()`, `get_path()`, `get_dirty()`, `get_selection()`, `replace_text(text)` (live editor transaction, undoable).
 - `document.write`: `koine.diff.extract(text)` parses fenced `koine-diff` blocks into `{reply, patches}`; `koine.diff.apply(text, patches)` matches removed lines verbatim and fails atomically.
 - `ui.panel`: `koine.ui.register_panel({ id, title, render = fn, commands = { ... } })`, `koine.ui.update_panel(id, blocks)` for streamed panel updates.
@@ -257,11 +258,11 @@ A plugin may declare `[update] manifest = "..."`; it must be HTTPS (HTTP on `127
       "id": "tex",
       "name": "TeX",
       "api": "v1.0",
-      "version": "0.1.2",
-      "file": "tex-0.1.2.knx",
+      "version": "0.1.3",
+      "file": "tex-0.1.3.knx",
       "size": 1234,
       "sha256": "<64 hex characters>",
-      "url": "https://.../tex-0.1.2.knx",
+      "url": "https://.../tex-0.1.3.knx",
       "notes": "Release notes."
     }
   ]
@@ -276,7 +277,7 @@ The host offers an update only when the manifest version is strictly greater tha
   ```sh
   python3 tools/pack-plugin.py --new-key ~/koine-plugin-key.pem
   python3 tools/pack-plugin.py plugins/tex --key ~/koine-plugin-key.pem
-  python3 tools/pack-plugin.py --verify release/tex-0.1.2.knx
+  python3 tools/pack-plugin.py --verify release/tex-0.1.3.knx
   ```
 - `tools/make-latest.py`: scan `release/*.knx` and generate `latest.json`
 - `tools/check-plugins.py`: verify manifests against `compatibility.json`

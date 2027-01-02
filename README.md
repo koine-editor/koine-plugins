@@ -37,7 +37,7 @@ development.
 ```sh
 python3 tools/pack-plugin.py --new-key ~/koine-plugin-key.pem
 python3 tools/pack-plugin.py plugins/tex --key ~/koine-plugin-key.pem
-python3 tools/pack-plugin.py --verify release/tex-0.1.2.knx
+python3 tools/pack-plugin.py --verify release/tex-0.1.3.knx
 python3 tools/make-latest.py --dir release
 ./tools/check.sh
 ```

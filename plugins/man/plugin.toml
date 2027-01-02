@@ -1,7 +1,7 @@
 [plugin]
 id = "man"
 name = "Man"
-version = "0.1.1"
+version = "0.1.2"
 api = "v1.0"
 description = "Roff man page support using mandoc: HTML and terminal previews."
 license = "BSD-2-Clause"
@@ -36,6 +36,13 @@ kind = "text"
 label = "Terminal preview command"
 help = "Leave empty to use mandoc -T utf8 -O width=68."
 default_text = ""
+
+[[settings]]
+key = "mandoc_path"
+kind = "file"
+label = "mandoc executable"
+help = "Absolute path to mandoc; leave empty to use PATH."
+placeholder = "/path/to/mandoc"
 
 [[outline]]
 pattern = "^\\.SH\\s+(.+)$"

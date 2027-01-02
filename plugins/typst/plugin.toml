@@ -1,7 +1,7 @@
 [plugin]
 id = "typst"
 name = "Typst"
-version = "0.1.1"
+version = "0.1.2"
 api = "v1.0"
 description = "Typst language support: syntax, outline, build and preview."
 license = "BSD-2-Clause"
@@ -30,6 +30,13 @@ kind = "toggle"
 label = "Continuous mode (typst watch)"
 help = "Keep typst watch running and refresh the preview when the PDF changes."
 default_on = true
+
+[[settings]]
+key = "typst_path"
+kind = "file"
+label = "typst executable"
+help = "Absolute path to typst; leave empty to use PATH."
+placeholder = "/path/to/typst"
 
 [[outline]]
 pattern = "^\\s*(=+)\\s+(.*?)\\s*$"

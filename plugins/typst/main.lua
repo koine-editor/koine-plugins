@@ -1,4 +1,5 @@
 local DEFAULT_COMMAND = "typst compile --root {dir} {file} {dir}/{stem}.pdf"
+local DEFAULT_WATCH = "typst watch --root {dir} {file} {dir}/{stem}.pdf"
 
 local SYMBOLS = {
   ["accent.overbrace"] = "brace.t",
@@ -342,24 +343,50 @@ local SYMBOL_SPECIAL = {
   ["misc.cube"] = "#super[3]",
 }
 
+local function trim(value)
+  return (tostring(value or ""):gsub("^%s+", ""):gsub("%s+$", ""))
+end
+
+local function with_bin(command)
+  local path = trim(koine.settings.get("typst_path") or "")
+  if path ~= "" and (command == DEFAULT_COMMAND or command == DEFAULT_WATCH) then
+    return path .. command:sub(#"typst" + 1)
+  end
+  return command
+end
+
+local function path_env()
+  local path = trim(koine.settings.get("typst_path") or "")
+  local dir = path:match("^(.*)[/\\][^/\\]+$")
+  if dir and dir ~= "" then
+    return { PATH = dir .. (koine.path_sep or ":") }
+  end
+  return nil
+end
+
 local function build(ctx)
   local command = koine.settings.get("command") or ""
   if command == "" then
     command = DEFAULT_COMMAND
   end
+  local env = path_env()
+  local spec
   if koine.settings.get("continuous") and command == DEFAULT_COMMAND then
-    return {
-      cmd = "typst watch --root {dir} {file} {dir}/{stem}.pdf",
+    spec = {
+      cmd = with_bin(DEFAULT_WATCH),
       artifact = "{dir}/{stem}.pdf",
       timeout_secs = 180,
       watch = true,
     }
+  else
+    spec = {
+      cmd = with_bin(command),
+      artifact = "{dir}/{stem}.pdf",
+      timeout_secs = 180,
+    }
   end
-  return {
-    cmd = command,
-    artifact = "{dir}/{stem}.pdf",
-    timeout_secs = 180,
-  }
+  if env then spec.env_prepend = env end
+  return spec
 end
 
 local function symbol(item)

@@ -1,7 +1,7 @@
 [plugin]
 id = "tex"
 name = "TeX"
-version = "0.1.2"
+version = "0.1.3"
 api = "v1.0"
 description = "TeX/LaTeX language support: syntax, outline, build and log diagnostics."
 license = "BSD-2-Clause"
@@ -58,6 +58,51 @@ help = "Placeholders: {file} {name} {stem} {dir} {out} {macro_dir}"
 placeholder = "latexmk -pdf -synctex=1 -interaction=nonstopmode -file-line-error {name}"
 default_text = ""
 disabled_when = [{ key = "custom_command", equals = false }]
+
+[[settings]]
+key = "latexmk_path"
+kind = "file"
+group = "Tool paths"
+label = "latexmk executable"
+help = "Absolute path to latexmk; leave empty to use PATH."
+placeholder = "/path/to/latexmk"
+disabled_when = [{ key = "custom_command", equals = true }]
+
+[[settings]]
+key = "xelatex_path"
+kind = "file"
+group = "Tool paths"
+label = "xelatex executable"
+help = "Absolute path to xelatex; leave empty to use PATH."
+placeholder = "/path/to/xelatex"
+disabled_when = [{ key = "custom_command", equals = true }]
+
+[[settings]]
+key = "lualatex_path"
+kind = "file"
+group = "Tool paths"
+label = "lualatex executable"
+help = "Absolute path to lualatex; leave empty to use PATH."
+placeholder = "/path/to/lualatex"
+disabled_when = [{ key = "custom_command", equals = true }]
+
+[[settings]]
+key = "pdflatex_path"
+kind = "file"
+group = "Tool paths"
+label = "pdflatex executable"
+help = "Absolute path to pdflatex; leave empty to use PATH."
+placeholder = "/path/to/pdflatex"
+disabled_when = [{ key = "custom_command", equals = true }]
+
+[[settings]]
+key = "tectonic_path"
+kind = "file"
+group = "Tool paths"
+label = "tectonic executable"
+help = "Absolute path to tectonic; leave empty to use PATH."
+placeholder = "/path/to/tectonic"
+disabled_when = [{ key = "custom_command", equals = true }]
 
 [[settings]]
 key = "renderer"

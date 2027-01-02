@@ -70,8 +70,12 @@ local function get_text(key, fallback)
   return fallback
 end
 
-local function generated_command(selected)
-  local parts = { selected.bin }
+local function dirname(path)
+  return path:match("^(.*)[/\\][^/\\]+$") or ""
+end
+
+local function generated_command(selected, bin)
+  local parts = { bin }
   for _, arg in ipairs(selected.base) do parts[#parts + 1] = arg end
   if selected.flags then
     if get_bool("synctex", true) then parts[#parts + 1] = "-synctex=1" end
@@ -94,9 +98,22 @@ koine.build.define(function(ctx)
   local override = trim(get_text("command", ""))
   local cmd = override
   local rerun = true
+  local env = {}
+  local sep = koine.path_sep or ":"
   if not custom then
-    cmd = generated_command(selected)
+    local path = trim(get_text(renderer .. "_path", ""))
+    local bin = path ~= "" and path or selected.bin
+    cmd = generated_command(selected, bin)
     rerun = selected.rerun
+    local dirs, seen = {}, {}
+    for _, name in ipairs({ "latexmk", "xelatex", "lualatex", "pdflatex", "tectonic" }) do
+      local dir = dirname(trim(get_text(name .. "_path", "")))
+      if dir ~= "" and not seen[dir] then
+        seen[dir] = true
+        dirs[#dirs + 1] = dir
+      end
+    end
+    if #dirs > 0 then env.PATH = table.concat(dirs, sep) .. sep end
   end
   local spec = {
     cmd = cmd,
@@ -116,9 +133,9 @@ koine.build.define(function(ctx)
     spec.cleanup = cleanup
   end
   if get_bool("inject_macro_path", true) then
-    local sep = koine.path_sep or ":"
-    spec.env_prepend = { TEXINPUTS = "{macro_dir}//" .. sep }
+    env.TEXINPUTS = "{macro_dir}//" .. sep
   end
+  if next(env) ~= nil then spec.env_prepend = env end
   return spec
 end)
 

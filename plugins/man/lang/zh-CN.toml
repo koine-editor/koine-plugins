@@ -6,3 +6,5 @@ description = "基于 mandoc 的 Roff man 手册支持：HTML 与终端预览。
 "Leave empty to use mandoc -T html. Placeholders: {file} {name} {stem} {dir} {out}" = "留空则使用 mandoc -T html。占位符：{file} {name} {stem} {dir} {out}"
 "Terminal preview command" = "终端预览命令"
 "Leave empty to use mandoc -T utf8 -O width=68." = "留空则使用 mandoc -T utf8 -O width=68。"
+"mandoc executable" = "mandoc 可执行文件"
+"Absolute path to mandoc; leave empty to use PATH." = "mandoc 的绝对路径；留空则从 PATH 查找。"

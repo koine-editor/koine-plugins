@@ -1,21 +1,28 @@
 koine.build.define(function(ctx)
   local override = koine.settings.get("command") or ""
   local macro = koine.settings.get("macro") or "ms"
+  local path = (koine.settings.get("groff_path") or ""):gsub("^%s+", ""):gsub("%s+$", "")
+  local bin = path ~= "" and path or "groff"
   local cmd = override
   if cmd == "" then
-    cmd = "groff -Tpdf -Kutf8 -M {macro_dir} -" .. macro
+    cmd = bin .. " -Tpdf -Kutf8 -M {macro_dir} -" .. macro
     local extra = (koine.settings.get("extra_macro") or ""):gsub("^%s+", ""):gsub("%s+$", "")
     if extra:match("^[A-Za-z0-9_.-]+$") then
       cmd = cmd .. " -m" .. extra
     end
     cmd = cmd .. " {file}"
   end
-  return {
+  local spec = {
     cmd = cmd,
     artifact = "{dir}/{stem}.pdf",
     stdout = "{dir}/{stem}.pdf",
     timeout_secs = 180,
   }
+  local dir = path:match("^(.*)[/\\][^/\\]+$")
+  if dir and dir ~= "" then
+    spec.env_prepend = { PATH = dir .. (koine.path_sep or ":") }
+  end
+  return spec
 end)
 
 koine.language.define({

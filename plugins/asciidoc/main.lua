@@ -1,9 +1,20 @@
 koine.build.define(function(ctx)
-  return {
-    cmd = koine.settings.get("command"),
+  local path = (koine.settings.get("asciidoctor_path") or ""):gsub("^%s+", ""):gsub("%s+$", "")
+  local command = (koine.settings.get("command") or ""):gsub("^%s+", ""):gsub("%s+$", "")
+  if command == "" then
+    local bin = path ~= "" and path or "asciidoctor-pdf"
+    command = bin .. " -o {dir}/{stem}.pdf {file}"
+  end
+  local spec = {
+    cmd = command,
     artifact = "{dir}/{stem}.pdf",
     timeout_secs = 180,
   }
+  local dir = path:match("^(.*)[/\\][^/\\]+$")
+  if dir and dir ~= "" then
+    spec.env_prepend = { PATH = dir .. (koine.path_sep or ":") }
+  end
+  return spec
 end)
 
 koine.language.define({
