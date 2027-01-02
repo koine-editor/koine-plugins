@@ -1,8 +1,8 @@
 [plugin]
 id = "ai"
 name = "AI Assistant"
-version = "0.1.3"
-api = "v1.3"
+version = "0.1.4"
+api = "v1.4"
 description = "OpenAI-compatible writing assistant: chat, presets, reviewable document changes and local history."
 license = "BSD-2-Clause"
 authors = ["Koine"]

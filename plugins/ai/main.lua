@@ -105,6 +105,8 @@ local function system_prompt()
     "If the document should change, append one or more ```koine-diff fences at the very end of the reply.",
     "Inside a fence, lines starting with - are exact existing lines to replace and lines starting with + are replacement lines.",
     "Removed lines must match the current document verbatim and be contiguous. Use multiple fences in document order for separate edits.",
+    "Inside a fence every line must start with - or +, including blank lines (write - or + alone for an empty line).",
+    "Do not include context lines, headers, line numbers or other text inside the fence. Copy removed lines including indentation.",
     "To append new content without deleting lines, use only + lines. Never emit a diff fence for discussion only.",
     "The user must explicitly approve every change.",
     "",
@@ -271,6 +273,7 @@ local function panel_blocks()
       items = {
         { label = T("Apply changes"), command = "apply_patch", style = "primary", disabled = busy },
         { label = T("Discard changes"), command = "discard_patch", disabled = busy },
+        { label = T("Preview in editor"), command = "review_patch", disabled = busy },
       },
     }
   end
@@ -489,19 +492,25 @@ local function submit(text)
   return process(text)
 end
 
-local function apply_patch()
-  if busy then return { ok = false, error = T("A request is already running.") } end
-  if #pending == 0 then return fail_request(T("There are no proposed changes to apply.")) end
+local function patched_text()
+  if #pending == 0 then return nil, T("There are no proposed changes to apply.") end
   local ok_text, document = pcall(koine.document.get_text)
   if not ok_text or type(document) ~= "string" then
-    return fail_request(T("No active document is available."))
+    return nil, T("No active document is available.")
   end
   local result = koine.diff.apply(document, pending)
   if type(result) ~= "table" or not result.ok then
     local message = type(result) == "table" and result.error or T("patch could not be applied")
-    return fail_request(T("Could not apply changes: ") .. tostring(message))
+    return nil, T("Could not apply changes: ") .. tostring(message)
   end
-  local ok_replace, replace_error = pcall(koine.document.replace_text, result.text)
+  return result.text
+end
+
+local function apply_patch()
+  if busy then return { ok = false, error = T("A request is already running.") } end
+  local text, error = patched_text()
+  if not text then return fail_request(error) end
+  local ok_replace, replace_error = pcall(koine.document.replace_text, text)
   if not ok_replace then
     return fail_request(T("Could not update the document: ") .. tostring(replace_error))
   end
@@ -509,6 +518,25 @@ local function apply_patch()
   last_error = nil
   save_state()
   pcall(koine.ui.notify, T("Changes applied to the document."), "success")
+  push_panel()
+  return { ok = true }
+end
+
+local function review_patch()
+  if busy then return { ok = false, error = T("A request is already running.") } end
+  local text, error = patched_text()
+  if not text then return fail_request(error) end
+  local ok_open, open_error = pcall(koine.ui.review_diff, {
+    title = T("Change preview"),
+    text = text,
+    diff = diff_lines(),
+    accept = { label = T("Apply changes"), command = "apply_patch" },
+    reject = { label = T("Discard changes"), command = "discard_patch" },
+  })
+  if not ok_open then
+    return fail_request(T("Could not open editor preview: ") .. tostring(open_error))
+  end
+  last_error = nil
   push_panel()
   return { ok = true }
 end
@@ -555,6 +583,9 @@ koine.ui.register_panel({
     end,
     discard_patch = function()
       return discard_patch()
+    end,
+    review_patch = function()
+      return review_patch()
     end,
     clear = function()
       return clear_chat()

@@ -2,7 +2,7 @@
 id = "asciidoc"
 name = "AsciiDoc"
 version = "0.1.4"
-api = "v1.3"
+api = "v1.4"
 description = "AsciiDoc language support: syntax, outline, formatting and PDF build."
 license = "BSD-2-Clause"
 authors = ["Koine"]

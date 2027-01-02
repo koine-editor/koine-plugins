@@ -43,3 +43,6 @@ description = "兼容 OpenAI 的写作助手：对话、预设、可审阅的文
 "Changes applied to the document." = "改动已应用到文档。"
 "Unknown preset: " = "未知预设："
 "Request failed: " = "请求失败："
+"Preview in editor" = "编辑区预览"
+"Change preview" = "改动预览"
+"Could not open editor preview: " = "无法打开编辑区预览："

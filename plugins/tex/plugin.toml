@@ -2,7 +2,7 @@
 id = "tex"
 name = "TeX"
 version = "0.1.5"
-api = "v1.3"
+api = "v1.4"
 description = "TeX/LaTeX language support: syntax, outline, build and log diagnostics."
 license = "BSD-2-Clause"
 authors = ["Koine"]

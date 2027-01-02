@@ -2,7 +2,7 @@
 id = "typst"
 name = "Typst"
 version = "0.1.4"
-api = "v1.3"
+api = "v1.4"
 description = "Typst language support: syntax, outline, build and preview."
 license = "BSD-2-Clause"
 authors = ["Koine"]

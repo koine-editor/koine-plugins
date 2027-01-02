@@ -66,7 +66,7 @@ signed_at = "2026-12-31"
 id = "tex"               # lowercase letters, digits, . - _
 name = "TeX"
 version = "0.1.0"        # plugin's own version
-api = "v1.3"             # plugin API version (vMAJOR.MINOR)
+api = "v1.4"             # plugin API version (vMAJOR.MINOR)
 description = "..."
 license = "BSD-2-Clause"
 authors = ["Koine"]
@@ -137,6 +137,7 @@ Extended host APIs (gated by capabilities):
 - `document.read` / `document.write`: `koine.document.get_text()`, `get_path()`, `get_dirty()`, `get_selection()`, `replace_text(text)` (live editor transaction, undoable).
 - `document.write`: `koine.diff.extract(text)` parses fenced `koine-diff` blocks into `{reply, patches}`; `koine.diff.apply(text, patches)` matches removed lines verbatim and fails atomically.
 - `ui.panel`: `koine.ui.register_panel({ id, title, render = fn, commands = { ... } })`, `koine.ui.update_panel(id, blocks)` for streamed panel updates.
+- `ui.panel`: `koine.ui.review_diff({ title?, text, diff?, accept? = { label, command }, reject? = { label, command } })` opens an in-editor review overlay with the proposed full document text and optional diff lines; `accept` / `reject` run panel commands on the same plugin panel.
 - `ui.notify`: `koine.ui.notify(message, level)`.
 - `koine.paths.koine_dir(name)` returns a Koine-owned per-plugin directory (`<config>/<name>/<plugin-id>`) and creates it; for example `koine.paths.koine_dir("macros")`.
 - `data.own`: `koine.data.read(name)` and `koine.data.write(name, text)` in the plugin data directory (4 MiB limit, simple file names only).
@@ -204,9 +205,9 @@ close = "}"
 
 `environment` rules let the host scan the document for unclosed environments: typing the `end_prefix` automatically inserts `{name}` for the innermost open environment, and typing inside `\end{...}` completes open environment names. `pair` rules enable double-click balanced selection and the `Mod-Shift-b` select-balanced-delimiters command. Up to 32 indent rules, 8 environment rules and 16 delimiter pairs are accepted.
 
-## API `v1.3`
+## API `v1.4`
 
-Host API is `v1.3`. `[plugin].api` uses `vMAJOR.MINOR`: a plugin must share the host major version and must not require a newer minor version; incompatible plugins are rejected before import or load. Backward-compatible additions bump the minor; renames, semantic changes or removed capabilities bump the major. `v1.0`, `v1.1` and `v1.2` plugins remain valid on a `v1.3` host.
+Host API is `v1.4`. `[plugin].api` uses `vMAJOR.MINOR`: a plugin must share the host major version and must not require a newer minor version; incompatible plugins are rejected before import or load. Backward-compatible additions bump the minor; renames, semantic changes or removed capabilities bump the major. `v1.0`, `v1.1`, `v1.2` and `v1.3` plugins remain valid on a `v1.4` host.
 
 `v1.3` moves language policy out of the host:
 
@@ -246,7 +247,7 @@ koine.language.define({
 - An item declares exactly one of `template` (string) or `render` (function). Templates support `{selection}` (current selection) and `${1}` (cursor position, removed from the inserted text). Multi-line templates are indented to the current line when inserted.
 - `picker = "grid"` adds a rows x columns picker; the item must use `render` and may declare `rows = { min, max }` and `cols = { min, max }` (1-6). The host calls `render` with `{ rows, cols }` and treats its returned string (or `{ text = "..." }`) as a template.
 - Up to 12 groups and 64 items are accepted; labels and templates have size limits. Invalid declarations are reported as plugin errors when the menu is requested.
-- Labels and hints are localized through the plugin language pack (`T()`); the host only supplies generic UI strings. Focused dynamic pickers for citations and labels are not part of `v1.3`; plugins can already expose citation/reference entries as templates.
+- Labels and hints are localized through the plugin language pack (`T()`); the host only supplies generic UI strings. Focused dynamic pickers for citations and labels are not part of `v1.4`; plugins can already expose citation/reference entries as templates.
 
 The contract is recorded in `compatibility.json` (host API and minimum host version, per-plugin API and version) and enforced by `tools/check-plugins.py`; `latest.json` carries `host_api` and each package's `api`.
 
@@ -254,7 +255,7 @@ Lua 5.4 sandbox: one state per plugin, 64 MiB memory limit, 20,000,000 instructi
 
 Tables:
 
-- Always available: `koine.api_version` (`"v1.3"`), `koine.version` (host version), `koine.plugin_id`, `koine.log.info/warn/error(msg)`, `koine.require(name)`
+- Always available: `koine.api_version` (`"v1.4"`), `koine.version` (host version), `koine.plugin_id`, `koine.log.info/warn/error(msg)`, `koine.require(name)`
 - `settings.own`: `koine.settings.get(key)`, `koine.settings.all()`
 - `build`: `koine.build.define(function(ctx) ... end)` where `ctx = { file, name, stem, dir, out }`, returning:
   ```lua
@@ -294,13 +295,13 @@ A plugin may declare `[update] manifest = "..."`; it must be HTTPS (HTTP on `127
 {
   "schema": 1,
   "repository": "koine-editor/koine-plugins",
-  "host_api": "v1.3",
+  "host_api": "v1.4",
   "generated_at": "2026-12-31T00:00:00Z",
   "plugins": [
     {
       "id": "tex",
       "name": "TeX",
-      "api": "v1.3",
+      "api": "v1.4",
       "version": "0.1.5",
       "file": "tex-0.1.5.knx",
       "size": 1234,
