@@ -74,8 +74,20 @@ local function dirname(path)
   return path:match("^(.*)[/\\][^/\\]+$") or ""
 end
 
-local function generated_command(selected, bin)
-  local parts = { bin }
+local function backend_dir()
+  local raw = trim(get_text("backend_path", ""))
+  if raw == "" then return "" end
+  local base = (raw:match("([^/\\]+)$") or ""):lower()
+  for _, name in ipairs({ "latexmk", "xelatex", "lualatex", "pdflatex", "tectonic" }) do
+    if base == name or base == name .. ".exe" then
+      return dirname(raw)
+    end
+  end
+  return raw
+end
+
+local function generated_command(selected)
+  local parts = { selected.bin }
   for _, arg in ipairs(selected.base) do parts[#parts + 1] = arg end
   if selected.flags then
     if get_bool("synctex", true) then parts[#parts + 1] = "-synctex=1" end
@@ -100,20 +112,11 @@ koine.build.define(function(ctx)
   local rerun = true
   local env = {}
   local sep = koine.path_sep or ":"
+  local dir = backend_dir()
+  if dir ~= "" then env.PATH = dir .. sep end
   if not custom then
-    local path = trim(get_text(renderer .. "_path", ""))
-    local bin = path ~= "" and path or selected.bin
-    cmd = generated_command(selected, bin)
+    cmd = generated_command(selected)
     rerun = selected.rerun
-    local dirs, seen = {}, {}
-    for _, name in ipairs({ "latexmk", "xelatex", "lualatex", "pdflatex", "tectonic" }) do
-      local dir = dirname(trim(get_text(name .. "_path", "")))
-      if dir ~= "" and not seen[dir] then
-        seen[dir] = true
-        dirs[#dirs + 1] = dir
-      end
-    end
-    if #dirs > 0 then env.PATH = table.concat(dirs, sep) .. sep end
   end
   local spec = {
     cmd = cmd,

@@ -2,7 +2,7 @@
 id = "tex"
 name = "TeX"
 version = "0.1.3"
-api = "v1.0"
+api = "v1.1"
 description = "TeX/LaTeX language support: syntax, outline, build and log diagnostics."
 license = "BSD-2-Clause"
 authors = ["Koine"]
@@ -60,49 +60,12 @@ default_text = ""
 disabled_when = [{ key = "custom_command", equals = false }]
 
 [[settings]]
-key = "latexmk_path"
+key = "backend_path"
 kind = "file"
 group = "Tool paths"
-label = "latexmk executable"
-help = "Absolute path to latexmk; leave empty to use PATH."
-placeholder = "/path/to/latexmk"
-disabled_when = [{ key = "custom_command", equals = true }]
-
-[[settings]]
-key = "xelatex_path"
-kind = "file"
-group = "Tool paths"
-label = "xelatex executable"
-help = "Absolute path to xelatex; leave empty to use PATH."
-placeholder = "/path/to/xelatex"
-disabled_when = [{ key = "custom_command", equals = true }]
-
-[[settings]]
-key = "lualatex_path"
-kind = "file"
-group = "Tool paths"
-label = "lualatex executable"
-help = "Absolute path to lualatex; leave empty to use PATH."
-placeholder = "/path/to/lualatex"
-disabled_when = [{ key = "custom_command", equals = true }]
-
-[[settings]]
-key = "pdflatex_path"
-kind = "file"
-group = "Tool paths"
-label = "pdflatex executable"
-help = "Absolute path to pdflatex; leave empty to use PATH."
-placeholder = "/path/to/pdflatex"
-disabled_when = [{ key = "custom_command", equals = true }]
-
-[[settings]]
-key = "tectonic_path"
-kind = "file"
-group = "Tool paths"
-label = "tectonic executable"
-help = "Absolute path to tectonic; leave empty to use PATH."
-placeholder = "/path/to/tectonic"
-disabled_when = [{ key = "custom_command", equals = true }]
+label = "Backend path"
+help = "Directory containing TeX tools, or any executable inside it; prepended to PATH for builds and SyncTeX. Leave empty to use PATH."
+placeholder = "/path/to/texlive/bin"
 
 [[settings]]
 key = "renderer"

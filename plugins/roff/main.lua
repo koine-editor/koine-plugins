@@ -1,8 +1,17 @@
 koine.build.define(function(ctx)
   local override = koine.settings.get("command") or ""
   local macro = koine.settings.get("macro") or "ms"
-  local path = (koine.settings.get("groff_path") or ""):gsub("^%s+", ""):gsub("%s+$", "")
-  local bin = path ~= "" and path or "groff"
+  local raw = (koine.settings.get("backend_path") or ""):gsub("^%s+", ""):gsub("%s+$", "")
+  local bin, dir = "groff", ""
+  if raw ~= "" then
+    local base = (raw:match("([^/\\]+)$") or ""):lower()
+    if base == "groff" or base == "groff.exe" then
+      bin = raw
+      dir = raw:match("^(.*)[/\\][^/\\]+$") or ""
+    else
+      dir = raw
+    end
+  end
   local cmd = override
   if cmd == "" then
     cmd = bin .. " -Tpdf -Kutf8 -M {macro_dir} -" .. macro
@@ -18,8 +27,7 @@ koine.build.define(function(ctx)
     stdout = "{dir}/{stem}.pdf",
     timeout_secs = 180,
   }
-  local dir = path:match("^(.*)[/\\][^/\\]+$")
-  if dir and dir ~= "" then
+  if dir ~= "" then
     spec.env_prepend = { PATH = dir .. (koine.path_sep or ":") }
   end
   return spec

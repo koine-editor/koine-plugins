@@ -347,21 +347,23 @@ local function trim(value)
   return (tostring(value or ""):gsub("^%s+", ""):gsub("%s+$", ""))
 end
 
-local function with_bin(command)
-  local path = trim(koine.settings.get("typst_path") or "")
-  if path ~= "" and (command == DEFAULT_COMMAND or command == DEFAULT_WATCH) then
-    return path .. command:sub(#"typst" + 1)
+local function backend()
+  local raw = trim(koine.settings.get("backend_path") or "")
+  local sep = koine.path_sep or ":"
+  if raw == "" then return "typst", nil end
+  local base = (raw:match("([^/\\]+)$") or ""):lower()
+  local dir = raw:match("^(.*)[/\\][^/\\]+$") or ""
+  if base == "typst" or base == "typst.exe" then
+    return raw, dir ~= "" and { PATH = dir .. sep } or nil
   end
-  return command
+  return "typst", { PATH = raw .. sep }
 end
 
-local function path_env()
-  local path = trim(koine.settings.get("typst_path") or "")
-  local dir = path:match("^(.*)[/\\][^/\\]+$")
-  if dir and dir ~= "" then
-    return { PATH = dir .. (koine.path_sep or ":") }
+local function with_bin(command, bin)
+  if bin ~= "typst" and (command == DEFAULT_COMMAND or command == DEFAULT_WATCH) then
+    return bin .. command:sub(#"typst" + 1)
   end
-  return nil
+  return command
 end
 
 local function build(ctx)
@@ -369,18 +371,18 @@ local function build(ctx)
   if command == "" then
     command = DEFAULT_COMMAND
   end
-  local env = path_env()
+  local bin, env = backend()
   local spec
   if koine.settings.get("continuous") and command == DEFAULT_COMMAND then
     spec = {
-      cmd = with_bin(DEFAULT_WATCH),
+      cmd = with_bin(DEFAULT_WATCH, bin),
       artifact = "{dir}/{stem}.pdf",
       timeout_secs = 180,
       watch = true,
     }
   else
     spec = {
-      cmd = with_bin(command),
+      cmd = with_bin(command, bin),
       artifact = "{dir}/{stem}.pdf",
       timeout_secs = 180,
     }

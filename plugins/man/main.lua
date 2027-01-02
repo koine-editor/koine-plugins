@@ -5,8 +5,17 @@ koine.build.define(function(ctx)
   if continuous == nil then
     continuous = true
   end
-  local path = (koine.settings.get("mandoc_path") or ""):gsub("^%s+", ""):gsub("%s+$", "")
-  local bin = path ~= "" and path or "mandoc"
+  local raw = (koine.settings.get("backend_path") or ""):gsub("^%s+", ""):gsub("%s+$", "")
+  local bin, dir = "mandoc", ""
+  if raw ~= "" then
+    local base = (raw:match("([^/\\]+)$") or ""):lower()
+    if base == "mandoc" or base == "mandoc.exe" then
+      bin = raw
+      dir = raw:match("^(.*)[/\\][^/\\]+$") or ""
+    else
+      dir = raw
+    end
+  end
   if html == "" then
     html = bin .. " -T html {file}"
   end
@@ -29,8 +38,7 @@ koine.build.define(function(ctx)
       },
     },
   }
-  local dir = path:match("^(.*)[/\\][^/\\]+$")
-  if dir and dir ~= "" then
+  if dir ~= "" then
     spec.env_prepend = { PATH = dir .. (koine.path_sep or ":") }
   end
   return spec

@@ -2,7 +2,7 @@
 id = "asciidoc"
 name = "AsciiDoc"
 version = "0.1.2"
-api = "v1.0"
+api = "v1.1"
 description = "AsciiDoc language support: syntax, outline, formatting and PDF build."
 license = "BSD-2-Clause"
 authors = ["Koine"]
@@ -24,10 +24,10 @@ help = "Leave empty to use asciidoctor-pdf. Placeholders: {file} {name} {stem} {
 default_text = ""
 
 [[settings]]
-key = "asciidoctor_path"
+key = "backend_path"
 kind = "file"
-label = "asciidoctor-pdf executable"
-help = "Absolute path to asciidoctor-pdf; leave empty to use PATH."
+label = "Backend path"
+help = "Path to asciidoctor-pdf or the folder containing it; leave empty to use PATH."
 placeholder = "/path/to/asciidoctor-pdf"
 
 [[outline]]

@@ -2,7 +2,7 @@
 id = "bibtex"
 name = "BibTeX"
 version = "0.1.1"
-api = "v1.0"
+api = "v1.1"
 description = "BibTeX bibliography support: syntax highlighting and entry outline."
 license = "BSD-2-Clause"
 authors = ["Koine"]

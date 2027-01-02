@@ -46,7 +46,7 @@ The update manifest URL used by the plugins is:
 
 `https://raw.githubusercontent.com/koine-editor/koine-plugins/main/latest.json`
 
-See `docs/plugins.md` for the full format, API `v1.0`, trust rules and update
+See `docs/plugins.md` for the full format, API `v1.1`, trust rules and update
 source schema.
 
 ## Icon sources

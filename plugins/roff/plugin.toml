@@ -2,7 +2,7 @@
 id = "roff"
 name = "Roff"
 version = "0.1.2"
-api = "v1.0"
+api = "v1.1"
 description = "Roff (groff) language support: troff syntax, outline, macros and PDF build."
 license = "BSD-2-Clause"
 authors = ["Koine"]
@@ -47,10 +47,10 @@ placeholder = "groff -Tpdf -Kutf8 -ms {file}"
 default_text = ""
 
 [[settings]]
-key = "groff_path"
+key = "backend_path"
 kind = "file"
-label = "groff executable"
-help = "Absolute path to groff; leave empty to use PATH."
+label = "Backend path"
+help = "Path to groff or the folder containing it; leave empty to use PATH."
 placeholder = "/path/to/groff"
 
 [[outline]]

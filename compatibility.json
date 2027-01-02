@@ -1,17 +1,17 @@
 {
   "host": {
-    "api": "v1.0",
+    "api": "v1.1",
     "minimum": "0.1.0"
   },
   "plugin_api": {
-    "asciidoc": "v1.0",
-    "bibtex": "v1.0",
-    "roff": "v1.0",
-    "typst": "v1.0",
-    "tex": "v1.0",
-    "man": "v1.0",
-    "qmd": "v1.0",
-    "ai": "v1.0"
+    "asciidoc": "v1.1",
+    "bibtex": "v1.1",
+    "roff": "v1.1",
+    "typst": "v1.1",
+    "tex": "v1.1",
+    "man": "v1.1",
+    "qmd": "v1.1",
+    "ai": "v1.1"
   },
   "plugins": {
     "asciidoc": "0.1.2",

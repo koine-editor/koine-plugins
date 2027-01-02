@@ -2,7 +2,7 @@
 id = "typst"
 name = "Typst"
 version = "0.1.2"
-api = "v1.0"
+api = "v1.1"
 description = "Typst language support: syntax, outline, build and preview."
 license = "BSD-2-Clause"
 authors = ["Koine"]
@@ -32,10 +32,10 @@ help = "Keep typst watch running and refresh the preview when the PDF changes."
 default_on = true
 
 [[settings]]
-key = "typst_path"
+key = "backend_path"
 kind = "file"
-label = "typst executable"
-help = "Absolute path to typst; leave empty to use PATH."
+label = "Backend path"
+help = "Path to typst or the folder containing it; leave empty to use PATH."
 placeholder = "/path/to/typst"
 
 [[outline]]

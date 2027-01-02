@@ -2,7 +2,7 @@
 id = "man"
 name = "Man"
 version = "0.1.2"
-api = "v1.0"
+api = "v1.1"
 description = "Roff man page support using mandoc: HTML and terminal previews."
 license = "BSD-2-Clause"
 authors = ["Koine"]
@@ -38,10 +38,10 @@ help = "Leave empty to use mandoc -T utf8 -O width=68."
 default_text = ""
 
 [[settings]]
-key = "mandoc_path"
+key = "backend_path"
 kind = "file"
-label = "mandoc executable"
-help = "Absolute path to mandoc; leave empty to use PATH."
+label = "Backend path"
+help = "Path to mandoc or the folder containing it; leave empty to use PATH."
 placeholder = "/path/to/mandoc"
 
 [[outline]]

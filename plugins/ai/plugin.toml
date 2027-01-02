@@ -2,7 +2,7 @@
 id = "ai"
 name = "AI Assistant"
 version = "0.1.1"
-api = "v1.0"
+api = "v1.1"
 description = "OpenAI-compatible writing assistant: chat, presets, reviewable document changes and local history."
 license = "BSD-2-Clause"
 authors = ["Koine"]

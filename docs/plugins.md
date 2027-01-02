@@ -66,7 +66,7 @@ signed_at = "2026-12-31"
 id = "tex"               # lowercase letters, digits, . - _
 name = "TeX"
 version = "0.1.0"        # plugin's own version
-api = "v1.0"             # host API version
+api = "v1.1"             # plugin API version (vMAJOR.MINOR)
 description = "..."
 license = "BSD-2-Clause"
 authors = ["Koine"]
@@ -111,7 +111,7 @@ Setting fields:
 - `select`: `options`, `default` (must be one of the options)
 - `range` / `number`: `min` / `max` / `step` / `unit`, `default` (numeric)
 - `directory`: read-only Koine-owned directory for this plugin (`~/.config/koine/macros/<plugin-id>` on Linux), with `accept = ["sty"]` deciding which files can be imported; the host renders Open folder and Import buttons
-- `file`: path to an external file such as a tool executable; the host renders a text input and a native Browse button (for example TeX `xelatex_path` or Typst `typst_path`)
+- `file`: path to an external file such as a tool executable; the host renders a text input and a native Browse button (for example the TeX, Typst, Roff, Man and AsciiDoc `backend_path` settings)
 - common: `key`, `kind`, `label`, `help`, `group` (optional section heading), `disabled_when = [{ key = "other_key", equals = true|"value"|number }]` (the host disables the control while any condition matches; the plugin build hook should also enforce the rule)
 
 ### Plugin localization
@@ -204,15 +204,17 @@ close = "}"
 
 `environment` rules let the host scan the document for unclosed environments: typing the `end_prefix` automatically inserts `{name}` for the innermost open environment, and typing inside `\end{...}` completes open environment names. `pair` rules enable double-click balanced selection and the `Mod-Shift-b` select-balanced-delimiters command. Up to 32 indent rules, 8 environment rules and 16 delimiter pairs are accepted.
 
-## API `v1.0`
+## API `v1.1`
 
-Host API is `v1.0`. A plugin with `api = "v1.0"` must share the host major version and must not require a newer minor version; incompatible plugins are rejected before import or load. Backward-compatible additions bump the minor; renames, semantic changes or removed capabilities bump the major.
+Host API is `v1.1`. `[plugin].api` uses `vMAJOR.MINOR`: a plugin must share the host major version and must not require a newer minor version; incompatible plugins are rejected before import or load. Backward-compatible additions bump the minor; renames, semantic changes or removed capabilities bump the major. `v1.0` plugins remain valid on a `v1.1` host.
+
+`v1.1` adds plugin language packs (`langs`, `lang/*.toml`, Lua `T()` / `koine.t()`), `directory` and `file` setting kinds, setting `group` / `disabled_when`, build `env_prepend` (including prepending `PATH`), `{macro_dir}`, `koine.path_sep` and `koine.paths.koine_dir()`. The contract is recorded in `compatibility.json` (host API and minimum host version, per-plugin API and version) and enforced by `tools/check-plugins.py`; `latest.json` carries `host_api` and each package's `api`.
 
 Lua 5.4 sandbox: one state per plugin, 64 MiB memory limit, 20,000,000 instruction budget per call, 1 MiB entry source limit; no `io`, `os`, `require`, `load`, `loadfile` or `dofile`.
 
 Tables:
 
-- Always available: `koine.api_version` (`"v1.0"`), `koine.version` (host version), `koine.plugin_id`, `koine.log.info/warn/error(msg)`
+- Always available: `koine.api_version` (`"v1.1"`), `koine.version` (host version), `koine.plugin_id`, `koine.log.info/warn/error(msg)`
 - `settings.own`: `koine.settings.get(key)`, `koine.settings.all()`
 - `build`: `koine.build.define(function(ctx) ... end)` where `ctx = { file, name, stem, dir, out }`, returning:
   ```lua
@@ -251,13 +253,13 @@ A plugin may declare `[update] manifest = "..."`; it must be HTTPS (HTTP on `127
 {
   "schema": 1,
   "repository": "koine-editor/koine-plugins",
-  "host_api": "v1.0",
+  "host_api": "v1.1",
   "generated_at": "2026-12-31T00:00:00Z",
   "plugins": [
     {
       "id": "tex",
       "name": "TeX",
-      "api": "v1.0",
+      "api": "v1.1",
       "version": "0.1.3",
       "file": "tex-0.1.3.knx",
       "size": 1234,

@@ -2,7 +2,7 @@
 id = "qmd"
 name = "Quarto"
 version = "0.1.1"
-api = "v1.0"
+api = "v1.1"
 description = "Quarto Markdown support: syntax highlighting, outline and related file discovery."
 license = "BSD-2-Clause"
 authors = ["Koine"]
