@@ -1,3 +1,5 @@
+local SYMBOLS = koine.require("symbols")
+
 local RENDERERS = {
   latexmk = {
     bin = "latexmk",
@@ -126,7 +128,6 @@ koine.build.define(function(ctx)
   }
   if selected.log then
     spec.log = "{dir}/{stem}.log"
-    spec.log_format = "latex"
   end
   if get_bool("clean_temp", true) then
     local cleanup = {}
@@ -142,6 +143,137 @@ koine.build.define(function(ctx)
   return spec
 end)
 
+
+local function each_line(text, fn)
+  for raw in (text .. "\n"):gmatch("(.-)\n") do
+    fn((raw:gsub("\r$", "")))
+  end
+end
+
+local function severity_for(message)
+  local lower = message:lower()
+  if lower:find("error", 1, true) or message:sub(1, 1) == "!" then return "error" end
+  if lower:find("warning", 1, true) then return "warning" end
+  return "info"
+end
+
+local function input_line(message)
+  local line = message:match("on input line%s+(%d+)")
+    or message:match("in paragraph at lines?%s+(%d+)")
+    or message:match("at lines?%s+(%d+)")
+  return line and tonumber(line) or nil
+end
+
+local function package_warning(line)
+  local sev, msg = line:match("^LaTeX%s+(Warning):%s*(.*)$")
+  if sev then return sev, msg end
+  sev, msg = line:match("^LaTeX%s+(Error):%s*(.*)$")
+  if sev then return sev, msg end
+  sev, msg = line:match("^LaTeX Font%s+(Warning):%s*(.*)$")
+  if sev then return sev, msg end
+  sev, msg = line:match("^LaTeX Font%s+(Error):%s*(.*)$")
+  if sev then return sev, msg end
+  sev, msg = line:match("^Package%s+%S+%s+(Warning):%s*(.*)$")
+  if sev then return sev, msg end
+  sev, msg = line:match("^Package%s+%S+%s+(Error):%s*(.*)$")
+  if sev then return sev, msg end
+  sev, msg = line:match("^Class%s+%S+%s+(Warning):%s*(.*)$")
+  if sev then return sev, msg end
+  sev, msg = line:match("^Class%s+%S+%s+(Error):%s*(.*)$")
+  if sev then return sev, msg end
+  return nil
+end
+
+local function tex_context(line)
+  return line:match("%(([^()%s]+%.tex)") or line:match("%(([^()%s]+%.ltx)")
+end
+
+local function parse_latex_log(text, root_name)
+  local out = {}
+  local current_file = (root_name and root_name ~= "") and root_name or nil
+  local pending = nil
+  each_line(text, function(raw)
+    local trimmed = raw:match("^%s*(.-)%s*$")
+    if trimmed == "" then return end
+    local context = tex_context(raw)
+    if context then current_file = context end
+    local file, lno, msg = trimmed:match("^(.-):(%d+):%s*(.*)$")
+    if file and file ~= "" then
+      local message = trim(msg)
+      local sev = severity_for(message)
+      out[#out + 1] = {
+        severity = sev, kind = sev, file = file, line = tonumber(lno),
+        message = message, raw = raw,
+      }
+      pending = nil
+      return
+    end
+    local bang = trimmed:match("^!%s*(.*)$")
+    if bang then
+      out[#out + 1] = {
+        severity = "error", kind = "error", file = current_file,
+        message = trim(bang), raw = raw,
+      }
+      pending = #out
+      return
+    end
+    local marker = trimmed:match("^l%.(%d+)")
+    if marker then
+      if pending then
+        local entry = out[pending]
+        if entry.line == nil then
+          entry.line = tonumber(marker)
+          entry.raw = entry.raw .. " | " .. trimmed
+        end
+        pending = nil
+      end
+      return
+    end
+    if trimmed:match("^Overfull%s+\\[hv]box") or trimmed:match("^Underfull%s+\\[hv]box") then
+      out[#out + 1] = {
+        severity = "warning", kind = "badbox", file = current_file,
+        line = input_line(trimmed), message = trimmed, raw = raw,
+      }
+      pending = nil
+      return
+    end
+    local sev_word, warning_msg = package_warning(trimmed)
+    if sev_word then
+      local sev = (sev_word == "Error") and "error" or "warning"
+      out[#out + 1] = {
+        severity = sev, kind = sev, file = current_file,
+        line = input_line(warning_msg), message = warning_msg, raw = raw,
+      }
+      pending = nil
+    end
+  end)
+  return out
+end
+
+local RERUN_MARKERS = {
+  "rerun to get",
+  "rerun latex",
+  "label(s) may have changed",
+  "citation(s) may have changed",
+  "there were undefined references",
+}
+
+local function wants_rerun(log_text)
+  local lower = tostring(log_text or ""):lower()
+  for _, marker in ipairs(RERUN_MARKERS) do
+    if lower:find(marker, 1, true) then return true end
+  end
+  return false
+end
+
+koine.build.diagnostics(function(log_text, ctx)
+  local root = ctx and ctx.name or nil
+  return parse_latex_log(log_text or "", root)
+end)
+
+koine.build.rerun(function(log_text)
+  return wants_rerun(log_text)
+end)
 
 local function table_template(rows, cols)
   rows = math.max(1, math.min(6, tonumber(rows) or 3))
@@ -193,11 +325,8 @@ koine.language.define({
     end
     return nil
   end,
-  symbol = function(item)
-    if item.latex ~= nil and item.latex ~= "" then
-      return item.latex
-    end
-    return item.label
+  symbols = function()
+    return SYMBOLS()
   end,
   insert = function(ctx)
     return {

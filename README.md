@@ -23,13 +23,13 @@ development.
 
 | id | extensions | notes |
 |---|---|---|
-| `typst` | `.typ` | command template setting, continuous `typst watch` mode, outline, format/symbol/insert hooks |
-| `tex` | `.tex` `.ltx` | renderer select (latexmk / xelatex / lualatex / pdflatex / tectonic), custom command, macro folder (`.sty`), `.log` diagnostics, insert hooks |
-| `roff` | `.roff` `.ms` `.me` `.mom` | macro package select, extra macro, macro folder (`.tmac`) + command override, groff PDF, troff format/symbol/insert hooks |
-| `man` | `.man` `.1`-`.9` | Roff man pages rendered with `mandoc` (HTML and terminal previews), insert hooks |
-| `bibtex` | `.bib` | BibTeX syntax, entry-key outline and entry insert templates |
-| `asciidoc` | `.adoc` `.asciidoc` `.ad` | command override (default `asciidoctor-pdf`), AsciiDoc syntax/outline/format/symbol/insert hooks |
-| `qmd` | `.qmd` | Quarto Markdown syntax, heading outline, format/symbol/insert hooks and `{{< include >}}` related files |
+| `typst` | `.typ` | command template setting, continuous `typst watch` mode, outline, format/symbols/insert and diagnostics hooks |
+| `tex` | `.tex` `.ltx` | renderer select (latexmk / xelatex / lualatex / pdflatex / tectonic), custom command, macro folder (`.sty`), `.log` diagnostics, rerun, symbols and insert hooks |
+| `roff` | `.roff` `.ms` `.me` `.mom` | macro package select, extra macro, macro folder (`.tmac`) + command override, groff PDF, troff format/symbols/insert hooks |
+| `man` | `.man` `.1`-`.9` | Roff man pages rendered with `mandoc` (HTML and terminal previews), symbols and insert hooks |
+| `bibtex` | `.bib` | BibTeX syntax, entry-key outline, symbols and entry insert templates |
+| `asciidoc` | `.adoc` `.asciidoc` `.ad` | command override (default `asciidoctor-pdf`), AsciiDoc syntax/outline/format/symbols/insert hooks |
+| `qmd` | `.qmd` | Quarto Markdown syntax, heading outline, format/symbols/insert hooks and `{{< include >}}` related files |
 | `ai` | — | OpenAI-compatible AI assistant panel: chat, presets, streaming, diffs with explicit apply and local chat history |
 
 ## Packaging
@@ -37,7 +37,7 @@ development.
 ```sh
 python3 tools/pack-plugin.py --new-key ~/koine-plugin-key.pem
 python3 tools/pack-plugin.py plugins/tex --key ~/koine-plugin-key.pem
-python3 tools/pack-plugin.py --verify release/tex-0.1.4.knx
+python3 tools/pack-plugin.py --verify release/tex-0.1.5.knx
 python3 tools/make-latest.py --dir release
 ./tools/check.sh
 ```
@@ -46,7 +46,7 @@ The update manifest URL used by the plugins is:
 
 `https://raw.githubusercontent.com/koine-editor/koine-plugins/main/latest.json`
 
-See `docs/plugins.md` for the full format, API `v1.2`, trust rules and update
+See `docs/plugins.md` for the full format, API `v1.3`, trust rules and update
 source schema.
 
 ## Icon sources

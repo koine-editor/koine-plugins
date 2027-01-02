@@ -1,3 +1,5 @@
+local SYMBOLS = koine.require("symbols")
+
 koine.language.define({
   format = function(action, selection)
     if action == "bold" then
@@ -7,14 +9,8 @@ koine.language.define({
     end
     return nil
   end,
-  symbol = function(item)
-    if item.id and item.id:sub(1, 4) == "tpl." then
-      return item.label or ""
-    end
-    if item.latex ~= nil and item.latex ~= "" then
-      return item.latex
-    end
-    return item.label or ""
+  symbols = function()
+    return SYMBOLS()
   end,
   insert = function(ctx)
     return {

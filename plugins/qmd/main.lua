@@ -1,3 +1,5 @@
+local SYMBOLS = koine.require("symbols")
+
 
 local function table_template(rows, cols)
   rows = math.max(1, math.min(6, tonumber(rows) or 3))
@@ -41,11 +43,8 @@ koine.language.define({
     end
     return nil
   end,
-  symbol = function(item)
-    if item.latex ~= nil and item.latex ~= "" then
-      return "$" .. item.latex .. "$"
-    end
-    return item.label or ""
+  symbols = function()
+    return SYMBOLS()
   end,
   insert = function(ctx)
     return {

@@ -1,3 +1,5 @@
+local SYMBOLS = koine.require("symbols")
+
 koine.build.define(function(ctx)
   local html = koine.settings.get("html_command") or ""
   local text = koine.settings.get("text_command") or ""
@@ -45,6 +47,9 @@ koine.build.define(function(ctx)
 end)
 
 koine.language.define({
+  symbols = function()
+    return SYMBOLS()
+  end,
   insert = function(ctx)
     return {
       groups = {

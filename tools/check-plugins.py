@@ -81,9 +81,9 @@ def main() -> None:
                             if key_vars != value_vars:
                                 fail(f"{plugin_id}: lang/{lang_file.name} placeholder mismatch for {key!r}")
         lua_keys = set()
-        if entry.endswith(".lua"):
-            lua_text = (manifest_path.parent / entry).read_text(encoding="utf-8")
-            lua_keys = set(re.findall(r'\bT\("([^"]+)"\)', lua_text))
+        for lua_path in sorted(manifest_path.parent.rglob("*.lua")):
+            lua_text = lua_path.read_text(encoding="utf-8")
+            lua_keys.update(re.findall(r'\bT\("([^"]+)"\)', lua_text))
         if lua_keys:
             for lang_file in sorted((manifest_path.parent / "lang").glob("*.toml")):
                 if lang_file.stem == "en":

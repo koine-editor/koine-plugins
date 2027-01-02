@@ -1,8 +1,8 @@
 [plugin]
 id = "tex"
 name = "TeX"
-version = "0.1.4"
-api = "v1.2"
+version = "0.1.5"
+api = "v1.3"
 description = "TeX/LaTeX language support: syntax, outline, build and log diagnostics."
 license = "BSD-2-Clause"
 authors = ["Koine"]

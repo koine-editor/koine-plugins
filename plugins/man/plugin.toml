@@ -1,8 +1,8 @@
 [plugin]
 id = "man"
 name = "Man"
-version = "0.1.3"
-api = "v1.2"
+version = "0.1.4"
+api = "v1.3"
 description = "Roff man page support using mandoc: HTML and terminal previews."
 license = "BSD-2-Clause"
 authors = ["Koine"]
