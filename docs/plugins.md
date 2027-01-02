@@ -1,6 +1,6 @@
 # Koine Plugins
 
-All language support in Koine comes from plugins: a Lua program plus a `plugin.toml` manifest. The editor ships no bundled plugins. This repository is the official plugin repository and contains the `typst`, `tex`, `roff`, `bibtex`, `asciidoc`, `qmd` and the `ai` assistant extension. During development Koine discovers them from a sibling checkout (`../koine-plugins/plugins`) or `KOINE_PLUGINS_DIR`; release packages do not include them.
+All language support in Koine comes from plugins: a Lua program plus a `plugin.toml` manifest. The editor ships no bundled plugins. This repository is the official plugin repository and contains the `typst`, `tex`, `roff`, `bibtex`, `asciidoc`, `qmd` and the `ai` assistant extension. During development Koine discovers them from a sibling checkout (`../koine-plugins/plugins`) or `KOINE_PLUGINS_DIR`; checkout copies override installed copies with the same id, and release packages do not include them.
 
 ## Discovery
 
@@ -276,7 +276,7 @@ The host offers an update only when the manifest version is strictly greater tha
   ```sh
   python3 tools/pack-plugin.py --new-key ~/koine-plugin-key.pem
   python3 tools/pack-plugin.py plugins/tex --key ~/koine-plugin-key.pem
-  python3 tools/pack-plugin.py --verify release/tex-0.1.0.knx
+  python3 tools/pack-plugin.py --verify release/tex-0.1.1.knx
   ```
 - `tools/make-latest.py`: scan `release/*.knx` and generate `latest.json`
 - `tools/check-plugins.py`: verify manifests against `compatibility.json`

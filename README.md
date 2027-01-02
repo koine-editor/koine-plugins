@@ -37,7 +37,7 @@ development.
 ```sh
 python3 tools/pack-plugin.py --new-key ~/koine-plugin-key.pem
 python3 tools/pack-plugin.py plugins/tex --key ~/koine-plugin-key.pem
-python3 tools/pack-plugin.py --verify release/tex-0.1.0.knx
+python3 tools/pack-plugin.py --verify release/tex-0.1.1.knx
 python3 tools/make-latest.py --dir release
 ./tools/check.sh
 ```
@@ -54,7 +54,7 @@ source schema.
 Plugin icons use the official project wordmarks and logos:
 
 - Typst, Asciidoctor, GNU and OpenBSD: adapted from [Simple Icons](https://simpleicons.org/) (CC0 1.0).
-- LaTeX and BibTeX: official logos from Wikimedia Commons.
+- TeX and BibTeX: official logos from Wikimedia Commons.
 - Quarto: official icon from the Quarto website assets (`quarto-dev/quarto-web`, `assets/images/quarto-icon.svg`).
 
 All names and logos are trademarks of their respective projects.
