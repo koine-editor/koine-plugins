@@ -25,6 +25,26 @@ koine.build.define(function(ctx)
   return spec
 end)
 
+
+local function table_template(rows, cols)
+  rows = math.max(1, math.min(6, tonumber(rows) or 3))
+  cols = math.max(1, math.min(6, tonumber(cols) or 3))
+  local lines = { "|===" }
+  for row = 1, rows do
+    local cells = {}
+    for col = 1, cols do
+      if row == 1 and col == 1 then
+        cells[col] = "| ${1}"
+      else
+        cells[col] = "| "
+      end
+    end
+    lines[#lines + 1] = table.concat(cells, " ")
+  end
+  lines[#lines + 1] = "|==="
+  return table.concat(lines, "\n")
+end
+
 koine.language.define({
   format = function(action, selection)
     if action == "heading" then
@@ -74,5 +94,43 @@ koine.language.define({
       end
     end
     return table.concat(out)
+  end,
+  insert = function(ctx)
+    return {
+      groups = {
+        {
+          label = T("Insert sectioning"),
+          items = {
+            { id = "section", label = T("Section"), glyph = "\u{00A7}", hint = "== ", template = "== {selection}${1}" },
+            { id = "subsection", label = T("Subsection"), glyph = "\u{00A7}", hint = "=== ", template = "=== {selection}${1}" },
+          },
+        },
+        {
+          label = T("Insert content"),
+          items = {
+            { id = "list", label = T("Bulleted list"), glyph = "\u{2022}", hint = "* ", template = "* {selection}${1}" },
+            { id = "enum", label = T("Numbered list"), glyph = "1.", hint = ". ", template = ". {selection}${1}" },
+            { id = "image", label = T("Image"), glyph = "\u{25A3}", hint = "image::", template = "image::${1}[{selection}]" },
+            { id = "table", label = T("Table"), glyph = "\u{25A6}", picker = "grid", rows = { 1, 6 }, cols = { 1, 6 }, render = function(p) return table_template(p.rows, p.cols) end },
+            { id = "code", label = T("Code block"), glyph = "</>", hint = "----", template = "[source]\n----\n{selection}${1}\n----" },
+          },
+        },
+        {
+          label = T("Insert math"),
+          items = {
+            { id = "inline-math", label = T("Inline math"), glyph = "$", hint = "latexmath:[]", template = "latexmath:[{selection}${1}]" },
+            { id = "block-math", label = T("Block equation"), glyph = "\u{2211}", hint = "[latexmath]", template = "[latexmath]\n++++\n{selection}${1}\n++++" },
+          },
+        },
+        {
+          label = T("Insert references"),
+          items = {
+            { id = "ref", label = T("Cross-reference"), glyph = "\u{2192}", hint = "<<>>", template = "<<${1}>>" },
+            { id = "link", label = T("Link"), glyph = "\u{2197}", hint = "link:", template = "link:${1}[{selection}]" },
+            { id = "footnote", label = T("Footnote"), glyph = "\u{2020}", hint = "footnote:", template = "footnote:[{selection}${1}]" },
+          },
+        },
+      },
+    }
   end,
 })

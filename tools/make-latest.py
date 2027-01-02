@@ -58,7 +58,7 @@ def main() -> None:
         default="https://raw.githubusercontent.com/koine-editor/koine-plugins/main/release",
     )
     parser.add_argument("-o", "--output", type=Path, default=Path("latest.json"))
-    parser.add_argument("--host-api", default="v1.1")
+    parser.add_argument("--host-api", default="v1.2")
     parser.add_argument("--catalog", type=Path, default=Path("catalog.json"))
     parser.add_argument("--repo-root", type=Path, default=Path("."))
     args = parser.parse_args()

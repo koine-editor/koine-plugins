@@ -66,7 +66,7 @@ signed_at = "2026-12-31"
 id = "tex"               # lowercase letters, digits, . - _
 name = "TeX"
 version = "0.1.0"        # plugin's own version
-api = "v1.1"             # plugin API version (vMAJOR.MINOR)
+api = "v1.2"             # plugin API version (vMAJOR.MINOR)
 description = "..."
 license = "BSD-2-Clause"
 authors = ["Koine"]
@@ -126,7 +126,7 @@ langs = ["en", "zh-CN"]
 - `langs` must include `en` as fallback. Missing translations fall back to the English source text.
 - Translation tables live in `lang/<locale>.toml`. Keys are the exact English source strings used in `plugin.toml` (labels, help, placeholders, groups, options) and in Lua `T("...")` calls. Reserved keys `name` and `description` override the manifest plugin name and description.
 - Lua plugins get `T(text)` and `koine.t(text)` for runtime strings; missing keys return the source text. The active language follows the Koine interface language.
-- `lang/` files are included in `.knx` packages and validated by `tools/check-plugins.py` (TOML strings and placeholder consistency).
+- `lang/` files are included in `.knx` packages and validated by `tools/check-plugins.py` (TOML strings, placeholder consistency, and every `T("...")` key used by the Lua entry must exist in each non-English language pack).
 
 Capabilities whitelist: `build`, `settings.own`, `language`, `synctex`, `network.http`, `document.read`, `document.write`, `ui.panel`, `ui.notify`, `data.own`; unknown capabilities reject the plugin at load time.
 
@@ -204,17 +204,49 @@ close = "}"
 
 `environment` rules let the host scan the document for unclosed environments: typing the `end_prefix` automatically inserts `{name}` for the innermost open environment, and typing inside `\end{...}` completes open environment names. `pair` rules enable double-click balanced selection and the `Mod-Shift-b` select-balanced-delimiters command. Up to 32 indent rules, 8 environment rules and 16 delimiter pairs are accepted.
 
-## API `v1.1`
+## API `v1.2`
 
-Host API is `v1.1`. `[plugin].api` uses `vMAJOR.MINOR`: a plugin must share the host major version and must not require a newer minor version; incompatible plugins are rejected before import or load. Backward-compatible additions bump the minor; renames, semantic changes or removed capabilities bump the major. `v1.0` plugins remain valid on a `v1.1` host.
+Host API is `v1.2`. `[plugin].api` uses `vMAJOR.MINOR`: a plugin must share the host major version and must not require a newer minor version; incompatible plugins are rejected before import or load. Backward-compatible additions bump the minor; renames, semantic changes or removed capabilities bump the major. `v1.0` and `v1.1` plugins remain valid on a `v1.2` host.
 
-`v1.1` adds plugin language packs (`langs`, `lang/*.toml`, Lua `T()` / `koine.t()`), `directory` and `file` setting kinds, setting `group` / `disabled_when`, build `env_prepend` (including prepending `PATH`), `{macro_dir}`, `koine.path_sep` and `koine.paths.koine_dir()`. The contract is recorded in `compatibility.json` (host API and minimum host version, per-plugin API and version) and enforced by `tools/check-plugins.py`; `latest.json` carries `host_api` and each package's `api`.
+`v1.1` adds plugin language packs (`langs`, `lang/*.toml`, Lua `T()` / `koine.t()`), `directory` and `file` setting kinds, setting `group` / `disabled_when`, build `env_prepend` (including prepending `PATH`), `{macro_dir}`, `koine.path_sep` and `koine.paths.koine_dir()`.
+
+`v1.2` adds plugin-declared insert menus. Language plugins may register `insert = function(ctx) ... end` in `koine.language.define`. The host renders the returned groups and items in the Insert menu, resolves the selected item template, and applies generic insertion; the editor has no built-in language items, and the Insert button is hidden when the active plugin does not declare `insert`.
+
+```lua
+koine.language.define({
+  insert = function(ctx)
+    return {
+      groups = {
+        {
+          label = T("Insert sectioning"),
+          items = {
+            { id = "section", label = T("Section"), glyph = "\u{00A7}", hint = "\\section",
+              template = "\\section{{selection}${1}}" },
+            { id = "table", label = T("Table"), glyph = "\u{25A6}", hint = "table",
+              picker = "grid", rows = { 1, 6 }, cols = { 1, 6 },
+              render = function(p) return "\\begin{tabular}{" .. string.rep("l", p.cols) .. "}${1}" end },
+          },
+        },
+      },
+    }
+  end,
+})
+```
+
+- `ctx` contains `selection`, `file`, `name`, `stem`, `ext` and `dir`; plugins can use it to adapt items to the current document.
+- Each group has a `label` and `items`. Each item needs a unique `id` (letters, digits, `.`, `_`, `-`) and `label`; optional `hint` and `glyph` are shown beside it.
+- An item declares exactly one of `template` (string) or `render` (function). Templates support `{selection}` (current selection) and `${1}` (cursor position, removed from the inserted text). Multi-line templates are indented to the current line when inserted.
+- `picker = "grid"` adds a rows x columns picker; the item must use `render` and may declare `rows = { min, max }` and `cols = { min, max }` (1-6). The host calls `render` with `{ rows, cols }` and treats its returned string (or `{ text = "..." }`) as a template.
+- Up to 12 groups and 64 items are accepted; labels and templates have size limits. Invalid declarations are reported as plugin errors when the menu is requested.
+- Labels and hints are localized through the plugin language pack (`T()`); the host only supplies generic UI strings. Focused dynamic pickers for citations and labels are not part of `v1.2`; plugins can already expose citation/reference entries as templates.
+
+The contract is recorded in `compatibility.json` (host API and minimum host version, per-plugin API and version) and enforced by `tools/check-plugins.py`; `latest.json` carries `host_api` and each package's `api`.
 
 Lua 5.4 sandbox: one state per plugin, 64 MiB memory limit, 20,000,000 instruction budget per call, 1 MiB entry source limit; no `io`, `os`, `require`, `load`, `loadfile` or `dofile`.
 
 Tables:
 
-- Always available: `koine.api_version` (`"v1.1"`), `koine.version` (host version), `koine.plugin_id`, `koine.log.info/warn/error(msg)`
+- Always available: `koine.api_version` (`"v1.2"`), `koine.version` (host version), `koine.plugin_id`, `koine.log.info/warn/error(msg)`
 - `settings.own`: `koine.settings.get(key)`, `koine.settings.all()`
 - `build`: `koine.build.define(function(ctx) ... end)` where `ctx = { file, name, stem, dir, out }`, returning:
   ```lua
@@ -241,9 +273,10 @@ Tables:
   Preview kinds are `pdf`, `html`, `text` and `terminal`. `artifact` without `previews` is treated as a single `pdf` preview for backward compatibility. A preview entry with `cmd` runs that command after the primary build succeeds; optional `stdout` redirects its stdout to a file (placeholders are expanded in both fields).
   When `watch = true` the host starts `cmd` once, streams its output to the build log, treats the artifact as a continuous build target and stops it when the document changes or the user cancels.
   The host expands placeholders: `{file} {name} {stem} {dir} {out}` (`{dir}` = source directory, `{out}` = `<dir>/.koine`). `cleanup` entries are expanded the same way, must stay inside `{dir}` or `{out}`, and never delete artifacts or preview outputs. Official PDF plugins write next to the source by default; the TeX plugin removes auxiliary files unless its `Delete temporary files` setting is disabled.
-- `language`: `koine.language.define({ format = function(action, selection) ... end, symbol = function(item) ... end })`
+- `language`: `koine.language.define({ format = function(action, selection) ... end, symbol = function(item) ... end, insert = function(ctx) ... end })`
   - `format` returns `{ before, after }` or `{ line_prefix }`; `action` is `heading/bold/italic/code/math/list/link`
   - `symbol` returns the inserted string (`item = { id, label, latex, typst }`); plugins should return syntax for their own language (TeX commands, Typst `#sym.*`/math functions, Roff escapes, AsciiDoc references) rather than raw characters
+  - `insert` returns a menu table as described under API `v1.2`; plugins should provide labels via `T()` and templates for their own language
 
 ## Update source
 
@@ -253,18 +286,18 @@ A plugin may declare `[update] manifest = "..."`; it must be HTTPS (HTTP on `127
 {
   "schema": 1,
   "repository": "koine-editor/koine-plugins",
-  "host_api": "v1.1",
+  "host_api": "v1.2",
   "generated_at": "2026-12-31T00:00:00Z",
   "plugins": [
     {
       "id": "tex",
       "name": "TeX",
-      "api": "v1.1",
-      "version": "0.1.3",
-      "file": "tex-0.1.3.knx",
+      "api": "v1.2",
+      "version": "0.1.4",
+      "file": "tex-0.1.4.knx",
       "size": 1234,
       "sha256": "<64 hex characters>",
-      "url": "https://.../tex-0.1.3.knx",
+      "url": "https://.../tex-0.1.4.knx",
       "notes": "Release notes."
     }
   ]
@@ -279,7 +312,7 @@ The host offers an update only when the manifest version is strictly greater tha
   ```sh
   python3 tools/pack-plugin.py --new-key ~/koine-plugin-key.pem
   python3 tools/pack-plugin.py plugins/tex --key ~/koine-plugin-key.pem
-  python3 tools/pack-plugin.py --verify release/tex-0.1.3.knx
+  python3 tools/pack-plugin.py --verify release/tex-0.1.4.knx
   ```
 - `tools/make-latest.py`: scan `release/*.knx` and generate `latest.json`
 - `tools/check-plugins.py`: verify manifests against `compatibility.json`
@@ -291,9 +324,9 @@ The host offers an update only when the manifest version is strictly greater tha
 
 | id | extensions | notes |
 |---|---|---|
-| `typst` | `.typ` | command setting with continuous `typst watch` mode; Typst syntax/outline/format/symbol hooks |
+| `typst` | `.typ` | command setting with continuous `typst watch` mode; Typst syntax/outline/format/symbol/insert hooks |
 | `tex` | `.tex` `.ltx` | `renderer` select (latexmk / xelatex / lualatex / pdflatex / tectonic), custom command, macro folder (`.sty`) + macro search path; `.log` diagnostics |
-| `roff` | `.roff` `.man` `.ms` `.me` `.mom` `.1`-`.9` | `macro` select (ms / me / mom / man), extra macro package, macro folder (`.tmac`) + command override; groff PDF output; troff syntax/outline/format/symbol hooks |
-| `bibtex` | `.bib` | BibTeX syntax and entry-key outline (no build hook) |
+| `roff` | `.roff` `.man` `.ms` `.me` `.mom` `.1`-`.9` | `macro` select (ms / me / mom / man), extra macro package, macro folder (`.tmac`) + command override; groff PDF output; troff syntax/outline/format/symbol/insert hooks |
+| `bibtex` | `.bib` | BibTeX syntax, entry-key outline and entry insert templates (no build hook) |
 | `asciidoc` | `.adoc` `.asciidoc` `.ad` | command override (default `asciidoctor-pdf`); AsciiDoc syntax, outline, format/symbol hooks |
 | `qmd` | `.qmd` | Quarto Markdown syntax, outline, format/symbol hooks; `{{< include >}}` related files |

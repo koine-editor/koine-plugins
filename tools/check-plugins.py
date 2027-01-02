@@ -80,6 +80,18 @@ def main() -> None:
                             value_vars = sorted(re.findall(r"\{[a-zA-Z0-9_]+\}", value))
                             if key_vars != value_vars:
                                 fail(f"{plugin_id}: lang/{lang_file.name} placeholder mismatch for {key!r}")
+        lua_keys = set()
+        if entry.endswith(".lua"):
+            lua_text = (manifest_path.parent / entry).read_text(encoding="utf-8")
+            lua_keys = set(re.findall(r'\bT\("([^"]+)"\)', lua_text))
+        if lua_keys:
+            for lang_file in sorted((manifest_path.parent / "lang").glob("*.toml")):
+                if lang_file.stem == "en":
+                    continue
+                table = tomllib.loads(lang_file.read_text(encoding="utf-8"))
+                missing_keys = sorted(key for key in lua_keys if key not in table)
+                if missing_keys:
+                    fail(f"{plugin_id}: lang/{lang_file.name} missing T() translations: {missing_keys}")
         if "syntax" in plugin:
             fail(f"{plugin_id}: [plugin].syntax is removed; use a root [syntax] table")
         if "language" not in plugin.get("capabilities", []):

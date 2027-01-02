@@ -84,4 +84,39 @@ koine.language.define({
     end
     return label
   end,
+  insert = function(ctx)
+    return {
+      groups = {
+        {
+          label = T("Insert sectioning"),
+          items = {
+            { id = "section", label = T("Section"), glyph = "\u{00A7}", hint = ".SH", template = ".SH {selection}${1}" },
+            { id = "subsection", label = T("Subsection"), glyph = "\u{00A7}", hint = ".SS", template = ".SS {selection}${1}" },
+          },
+        },
+        {
+          label = T("Insert content"),
+          items = {
+            { id = "paragraph", label = T("Paragraph"), glyph = "\u{00B6}", hint = ".PP", template = ".PP\n{selection}${1}" },
+            { id = "list", label = T("Bulleted list"), glyph = "\u{2022}", hint = ".IP", template = ".IP \\(bu 2\n{selection}${1}" },
+            { id = "enum", label = T("Numbered list"), glyph = "1.", hint = ".IP 1.", template = ".IP 1. 2\n{selection}${1}" },
+            { id = "code", label = T("Code block"), glyph = "</>", hint = ".nf", template = ".nf\n{selection}${1}\n.fi" },
+            { id = "quote", label = T("Quote"), glyph = "\u{201C}", hint = ".QS", template = ".QS\n{selection}${1}\n.QE" },
+          },
+        },
+        {
+          label = T("Insert math"),
+          items = {
+            { id = "equation", label = T("Equation"), glyph = "\u{2211}", hint = ".EQ", template = ".EQ\n{selection}${1}\n.EN" },
+          },
+        },
+        {
+          label = T("Insert references"),
+          items = {
+            { id = "footnote", label = T("Footnote"), glyph = "\u{2020}", hint = ".FS", template = ".FS\n{selection}${1}\n.FE" },
+          },
+        },
+      },
+    }
+  end,
 })

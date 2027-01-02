@@ -1,26 +1,26 @@
 {
   "host": {
-    "api": "v1.1",
+    "api": "v1.2",
     "minimum": "0.1.0"
   },
   "plugin_api": {
-    "asciidoc": "v1.1",
-    "bibtex": "v1.1",
-    "roff": "v1.1",
-    "typst": "v1.1",
-    "tex": "v1.1",
-    "man": "v1.1",
-    "qmd": "v1.1",
-    "ai": "v1.1"
+    "asciidoc": "v1.2",
+    "bibtex": "v1.2",
+    "roff": "v1.2",
+    "typst": "v1.2",
+    "tex": "v1.2",
+    "man": "v1.2",
+    "qmd": "v1.2",
+    "ai": "v1.2"
   },
   "plugins": {
-    "asciidoc": "0.1.2",
-    "bibtex": "0.1.1",
-    "roff": "0.1.2",
-    "typst": "0.1.2",
-    "tex": "0.1.3",
-    "man": "0.1.2",
-    "qmd": "0.1.1",
-    "ai": "0.1.1"
+    "asciidoc": "0.1.3",
+    "bibtex": "0.1.2",
+    "roff": "0.1.3",
+    "typst": "0.1.3",
+    "tex": "0.1.4",
+    "man": "0.1.3",
+    "qmd": "0.1.2",
+    "ai": "0.1.2"
   }
 }

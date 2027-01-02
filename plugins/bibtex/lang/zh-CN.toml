@@ -1,2 +1,7 @@
 name = "BibTeX"
 description = "BibTeX 参考文献支持：语法高亮与条目大纲。"
+
+"Insert entry" = "插入条目"
+"Article" = "期刊论文"
+"Book" = "书籍"
+"InProceedings" = "会议论文"
