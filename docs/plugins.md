@@ -5,7 +5,7 @@ All language support in Koine comes from plugins: a Lua program plus a `plugin.t
 ## Discovery
 
 - User install directory: `~/.config/koine/plugins/<id>/` (macOS `~/Library/Application Support/koine/plugins/`, Windows `%APPDATA%\koine\plugins\`).
-- Development directories: `KOINE_PLUGINS_DIR` (colon-separated), `plugins/` under the working directory, `../plugins/`, a sibling `koine-plugins/plugins`, and an ancestor `koine-plugins/plugins`; the user directory wins on duplicate ids.
+- Development directories: `KOINE_PLUGINS_DIR` (colon-separated), `plugins/` under the working directory, `../plugins/`, a sibling `koine-plugins/plugins`, and an ancestor `koine-plugins/plugins`; checkout copies override user-installed copies with the same id.
 - Bookkeeping files: `~/.config/koine/plugins.toml` (install records), `~/.config/koine/plugin-settings/<id>.toml` (host-written settings), `~/.config/koine/trusted-keys.toml` (trust store).
 
 ## `.knx` package format
@@ -257,11 +257,11 @@ A plugin may declare `[update] manifest = "..."`; it must be HTTPS (HTTP on `127
       "id": "tex",
       "name": "TeX",
       "api": "v1.0",
-      "version": "0.1.1",
-      "file": "tex-0.1.1.knx",
+      "version": "0.1.2",
+      "file": "tex-0.1.2.knx",
       "size": 1234,
       "sha256": "<64 hex characters>",
-      "url": "https://.../tex-0.1.1.knx",
+      "url": "https://.../tex-0.1.2.knx",
       "notes": "Release notes."
     }
   ]
@@ -276,7 +276,7 @@ The host offers an update only when the manifest version is strictly greater tha
   ```sh
   python3 tools/pack-plugin.py --new-key ~/koine-plugin-key.pem
   python3 tools/pack-plugin.py plugins/tex --key ~/koine-plugin-key.pem
-  python3 tools/pack-plugin.py --verify release/tex-0.1.1.knx
+  python3 tools/pack-plugin.py --verify release/tex-0.1.2.knx
   ```
 - `tools/make-latest.py`: scan `release/*.knx` and generate `latest.json`
 - `tools/check-plugins.py`: verify manifests against `compatibility.json`
@@ -289,8 +289,8 @@ The host offers an update only when the manifest version is strictly greater tha
 | id | extensions | notes |
 |---|---|---|
 | `typst` | `.typ` | command setting with continuous `typst watch` mode; Typst syntax/outline/format/symbol hooks |
-| `tex` | `.tex` `.ltx` | `renderer` select (latexmk / xelatex / pdflatex / tectonic) + command override; `.log` diagnostics |
-| `roff` | `.roff` `.man` `.ms` `.me` `.mom` `.1`-`.9` | `macro` select (ms / me / mom / man) + command override; groff PDF output; troff syntax/outline/format/symbol hooks |
+| `tex` | `.tex` `.ltx` | `renderer` select (latexmk / xelatex / lualatex / pdflatex / tectonic), custom command, macro folder (`.sty`) + macro search path; `.log` diagnostics |
+| `roff` | `.roff` `.man` `.ms` `.me` `.mom` `.1`-`.9` | `macro` select (ms / me / mom / man), extra macro package, macro folder (`.tmac`) + command override; groff PDF output; troff syntax/outline/format/symbol hooks |
 | `bibtex` | `.bib` | BibTeX syntax and entry-key outline (no build hook) |
 | `asciidoc` | `.adoc` `.asciidoc` `.ad` | command override (default `asciidoctor-pdf`); AsciiDoc syntax, outline, format/symbol hooks |
 | `qmd` | `.qmd` | Quarto Markdown syntax, outline, format/symbol hooks; `{{< include >}}` related files |

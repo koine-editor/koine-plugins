@@ -185,7 +185,7 @@ local function response_error(resp, raw)
   if text ~= "" then return text end
   if resp and resp.error then return tostring(resp.error) end
   if resp and resp.code then return "HTTP " .. tostring(resp.code) end
-  return "request failed"
+  return T("request failed")
 end
 
 local function request_config()
@@ -193,10 +193,10 @@ local function request_config()
   local model = trim(setting("model", "gpt-4o-mini"))
   local key = trim(setting("api_key", ""))
   if key == "" then
-    return nil, "No API key configured. Open Settings -> Plugins -> AI Assistant."
+    return nil, T("No API key configured. Open Settings -> Plugins -> AI Assistant.")
   end
   if not base:match("^https?://") then
-    return nil, "Endpoint URL must start with https:// (or http:// for localhost)."
+    return nil, T("Endpoint URL must start with https:// (or http:// for localhost).")
   end
   if model == "" then model = "gpt-4o-mini" end
   local url = base
@@ -228,12 +228,12 @@ local function panel_blocks()
   local key = trim(setting("api_key", ""))
   local model = trim(setting("model", "gpt-4o-mini"))
   if model == "" then model = "gpt-4o-mini" end
-  blocks[#blocks + 1] = { kind = "text", tone = "muted", text = "Model: " .. model }
+  blocks[#blocks + 1] = { kind = "text", tone = "muted", text = T("Model: ") .. model }
   if #messages == 0 and streaming_text == nil and #pending == 0 and not last_error and not busy then
     blocks[#blocks + 1] = {
       kind = "hero",
-      title = "Hello - let's write",
-      subtitle = "Ask AI to polish, continue, summarize or translate the current document. Nothing is written until you approve proposed changes.",
+      title = T("Hello - let's write"),
+      subtitle = T("Ask AI to polish, continue, summarize or translate the current document. Nothing is written until you approve proposed changes."),
     }
   end
   for _, message in ipairs(messages) do
@@ -263,14 +263,14 @@ local function panel_blocks()
     blocks[#blocks + 1] = { kind = "separator" }
     blocks[#blocks + 1] = {
       kind = "heading",
-      text = "Changes waiting to be applied (not yet written to the document)",
+      text = T("Changes waiting to be applied (not yet written to the document)"),
     }
-    blocks[#blocks + 1] = { kind = "diff", title = "Proposed changes", lines = diff_lines() }
+    blocks[#blocks + 1] = { kind = "diff", title = T("Proposed changes"), lines = diff_lines() }
     blocks[#blocks + 1] = {
       kind = "buttons",
       items = {
-        { label = "Apply changes", command = "apply_patch", style = "primary", disabled = busy },
-        { label = "Discard changes", command = "discard_patch", disabled = busy },
+        { label = T("Apply changes"), command = "apply_patch", style = "primary", disabled = busy },
+        { label = T("Discard changes"), command = "discard_patch", disabled = busy },
       },
     }
   end
@@ -278,17 +278,17 @@ local function panel_blocks()
     blocks[#blocks + 1] = {
       kind = "text",
       tone = "warn",
-      text = "No API key yet. Fill it in under Settings -> Plugins -> AI Assistant; the input box appears once that is done.",
+      text = T("No API key yet. Fill it in under Settings -> Plugins -> AI Assistant; the input box appears once that is done."),
     }
     blocks[#blocks + 1] = {
       kind = "buttons",
-      items = { { label = "Open AI settings", command = "open_settings" } },
+      items = { { label = T("Open AI settings"), command = "open_settings" } },
     }
   else
     local chips = {}
     for _, id in ipairs(PRESET_ORDER) do
       chips[#chips + 1] = {
-        label = PRESETS[id].label,
+        label = T(PRESETS[id].label),
         command = "preset",
         args = { preset = id },
         disabled = busy,
@@ -297,26 +297,26 @@ local function panel_blocks()
     blocks[#blocks + 1] = {
       kind = "input",
       multiline = true,
-      placeholder = "Ask something, or have it edit the document...",
-      submitLabel = "Send",
-      hint = "Ctrl+Enter to send / Enter for a new line",
+      placeholder = T("Ask something, or have it edit the document..."),
+      submitLabel = T("Send"),
+      hint = T("Ctrl+Enter to send / Enter for a new line"),
       command = "send",
       chips = chips,
       disabled = busy,
     }
     blocks[#blocks + 1] = {
       kind = "buttons",
-      items = { { label = "New chat", command = "clear", disabled = busy } },
+      items = { { label = T("New chat"), command = "clear", disabled = busy } },
     }
     blocks[#blocks + 1] = { kind = "separator" }
     blocks[#blocks + 1] = {
       kind = "text",
       tone = "muted",
-      text = "Model, endpoint and API key are in Settings -> Plugins -> AI Assistant.",
+      text = T("Model, endpoint and API key are in Settings -> Plugins -> AI Assistant."),
     }
     blocks[#blocks + 1] = {
       kind = "buttons",
-      items = { { label = "Open AI settings", command = "open_settings" } },
+      items = { { label = T("Open AI settings"), command = "open_settings" } },
     }
   end
   return blocks
@@ -347,7 +347,7 @@ local function finish_reply(full_text)
   end
   pending = patches
   if #patches > 0 and trim(reply) == "" then
-    reply = "I prepared changes to the document."
+    reply = T("I prepared changes to the document.")
   end
   if trim(reply) ~= "" then
     messages[#messages + 1] = { role = "assistant", text = reply }
@@ -426,10 +426,10 @@ local function process(user_text)
       stream_err = tostring(result)
     elseif type(result) ~= "table" then
       stream_ok = false
-      stream_err = "invalid stream response"
+      stream_err = T("invalid stream response")
     elseif not result.ok then
       stream_ok = false
-      stream_err = result.error or "request failed"
+      stream_err = result.error or T("request failed")
     else
       stream_code = tonumber(result.code) or 0
     end
@@ -445,7 +445,7 @@ local function process(user_text)
           if text then full = text end
         end
       end
-      if not full then return fail_request("Response did not contain assistant text.") end
+      if not full then return fail_request(T("Response did not contain assistant text.")) end
     else
       local message = stream_err or response_error(nil, raw)
       if stream_code ~= 0 then message = "HTTP " .. stream_code .. ": " .. message end
@@ -459,16 +459,16 @@ local function process(user_text)
       json = body,
       timeout_ms = 180000,
     })
-    if not ok then return fail_request("Request failed: " .. tostring(result)) end
+    if not ok then return fail_request(T("Request failed: ") .. tostring(result)) end
     if type(result) ~= "table" or not result.ok then
-      return fail_request("Request failed: " .. response_error(result, nil))
+      return fail_request(T("Request failed: ") .. response_error(result, nil))
     end
     local code = tonumber(result.code) or 0
     if code < 200 or code >= 300 then
       return fail_request("HTTP " .. code .. ": " .. response_error(result, nil))
     end
     local text = extract_content(result.json)
-    if not text then return fail_request("Response did not contain assistant text.") end
+    if not text then return fail_request(T("Response did not contain assistant text.")) end
     full = text
   end
   streaming_text = nil
@@ -482,7 +482,7 @@ end
 local function submit(text)
   text = trim(text)
   if text == "" then return { ok = true } end
-  if busy then return { ok = false, error = "A request is already running." } end
+  if busy then return { ok = false, error = T("A request is already running.") } end
   messages[#messages + 1] = { role = "user", text = text }
   trim_messages()
   save_state()
@@ -490,25 +490,25 @@ local function submit(text)
 end
 
 local function apply_patch()
-  if busy then return { ok = false, error = "A request is already running." } end
-  if #pending == 0 then return fail_request("There are no proposed changes to apply.") end
+  if busy then return { ok = false, error = T("A request is already running.") } end
+  if #pending == 0 then return fail_request(T("There are no proposed changes to apply.")) end
   local ok_text, document = pcall(koine.document.get_text)
   if not ok_text or type(document) ~= "string" then
-    return fail_request("No active document is available.")
+    return fail_request(T("No active document is available."))
   end
   local result = koine.diff.apply(document, pending)
   if type(result) ~= "table" or not result.ok then
-    local message = type(result) == "table" and result.error or "patch could not be applied"
-    return fail_request("Could not apply changes: " .. tostring(message))
+    local message = type(result) == "table" and result.error or T("patch could not be applied")
+    return fail_request(T("Could not apply changes: ") .. tostring(message))
   end
   local ok_replace, replace_error = pcall(koine.document.replace_text, result.text)
   if not ok_replace then
-    return fail_request("Could not update the document: " .. tostring(replace_error))
+    return fail_request(T("Could not update the document: ") .. tostring(replace_error))
   end
   pending = {}
   last_error = nil
   save_state()
-  pcall(koine.ui.notify, "Changes applied to the document.", "success")
+  pcall(koine.ui.notify, T("Changes applied to the document."), "success")
   push_panel()
   return { ok = true }
 end
@@ -521,7 +521,7 @@ local function discard_patch()
 end
 
 local function clear_chat()
-  if busy then return { ok = false, error = "A request is already running." } end
+  if busy then return { ok = false, error = T("A request is already running.") } end
   messages = {}
   pending = {}
   last_error = nil
@@ -547,7 +547,7 @@ koine.ui.register_panel({
     preset = function(args)
       local id = type(args) == "table" and args.preset or ""
       local preset = PRESETS[id]
-      if not preset then return { ok = false, error = "Unknown preset: " .. tostring(id) } end
+      if not preset then return { ok = false, error = T("Unknown preset: ") .. tostring(id) } end
       return submit(preset.ask)
     end,
     apply_patch = function()

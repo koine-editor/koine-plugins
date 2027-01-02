@@ -1,7 +1,7 @@
 [plugin]
 id = "tex"
 name = "TeX"
-version = "0.1.1"
+version = "0.1.2"
 api = "v1.0"
 description = "TeX/LaTeX language support: syntax, outline, build and log diagnostics."
 license = "BSD-2-Clause"
@@ -65,7 +65,7 @@ kind = "select"
 group = "Generated startup arguments"
 label = "Renderer"
 help = "Tool used when custom command mode is off."
-options = ["latexmk", "xelatex", "pdflatex", "tectonic"]
+options = ["latexmk", "xelatex", "lualatex", "pdflatex", "tectonic"]
 default = "latexmk"
 disabled_when = [{ key = "custom_command", equals = true }]
 

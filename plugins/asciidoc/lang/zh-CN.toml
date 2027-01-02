@@ -1,0 +1,4 @@
+name = "AsciiDoc"
+description = "AsciiDoc 语言支持：语法高亮、大纲、格式化与 PDF 构建。"
+"Build command" = "构建命令"
+"Placeholders: {file} {name} {stem} {dir} {out}" = "占位符：{file} {name} {stem} {dir} {out}"

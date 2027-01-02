@@ -3,7 +3,12 @@ koine.build.define(function(ctx)
   local macro = koine.settings.get("macro") or "ms"
   local cmd = override
   if cmd == "" then
-    cmd = "groff -Tpdf -Kutf8 -" .. macro .. " {file}"
+    cmd = "groff -Tpdf -Kutf8 -M {macro_dir} -" .. macro
+    local extra = (koine.settings.get("extra_macro") or ""):gsub("^%s+", ""):gsub("%s+$", "")
+    if extra:match("^[A-Za-z0-9_.-]+$") then
+      cmd = cmd .. " -m" .. extra
+    end
+    cmd = cmd .. " {file}"
   end
   return {
     cmd = cmd,

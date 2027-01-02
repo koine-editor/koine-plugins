@@ -1,0 +1,8 @@
+name = "Man"
+description = "基于 mandoc 的 Roff man 手册支持：HTML 与终端预览。"
+"Live preview" = "实时预览"
+"Rebuild the previews when the source file changes while editing." = "编辑时源文件发生变化后重新生成预览。"
+"HTML preview command" = "HTML 预览命令"
+"Leave empty to use mandoc -T html. Placeholders: {file} {name} {stem} {dir} {out}" = "留空则使用 mandoc -T html。占位符：{file} {name} {stem} {dir} {out}"
+"Terminal preview command" = "终端预览命令"
+"Leave empty to use mandoc -T utf8 -O width=68." = "留空则使用 mandoc -T utf8 -O width=68。"

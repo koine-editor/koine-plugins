@@ -23,6 +23,14 @@ local RENDERERS = {
     rerun = true,
     flags = true,
   },
+  lualatex = {
+    bin = "lualatex",
+    base = {},
+    input = "{name}",
+    log = true,
+    rerun = true,
+    flags = true,
+  },
   tectonic = {
     bin = "tectonic",
     base = { "-X", "compile", "--outdir", "{dir}" },

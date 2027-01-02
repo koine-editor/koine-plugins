@@ -1,7 +1,7 @@
 [plugin]
 id = "ai"
 name = "AI Assistant"
-version = "0.1.0"
+version = "0.1.1"
 api = "v1.0"
 description = "OpenAI-compatible writing assistant: chat, presets, reviewable document changes and local history."
 license = "BSD-2-Clause"
@@ -9,6 +9,7 @@ authors = ["Koine"]
 entry = "main.lua"
 extensions = []
 icon = "icon.svg"
+langs = ["en", "zh-CN"]
 capabilities = ["network.http", "document.read", "document.write", "ui.panel", "ui.notify", "data.own", "settings.own"]
 
 [[settings]]

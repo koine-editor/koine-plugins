@@ -1,0 +1,6 @@
+name = "Typst"
+description = "Typst 语言支持：语法高亮、大纲、构建与预览。"
+"Build command" = "构建命令"
+"Placeholders: {file} {name} {stem} {dir} {out}" = "占位符：{file} {name} {stem} {dir} {out}"
+"Continuous mode (typst watch)" = "连续模式（typst watch）"
+"Keep typst watch running and refresh the preview when the PDF changes." = "保持 typst watch 运行，并在 PDF 变化时刷新预览。"

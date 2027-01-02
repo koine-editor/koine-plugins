@@ -1,7 +1,7 @@
 [plugin]
 id = "roff"
 name = "Roff"
-version = "0.1.0"
+version = "0.1.1"
 api = "v1.0"
 description = "Roff (groff) language support: troff syntax, outline, macros and PDF build."
 license = "BSD-2-Clause"
@@ -10,6 +10,7 @@ entry = "main.lua"
 extensions = ["roff", "ms", "me", "mom"]
 completion = "completions.toml"
 icon = "icon.svg"
+langs = ["en", "zh-CN"]
 capabilities = ["build", "settings.own", "language"]
 
 [syntax]
@@ -22,6 +23,20 @@ label = "Macro package"
 help = "groff macro package used when the command override is empty."
 options = ["ms", "me", "mom", "man"]
 default = "ms"
+
+[[settings]]
+key = "macro_dir"
+kind = "directory"
+label = "Macro folder"
+help = "Imported .tmac files are searched by groff via -M, so custom macro packages can be used by name."
+accept = ["tmac"]
+
+[[settings]]
+key = "extra_macro"
+kind = "text"
+label = "Additional macro package"
+help = "Optional macro package name from the macro folder, passed as -mNAME (for example demo for demo.tmac)."
+default_text = ""
 
 [[settings]]
 key = "command"

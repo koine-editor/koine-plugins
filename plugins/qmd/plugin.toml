@@ -1,7 +1,7 @@
 [plugin]
 id = "qmd"
 name = "Quarto"
-version = "0.1.0"
+version = "0.1.1"
 api = "v1.0"
 description = "Quarto Markdown support: syntax highlighting, outline and related file discovery."
 license = "BSD-2-Clause"
@@ -9,6 +9,7 @@ authors = ["Koine"]
 entry = "main.lua"
 extensions = ["qmd"]
 icon = "icon.svg"
+langs = ["en", "zh-CN"]
 capabilities = ["language"]
 
 [syntax]

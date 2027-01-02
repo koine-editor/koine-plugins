@@ -1,7 +1,7 @@
 [plugin]
 id = "man"
 name = "Man"
-version = "0.1.0"
+version = "0.1.1"
 api = "v1.0"
 description = "Roff man page support using mandoc: HTML and terminal previews."
 license = "BSD-2-Clause"
@@ -10,6 +10,7 @@ entry = "main.lua"
 extensions = ["man", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
 completion = "completions.toml"
 icon = "icon.svg"
+langs = ["en", "zh-CN"]
 capabilities = ["build", "settings.own", "language"]
 
 [syntax]

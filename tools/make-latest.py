@@ -99,7 +99,7 @@ def main() -> None:
         "generated_at": _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "plugins": plugins,
     }
-    args.output.write_text(json.dumps(latest, ensure_ascii=True, separators=(",", ":")) + "\n", encoding="utf-8")
+    args.output.write_text(json.dumps(latest, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"wrote {args.output} with {len(plugins)} plugins")
 
 

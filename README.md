@@ -24,8 +24,8 @@ development.
 | id | extensions | notes |
 |---|---|---|
 | `typst` | `.typ` | command template setting, continuous `typst watch` mode, outline, format/symbol hooks |
-| `tex` | `.tex` `.ltx` | renderer select + command override, `.log` diagnostics |
-| `roff` | `.roff` `.ms` `.me` `.mom` | macro package select + command override, groff PDF, troff hooks |
+| `tex` | `.tex` `.ltx` | renderer select (latexmk / xelatex / lualatex / pdflatex / tectonic), custom command, macro folder (`.sty`), `.log` diagnostics |
+| `roff` | `.roff` `.ms` `.me` `.mom` | macro package select, extra macro, macro folder (`.tmac`) + command override, groff PDF, troff hooks |
 | `man` | `.man` `.1`-`.9` | Roff man pages rendered with `mandoc` (HTML and terminal previews) |
 | `bibtex` | `.bib` | BibTeX syntax and entry-key outline |
 | `asciidoc` | `.adoc` `.asciidoc` `.ad` | command override (default `asciidoctor-pdf`), AsciiDoc syntax/outline/format hooks |
@@ -37,7 +37,7 @@ development.
 ```sh
 python3 tools/pack-plugin.py --new-key ~/koine-plugin-key.pem
 python3 tools/pack-plugin.py plugins/tex --key ~/koine-plugin-key.pem
-python3 tools/pack-plugin.py --verify release/tex-0.1.1.knx
+python3 tools/pack-plugin.py --verify release/tex-0.1.2.knx
 python3 tools/make-latest.py --dir release
 ./tools/check.sh
 ```
