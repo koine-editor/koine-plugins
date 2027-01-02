@@ -1,11 +1,11 @@
 # Koine Plugins
 
-All language support in Koine comes from plugins: a Lua program plus a `plugin.toml` manifest. The editor ships no bundled plugins. This repository is the official plugin repository and contains the `typst`, `tex`, `roff`, `bibtex`, `asciidoc`, `qmd` and the `ai` assistant extension. During development Koine discovers them from a sibling checkout (`../koine-plugins/plugins`) or `KOINE_PLUGINS_DIR`; checkout copies override installed copies with the same id, and release packages do not include them.
+All language support in Koine comes from plugins: a Lua program plus a `plugin.toml` manifest. The editor ships no bundled plugins. This repository is the official plugin repository and contains the `typst`, `tex`, `roff`, `bibtex`, `asciidoc`, `qmd` and the `ai` assistant extension. During development Koine discovers them from a sibling checkout (`../plugins/plugins`) or `KOINE_PLUGINS_DIR`; checkout copies override installed copies with the same id, and release packages do not include them.
 
 ## Discovery
 
 - User install directory: `~/.config/koine/plugins/<id>/` (macOS `~/Library/Application Support/koine/plugins/`, Windows `%APPDATA%\koine\plugins\`).
-- Development directories: `KOINE_PLUGINS_DIR` (colon-separated), `plugins/` under the working directory, `../plugins/`, a sibling `koine-plugins/plugins`, and an ancestor `koine-plugins/plugins`; checkout copies override user-installed copies with the same id.
+- Development directories: `KOINE_PLUGINS_DIR` (colon-separated), `plugins/` under the working directory, `../plugins/`, a sibling `plugins/plugins`, and an ancestor `plugins/plugins`; checkout copies override user-installed copies with the same id.
 - Bookkeeping files: `~/.config/koine/plugins.toml` (install records), `~/.config/koine/plugin-settings/<id>.toml` (host-written settings), `~/.config/koine/trusted-keys.toml` (trust store).
 
 ## `.knx` package format
